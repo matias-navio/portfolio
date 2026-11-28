@@ -545,6 +545,12 @@ export const projects: Project[] = [
   },
   {
     slug: 'upfluent',
+    impact: {
+      label: {
+        es: 'Mayor presencia digital y mejora en el SEO de la página',
+        en: 'Stronger online presence and better SEO for the site',
+      },
+    },
     title: 'UpFluent',
     url: 'https://upfluent.com.ar/',
     kind: { es: 'Landing', en: 'Landing page' },

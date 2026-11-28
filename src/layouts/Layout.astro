@@ -16,6 +16,9 @@ const description = Astro.props.description ?? t.meta.description;
 const site = Astro.site ?? new URL('https://matiasnavio.dev');
 const esUrl = new URL(alternates.es, site).href;
 const enUrl = new URL(alternates.en, site).href;
+const pageUrl = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(`/og-${lang}.png`, site).href;
+const ogAlt = `${t.meta.title}`;
 ---
 
 <!doctype html>
@@ -35,6 +38,17 @@ const enUrl = new URL(alternates.en, site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content={lang === 'es' ? 'es_AR' : 'en_US'} />
+    <meta property="og:url" content={pageUrl} />
+    <meta property="og:site_name" content="Matias Navio" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
   </head>
   <body>
     <div class="atmosphere" aria-hidden="true"></div>
