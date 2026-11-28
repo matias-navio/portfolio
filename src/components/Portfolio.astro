@@ -18,10 +18,10 @@ const t = ui[lang];
   <Nav lang={lang} />
   <main id="main">
     <section class="hero" aria-labelledby="hero-h">
-      <div class="blobs" aria-hidden="true" data-blobs>
-        <span class="blob b-pill" data-depth="1.4"><span class="shape pill"></span></span>
-        <span class="blob b-sphere" data-depth="2.2"><span class="shape sphere"></span></span>
-        <span class="blob b-dome" data-depth="0.9"><span class="shape dome"></span></span>
+      <div class="blobs" aria-hidden="true">
+        <span class="blob b-pill"><span class="shape pill"></span></span>
+        <span class="blob b-sphere"><span class="shape sphere"></span></span>
+        <span class="blob b-dome"><span class="shape dome"></span></span>
       </div>
       <div class="wrap hero-copy">
         <h1 id="hero-h" class="t-display">
@@ -45,48 +45,6 @@ const t = ui[lang];
   </main>
   <Footer lang={lang} />
 </Layout>
-
-<script>
-  /* Blobs follow the pointer a little (each at its own depth) and drift at different speeds on scroll. */
-  const wrap = document.querySelector<HTMLElement>('[data-blobs]');
-  if (wrap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const blobs = [...wrap.querySelectorAll<HTMLElement>('.blob')].map((el) => ({
-      el,
-      depth: Number(el.dataset.depth) || 1,
-      x: 0,
-      y: 0,
-    }));
-    let px = 0;
-    let py = 0;
-    addEventListener(
-      'pointermove',
-      (e) => {
-        px = e.clientX / innerWidth - 0.5;
-        py = e.clientY / innerHeight - 0.5;
-      },
-      { passive: true },
-    );
-    const tick = () => {
-      const sy = Math.min(scrollY, 900);
-      for (const b of blobs) {
-        const tx = px * 28 * b.depth;
-        const ty = py * 22 * b.depth - sy * 0.12 * b.depth;
-        b.x += (tx - b.x) * 0.08;
-        b.y += (ty - b.y) * 0.08;
-        b.el.style.setProperty('--x', `${b.x.toFixed(2)}px`);
-        b.el.style.setProperty('--y', `${b.y.toFixed(2)}px`);
-      }
-      if (visible) requestAnimationFrame(tick);
-    };
-    /* Only animate while the hero is on screen. */
-    let visible = false;
-    new IntersectionObserver(([entry]) => {
-      const was = visible;
-      visible = entry.isIntersecting;
-      if (visible && !was) requestAnimationFrame(tick);
-    }).observe(wrap);
-  }
-</script>
 
 <style>
   .hero {
@@ -141,7 +99,8 @@ const t = ui[lang];
   }
 
   /* Soft 3D shapes, lit from within by their gradients (no shadows).
-     .blob = position + pointer/scroll parallax (JS) + entrance pop; .shape = its own idle motion. */
+     .blob = position + entrance pop + a slow floating drift; .shape = its own idle motion.
+     Periods differ and aren't multiples of each other, so the combined motion never visibly repeats. */
   .blobs {
     position: absolute;
     inset: 0 0 auto;
@@ -152,8 +111,21 @@ const t = ui[lang];
   .blob {
     position: absolute;
     display: block;
-    translate: var(--x, 0px) var(--y, 0px);
-    animation: pop 1100ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    animation:
+      pop 1100ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      float var(--float, 11s) ease-in-out infinite;
+  }
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    33% {
+      translate: var(--fx, 10px) calc(var(--fy, -14px) * 0.6);
+    }
+    66% {
+      translate: calc(var(--fx, 10px) * -0.5) var(--fy, -14px);
+    }
   }
   .shape {
     display: block;
@@ -165,6 +137,9 @@ const t = ui[lang];
     right: max(-40px, calc(50% - 640px));
     width: 420px;
     height: 170px;
+    --float: 13s;
+    --fx: -14px;
+    --fy: -18px;
   }
   .b-sphere {
     top: 470px;
@@ -172,6 +147,9 @@ const t = ui[lang];
     width: 190px;
     height: 190px;
     animation-delay: 180ms;
+    --float: 9.5s;
+    --fx: 12px;
+    --fy: -10px;
   }
   .b-dome {
     top: 380px;
@@ -179,6 +157,9 @@ const t = ui[lang];
     width: 230px;
     height: 120px;
     animation-delay: 320ms;
+    --float: 15.5s;
+    --fx: -10px;
+    --fy: 12px;
   }
   .pill {
     border-radius: 999px;
