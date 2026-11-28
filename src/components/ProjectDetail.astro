@@ -46,7 +46,9 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
         <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13 8H3M7 4 3 8l4 4" /></svg>
         {p.back}
       </a>
-      <p class="eyebrow">{String(idx + 1).padStart(2, '0')} · {project.kind[lang]}</p>
+      <p class="eyebrow" style={`--hue: var(--hue-${project.category})`}>
+        {String(idx + 1).padStart(2, '0')} · <span class="kind">{project.kind[lang]}</span>
+      </p>
       <h1 class="t-display sheen">{project.title}</h1>
       <p class="lead">{project.summary[lang]}</p>
 
@@ -348,7 +350,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     width: 36px;
     height: 36px;
     color: var(--color-pearl);
-    background: rgb(11 26 66 / 0.85);
+    background: rgb(25 25 25 / 0.85);
     border-radius: var(--radius-icon);
     box-shadow: var(--shadow-hairline);
     opacity: 0;
@@ -394,6 +396,9 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     font-size: 18px;
     line-height: 1.6;
   }
+  .kind {
+    color: var(--hue);
+  }
   h2.eyebrow {
     margin: 0;
   }
@@ -417,7 +422,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     margin-bottom: 6px;
     font-family: var(--font-mono);
     font-size: 12px;
-    letter-spacing: 0.04em;
+    letter-spacing: 0;
     color: var(--color-ember);
     background: var(--color-ember-soft);
     border-radius: var(--radius-icon);
@@ -457,7 +462,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     color: var(--color-pearl-body);
     background: var(--surface-frost-wash);
     border-radius: var(--radius-icon);
-    box-shadow: var(--shadow-hairline), inset 0 1px 1px rgb(247 243 236 / 0.16);
+    box-shadow: var(--shadow-hairline), inset 0 1px 1px rgb(255 252 225 / 0.16);
   }
   .eng-tile svg {
     width: 20px;
@@ -483,7 +488,6 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     height: 6px;
     border-radius: var(--radius-icon);
     background: var(--color-ember);
-    box-shadow: 0 0 8px rgb(255 106 61 / 0.6);
   }
   .eng-tags {
     display: flex;
@@ -496,8 +500,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
   .eng-tags li {
     font-family: var(--font-mono);
     font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--color-pearl-muted);
   }
   .eng-tags li + li::before {
@@ -544,7 +547,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
       box-shadow 200ms var(--ease-out);
   }
   .next:hover {
-    background: rgb(170 190 255 / 0.05);
+    background: rgb(255 252 225 / 0.05);
     box-shadow: var(--shadow-feature-card), inset 0 0 0 1px var(--color-ember-edge);
   }
   .next:hover .next-arrow {
@@ -607,16 +610,13 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     gap: 8px;
     margin-top: 8px;
     padding: 20px 32px;
-    border-radius: 18px;
-    box-shadow:
-      inset 0 0 0 1px var(--color-ember-edge),
-      0 0 48px rgb(255 106 61 / 0.1);
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
     background: var(--color-ember-soft);
   }
   .impact-eyebrow {
     color: var(--color-ember);
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
   .impact-main {
     display: flex;

@@ -1,383 +1,613 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
-import { projects, projectPath, type Project } from '../data/projects';
+import { projects, projectPath } from '../data/projects';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const p = ui[lang].projects;
-const num = (slug: string) => String(projects.findIndex((x) => x.slug === slug) + 1).padStart(2, '0');
+const pad = (n: number) => String(n).padStart(2, '0');
+const n = projects.length;
 
-/** Featured projects span the full width; the ones in between flow in a two-column grid. */
-type Segment = { type: 'featured'; item: Project; flip: boolean } | { type: 'grid'; items: Project[] };
-const segments: Segment[] = [];
-let featuredCount = 0;
-for (const item of projects) {
-  if (item.featured) {
-    segments.push({ type: 'featured', item, flip: featuredCount++ % 2 === 1 });
-  } else {
-    const last = segments.at(-1);
-    if (last?.type === 'grid') last.items.push(item);
-    else segments.push({ type: 'grid', items: [item] });
-  }
-}
+/** Resting tilt of the cards waiting in the deck. */
+const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
 ---
 
-<section id="proyectos" class="wrap section" aria-labelledby="projects-h">
-  <header class="section-head">
-    <p class="eyebrow">{p.eyebrow}</p>
-    <h2 id="projects-h" class="t-heading-lg sheen">{p.heading}</h2>
-  </header>
-
-  {
-    segments.map((seg) =>
-      seg.type === 'featured' ? (
-        <article class:list={['featured glass', { flip: seg.flip }]}>
-          <div class="featured-copy">
-            <p class="t-mono idx">
-              <span class="pip" aria-hidden="true" />
-              {num(seg.item.slug)} · {seg.item.kind[lang]}
-            </p>
-            <h3 class="t-heading">{seg.item.title}</h3>
-            <p class="featured-body">{seg.item.summary[lang]}</p>
-            {seg.item.impact &&
-              (seg.item.impact.metric ? (
-                <p class="impact">
-                  <span class="impact-metric">{seg.item.impact.metric}</span>
-                  <span class="impact-label">{seg.item.impact.label[lang]}</span>
-                </p>
-              ) : (
-                <p class="impact text">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-                    <path d="M4 20h16M7 16v-4M12 16V8M17 16v-7" />
-                  </svg>
-                  <span class="impact-label">{seg.item.impact.label[lang]}</span>
-                </p>
-              ))}
-            <ul class="badges">
-              {seg.item.stack.slice(0, 4).map((s) => (
-                <li class="badge accent">{s}</li>
-              ))}
-            </ul>
-            <div class="featured-actions">
-              <a class="btn btn-ghost" href={projectPath(lang, seg.item.slug)}>
-                {p.view}
-                <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" />
-                </svg>
-              </a>
-              {seg.item.url && (
-                <a class="btn btn-outline" href={seg.item.url} target="_blank" rel="noopener">
-                  {p.visit}
-                  <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                    <path d="M5 11 11 5M6 5h5v5" />
-                  </svg>
+<section id="proyectos" class="projects" aria-labelledby="projects-h" style={`--n: ${n}`} data-projects>
+  {Array.from({ length: n + 1 }, (_, i) => <span class="snap" style={`--k: ${i}`} aria-hidden="true" />)}
+  <div class="pin">
+    <div class="wrap stage">
+      <div class="info">
+        <p class="eyebrow">{p.eyebrow}</p>
+        <h2 id="projects-h" class="t-heading-lg sheen">{p.heading}</h2>
+        <div class="progress" aria-hidden="true">
+          <span class="t-mono count"><span data-current>01</span> / {pad(n)}</span>
+          <span class="bar"><span class="fill"></span></span>
+        </div>
+        <ol class="toc">
+          {
+            projects.map((item, i) => (
+              <li style={`--hue: var(--hue-${item.category})`}>
+                <a href={projectPath(lang, item.slug)} data-goto={i} class:list={{ active: i === 0 }}>
+                  <span class="t-mono">{pad(i + 1)}</span>
+                  {item.title}
                 </a>
-              )}
-            </div>
-          </div>
-          {seg.item.images?.[0] && (
-            <a class="featured-media" href={projectPath(lang, seg.item.slug)} tabindex="-1" aria-hidden="true">
-              <img src={seg.item.images[0].src} width={seg.item.images[0].width} height={seg.item.images[0].height} alt="" loading="lazy" decoding="async" />
-            </a>
-          )}
-        </article>
-      ) : (
-        <ul class="grid">
-          {seg.items.map((item) => (
-            <li>
-              <a class="card glass" href={projectPath(lang, item.slug)}>
-                <p class="t-mono idx">
-                  {num(item.slug)} · {item.role[lang]}
-                </p>
-                <h3 class="t-heading-sm">{item.title}</h3>
-                {item.impact?.metric && (
-                  <p class="impact-pill">
-                    <strong>{item.impact.metric}</strong> {item.impact.label[lang]}
-                  </p>
-                )}
-                <p class="card-body">{item.summary[lang]}</p>
-                <div class="card-foot">
-                  <ul class="badges">
-                    {item.stack.slice(0, 3).map((s) => (
-                      <li class="badge quiet">{s}</li>
-                    ))}
-                  </ul>
-                  <span class="card-cta" aria-hidden="true">
-                    <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M3 8h10M9 4l4 4-4 4" />
-                    </svg>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <ul class="track">
+        {
+          projects.map((item, i) => {
+            const cover = item.images?.[0];
+            return (
+              <li class="slot" style={`--i: ${i}; --dir: ${i % 2 ? 1 : -1}; --tilt: ${tilts[i % tilts.length]}deg; --hue: var(--hue-${item.category})`}>
+                <a class:list={['pcard', { featured: item.featured }]} href={projectPath(lang, item.slug)} draggable="false">
+                  {cover && (
+                    <span class="media">
+                      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" draggable="false" />
+                    </span>
+                  )}
+                  <span class="body">
+                    <span class="t-mono idx">
+                      <span class="num">{pad(i + 1)}</span> · {item.kind[lang]}
+                    </span>
+                    <span class="title">{item.title}</span>
+                    {item.impact &&
+                      (item.impact.metric ? (
+                        <span class="impact">
+                          <strong>{item.impact.metric}</strong> {item.impact.label[lang]}
+                        </span>
+                      ) : (
+                        <span class="impact text">{item.impact.label[lang]}</span>
+                      ))}
+                    <span class="summary">{item.summary[lang]}</span>
+                    <span class="foot">
+                      <span class="badges">
+                        {item.stack.slice(0, 3).map((s) => (
+                          <span class="badge quiet">{s}</span>
+                        ))}
+                      </span>
+                      <span class="cta" aria-hidden="true">
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+                          <path d="M3 8h10M9 4l4 4-4 4" />
+                        </svg>
+                      </span>
+                    </span>
                   </span>
-                </div>
-              </a>
-            </li>
-          ))}
-        </ul>
-      ),
-    )
-  }
+                </a>
+              </li>
+            );
+          })
+        }
+        <li class="slot outro" style={`--i: ${n}; --dir: 1; --tilt: 1.4deg`}>
+          <a class="pcard outro-card" href="#contacto" draggable="false">
+            <span class="title">{p.outroTitle}</span>
+            <span class="summary">{p.outroBody}</span>
+            <span class="btn btn-ember">{p.outroCta}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<style>
-  .section {
-    display: grid;
-    gap: 48px;
-    padding-top: var(--section-gap);
+<script>
+  const SPRING = 'linear(0, 0.39 7%, 0.82 15%, 1.06 23%, 1.13 29%, 1.1 35%, 1.02 45%, 0.98 55%, 1)';
+
+  function setup(section: HTMLElement) {
+    const pin = section.querySelector<HTMLElement>('.pin')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const total = Number(getComputedStyle(section).getPropertyValue('--n')) || 1;
+    const isDeck = () => getComputedStyle(pin).position === 'sticky';
+
+    /* Deck progress in cards (0 → n), read from the page scroll. */
+    const progress = () => {
+      const r = section.getBoundingClientRect();
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) * total;
+    };
+
+    /* Counter + project list follow the card on top of the deck. */
+    const current = section.querySelector<HTMLElement>('[data-current]')!;
+    const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-goto]')];
+    let shown = -1;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      if (!isDeck()) return;
+      const top = Math.min(total - 1, Math.floor(progress() + 0.44));
+      if (top === shown) return;
+      shown = top;
+      current.textContent = String(top + 1).padStart(2, '0');
+      links.forEach((a, i) => a.classList.toggle('active', i === top));
+    };
+    addEventListener(
+      'scroll',
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      },
+      { passive: true },
+    );
+    update();
+
+    /* In deck mode the list jumps to that card instead of opening the project. */
+    for (const a of links) {
+      a.addEventListener('click', (e) => {
+        if (!isDeck()) return;
+        e.preventDefault();
+        const i = Number(a.dataset.goto);
+        const travel = section.offsetHeight - innerHeight;
+        const top = section.getBoundingClientRect().top + scrollY + (i / total) * travel;
+        scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
+      });
+    }
+
+    /* Draggable cards: grab one, toss it around, and it springs back to its spot. */
+    for (const card of section.querySelectorAll<HTMLElement>('.pcard')) {
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastT = 0;
+      let velocity = 0;
+      let dragging = false;
+      let moved = false;
+
+      card.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0 || reduce.matches) return;
+        startX = lastX = e.clientX;
+        startY = e.clientY;
+        lastT = e.timeStamp;
+        velocity = 0;
+        dragging = true;
+        moved = false;
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) < 5) return;
+        if (!moved) {
+          moved = true;
+          card.classList.add('dragging');
+          card.style.transition = 'none';
+        }
+        const dt = Math.max(1, e.timeStamp - lastT);
+        velocity = velocity * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
+        lastX = e.clientX;
+        lastT = e.timeStamp;
+        const tilt = Math.max(-18, Math.min(18, velocity * 9 + dx * 0.03));
+        card.style.translate = `${dx}px ${dy}px`;
+        card.style.rotate = `${tilt}deg`;
+      });
+
+      const release = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (!moved) return;
+        card.classList.remove('dragging');
+        card.style.transition = `translate 700ms ${SPRING}, rotate 700ms ${SPRING}`;
+        card.style.translate = '';
+        card.style.rotate = '';
+        card.addEventListener('transitionend', () => (card.style.transition = ''), { once: true });
+      };
+      card.addEventListener('lostpointercapture', release);
+
+      /* A drag must not open the project. */
+      card.addEventListener('click', (e) => {
+        if (moved) {
+          e.preventDefault();
+          moved = false;
+        }
+      });
+    }
   }
 
-  .featured {
-    display: grid;
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: 48px;
-    padding: 40px 0 40px 40px;
-    overflow: hidden;
+  document.querySelectorAll<HTMLElement>('[data-projects]').forEach(setup);
+</script>
+
+<style>
+  /* Scroll progress through the deck, 0 → 1. Animated by the page scroll in deck mode. */
+  @property --t {
+    syntax: '<number>';
+    inherits: true;
+    initial-value: 0;
   }
-  .featured-copy {
+
+  .projects {
+    margin-top: var(--section-gap);
+  }
+  .stage {
+    display: grid;
+    gap: 32px;
+  }
+  .info {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 16px;
   }
-  .featured-body {
-    max-width: 42ch;
-    color: var(--color-pearl-muted);
+  .progress,
+  .toc,
+  .snap {
+    display: none;
+  }
+
+  /* Fallback (no scroll-driven animations, or reduced motion): a sideways scroller. */
+  .track {
+    --card-h: min(540px, 70svh);
+    display: flex;
+    gap: 24px;
+    padding: 24px 4px 40px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+  }
+  .slot {
+    flex: none;
+    width: min(440px, 84vw);
+    height: var(--card-h);
+    rotate: var(--tilt);
+    scroll-snap-align: center;
+  }
+  .slot:has(.dragging) {
+    z-index: 50 !important;
+  }
+
+  .pcard {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    /* Flat off-black card with a wash of its category hue — no shadows in this system. */
+    background:
+      radial-gradient(ellipse 90% 45% at 100% 0%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%),
+      var(--color-off-black);
+    box-shadow: inset 0 0 0 1px var(--color-surface-25);
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+    transition:
+      translate 350ms var(--ease-out),
+      rotate 350ms var(--ease-out),
+      box-shadow 250ms var(--ease-out);
+  }
+  .pcard:hover,
+  .pcard.dragging {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, transparent);
+  }
+  .pcard:hover {
+    translate: 0 -6px;
+  }
+  .pcard.dragging {
+    cursor: grabbing;
+  }
+  .pcard:focus-visible {
+    outline: 2px solid var(--hue);
+    outline-offset: 4px;
+  }
+
+  .media {
+    display: block;
+    flex: none;
+    height: 46%;
+    margin: 8px 8px 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: var(--color-just-black);
+  }
+  .media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    pointer-events: none;
+    transition: scale 600ms var(--ease-out);
+  }
+  .pcard:hover .media img {
+    scale: 1.04;
+  }
+
+  .body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+    padding: 20px 22px 22px;
+  }
+  /* Category label in its highlighter color. */
+  .idx {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--hue);
+  }
+  .idx .num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+  }
+  .num {
+    color: var(--color-surface-50);
+  }
+  .title {
+    font-family: var(--font-sans);
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-cream);
+  }
+  .impact {
+    align-self: flex-start;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--color-cream-body);
+  }
+  .impact strong {
+    font-weight: 600;
+    background: var(--gradient-green);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .impact.text {
+    color: var(--color-light-green);
+  }
+  .summary {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--color-cream-muted);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-top: auto;
   }
   .badges {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
   }
-  .featured-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 16px;
-  }
-  .featured-media {
-    display: block;
-    align-self: center;
-    padding: 6px 0 6px 6px;
-    background: var(--surface-deep-glass);
-    border-radius: 12px 0 0 12px;
-    box-shadow: var(--shadow-modal-card);
-  }
-  .featured-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 8px 0 0 8px;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-  .grid li {
-    display: flex;
-  }
-  .card {
-    position: relative;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 12px;
-    padding: var(--card-padding);
-    text-decoration: none;
-    transition:
-      background-color 200ms var(--ease-out),
-      box-shadow 200ms var(--ease-out);
-  }
-  .card:hover {
-    background: rgb(170 190 255 / 0.05);
-  }
-  .card-body {
-    max-width: 48ch;
-    font-size: 15px;
-    color: var(--color-pearl-dim);
-  }
-  .card-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-top: auto;
-    padding-top: 12px;
-  }
-  .card-cta {
+  .cta {
     display: grid;
     place-items: center;
     flex: none;
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
     border-radius: var(--radius-icon);
+    color: var(--color-cream);
+    border: 1px solid var(--color-surface-25);
     transition:
-      background-color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out),
       color 200ms var(--ease-out);
   }
-  .card:hover .arrow {
-    transform: translateX(2px);
+  .cta svg {
+    width: 16px;
+    height: 16px;
+  }
+  .pcard:hover .cta {
+    color: var(--hue);
+    border-color: var(--hue);
   }
 
-  /* Mint highlight */
-  .idx {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--color-ember);
+  .outro-card {
+    --hue: var(--color-green);
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px;
   }
-  .pip {
-    width: 6px;
-    height: 6px;
-    border-radius: var(--radius-icon);
-    background: var(--color-ember);
-    box-shadow: 0 0 10px rgb(255 106 61 / 0.8);
+  .outro-card .title {
+    font-size: 40px;
   }
-  .featured {
-    position: relative;
-    isolation: isolate;
-    box-shadow:
-      var(--shadow-feature-card),
-      inset 0 0 0 1px var(--color-ember-edge),
-      0 0 48px rgb(255 106 61 / 0.08);
+  .outro-card .btn {
+    --btn-bg: var(--color-off-black);
+    margin-top: 8px;
   }
-  .featured::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    border-radius: inherit;
-    background:
-      radial-gradient(ellipse 55% 70% at 0% 0%, rgb(255 106 61 / 0.12), transparent 70%),
-      linear-gradient(90deg, transparent, rgb(255 106 61 / 0.6), transparent) top / 60% 1px no-repeat;
-    pointer-events: none;
+
+  /* Deck mode: the section pins, the cards sit stacked, and every stretch of scroll
+     throws the top card off to the left or right. Scrolling up deals them back. */
+  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .projects {
+        /* --seg: scroll distance per card. */
+        --seg: 75svh;
+        position: relative;
+        height: calc(100svh + var(--n) * var(--seg));
+        view-timeline: --deck block;
+        view-timeline-inset: 0;
+        animation: deal linear both;
+        animation-timeline: --deck;
+        animation-range: contain 0% contain 100%;
+      }
+      /* Soft resting points: when scrolling stops near a card, the page settles on it. */
+      :global(html) {
+        scroll-snap-type: y proximity;
+      }
+      .snap {
+        position: absolute;
+        /* +88px offsets the page's scroll-padding-top, so each snap lands exactly on a card. */
+        top: calc(var(--k) * var(--seg) + 88px);
+        display: block;
+        left: 0;
+        width: 1px;
+        height: 1px;
+        scroll-snap-align: start;
+        pointer-events: none;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        display: grid;
+        align-items: center;
+        height: 100svh;
+        padding-top: 64px; /* clear the fixed nav */
+        overflow: hidden;
+      }
+      .stage {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: center;
+        gap: 48px;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .count {
+        font-size: 13px;
+        color: var(--color-pearl-dim);
+      }
+      .bar {
+        position: relative;
+        width: 160px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--color-glass-edge);
+        overflow: hidden;
+      }
+      .fill {
+        position: absolute;
+        inset: 0;
+        background: var(--gradient-green);
+        transform-origin: left;
+        scale: var(--t) 1;
+      }
+      .toc {
+        display: grid;
+        gap: 2px;
+        margin-top: 8px;
+        list-style: none;
+        padding: 0;
+      }
+      .toc a {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+        padding: 4px 0;
+        font-size: 20px;
+        color: var(--color-pearl-dim);
+        text-decoration: none;
+        transition:
+          color 200ms var(--ease-out),
+          translate 300ms var(--ease-out);
+      }
+      .toc a .t-mono {
+        font-size: 12px;
+      }
+      .toc a:hover {
+        color: var(--color-pearl);
+      }
+      .toc a.active {
+        color: var(--color-pearl);
+        translate: 8px 0;
+      }
+      .toc a.active .t-mono {
+        color: var(--hue);
+      }
+
+      .track {
+        display: grid;
+        place-items: center;
+        padding: 0;
+        overflow: visible;
+      }
+      .slot {
+        /* e: how far this card has been thrown out (0 → 1).
+           d: how deep it still sits in the deck (0 = on top). */
+        --p: calc(var(--t) * var(--n));
+        --e: clamp(0, (var(--p) - var(--i) - 0.12) / 0.88, 1);
+        /* Eased version of e (smoothstep), so the throw speeds up and settles instead of jumping. */
+        --s: calc(var(--e) * var(--e) * (3 - 2 * var(--e)));
+        --d: max(0, var(--i) - var(--p));
+        --depth: min(var(--d), 3);
+        grid-area: 1 / 1;
+        width: min(460px, 100%);
+        z-index: calc(var(--n) + 1 - var(--i));
+        rotate: none;
+        transform: translate(
+            calc(var(--s) * var(--dir) * 55vw + min(var(--d), 1) * var(--dir) * -10px),
+            calc(var(--depth) * 26px - var(--s) * 40px)
+          )
+          rotate(calc(var(--s) * var(--dir) * 18deg + min(var(--d), 1) * var(--tilt)))
+          scale(calc(1 - var(--depth) * 0.06));
+        /* Fade out in the last stretch of the throw, and fade in from deep in the deck. */
+        opacity: min(clamp(0, 3.6 - var(--d), 1), clamp(0, (1 - var(--e)) * 2.5, 1));
+      }
+      /* Cards further down the deck sit in shadow. */
+      .slot .pcard::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: #0a0b0a;
+        opacity: calc(var(--depth) * 0.22);
+        pointer-events: none;
+      }
+    }
   }
-  .card::before {
-    content: '';
-    position: absolute;
-    inset: 0 auto auto 24px;
-    width: 56px;
-    height: 1px;
-    background: linear-gradient(90deg, var(--color-ember), transparent);
-    opacity: 0.7;
-    transition: width 300ms var(--ease-out), opacity 300ms var(--ease-out);
-  }
-  .card:hover::before {
-    width: calc(100% - 48px);
-    opacity: 1;
-  }
-  .card:hover {
-    box-shadow:
-      var(--shadow-feature-card),
-      inset 0 0 0 1px var(--color-ember-edge),
-      0 0 32px rgb(255 106 61 / 0.07);
-  }
-  .card-cta {
-    color: var(--color-ember);
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
-  }
-  .card:hover .card-cta {
-    color: var(--color-canvas);
-    background: var(--color-ember);
+  @keyframes deal {
+    to {
+      --t: 1;
+    }
   }
 
   @media (max-width: 880px) {
-    .featured {
-      grid-template-columns: 1fr;
-      gap: 32px;
-      padding: 28px 0 0 24px;
+    .track {
+      --card-h: min(500px, 58svh);
     }
-    .featured-copy {
-      padding-right: 24px;
+    .title {
+      font-size: 24px;
     }
-    .featured-media {
-      padding: 6px 0 0 6px;
-      border-radius: 12px 0 0 0;
+    .media {
+      height: 38%;
     }
-    .featured-media img {
-      border-radius: 8px 0 0 0;
+    .summary {
+      -webkit-line-clamp: 2;
     }
-    .grid {
-      grid-template-columns: 1fr;
+    .stage {
+      grid-template-columns: 1fr !important;
+      gap: 20px !important;
+      align-content: center;
     }
-  }
-  /* Business impact */
-  .impact {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: var(--color-ember-soft);
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
-  }
-  .impact-metric {
-    font-size: 36px;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--color-ember);
-    font-variant-numeric: tabular-nums;
-  }
-  .impact-label {
-    font-size: 15px;
-    color: var(--color-pearl);
-  }
-  .impact.text {
-    align-items: center;
-    max-width: 44ch;
-  }
-  .impact.text svg {
-    flex: none;
-    width: 24px;
-    height: 24px;
-    color: var(--color-ember);
-  }
-  .impact-pill {
-    align-self: flex-start;
-    padding: 4px 12px;
-    border-radius: 999px;
-    font-size: 14px;
-    color: var(--color-pearl);
-    background: var(--color-ember-soft);
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
-  }
-  .impact-pill strong {
-    font-weight: 600;
-    color: var(--color-ember);
+    .info {
+      gap: 10px;
+    }
+    .toc {
+      display: none !important;
+    }
+    .slot {
+      width: min(440px, 84vw) !important;
+    }
   }
 
-  /* Second featured project: media on the left */
-  .featured.flip {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    padding: 40px 40px 40px 0;
-  }
-  .featured.flip .featured-media {
-    order: -1;
-    padding: 6px 6px 6px 0;
-    border-radius: 0 12px 12px 0;
-  }
-  .featured.flip .featured-media img {
-    border-radius: 0 8px 8px 0;
-  }
-
-  @media (max-width: 880px) {
-    .featured.flip {
-      grid-template-columns: 1fr;
-      padding: 28px 24px 0 0;
+  @media (prefers-reduced-motion: reduce) {
+    .slot {
+      rotate: none;
     }
-    .featured.flip .featured-copy {
-      padding: 0 0 0 24px;
-    }
-    .featured.flip .featured-media {
-      order: 0;
-      padding: 6px 6px 0 0;
-      border-radius: 0 12px 0 0;
-    }
-    .featured.flip .featured-media img {
-      border-radius: 0 8px 0 0;
+    .pcard,
+    .pcard:hover {
+      translate: none;
+      cursor: pointer;
     }
   }
 </style>

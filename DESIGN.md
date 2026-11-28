@@ -1,90 +1,72 @@
-# Authkit — Style Reference
-> Frosted glass cathedral at midnight
+# Chalkboard Studio — Style Reference
+> animated chalkboard in a design studio. A near-black wall, warm cream chalk, and five color-coded highlighters — one for each discipline.
 
 **Theme:** dark
 
 Source measurements are normalized; roles and recommendations are interpreted. Font summary lists are independent, not paired by position. HTML examples are reconstructions, not source components.
 
-AuthKit renders a midnight product-launch aesthetic: a near-black canvas with frosted-glass surfaces, a grid of faint blueprint lines, and luminous text that appears lit from behind a glass layer. Type is almost entirely white-on-dark with one vivid violet as the single functional accent — every interactive surface wears a soft inset hairline of cool blue-white rather than a hard border. Components sit on translucent layers stacked above ambient glows, with cards that look like glass plates lit from below rather than paper panels. Spacing is generous and rhythmic; the hero is a single full-bleed illuminated wordmark surrounded by floating glass cards rather than a conventional split layout.
-
 ## Portfolio implementation notes
 
-**Palette override (2026-11-26).** The portfolio keeps the Authkit structure (glass cards, grid, eyebrows, pill buttons, elevation) but replaces its colors. Where the reference below says midnight / frost / violet, read:
+The reference below comes from a motion-library website. The portfolio adopts its visual language (canvas, cream type, outline-only pills, `{ }` eyebrows, color as taxonomy, no shadows) but not its brand, wordmark, copy or illustrations.
 
-| Role | Name | Value | Token |
-|------|------|-------|-------|
-| Primary | Deep Sapphire (canvas) | `#061029` | `--color-canvas` |
-| Primary | Sapphire surface | `#0b1a42` / `#16275a` | `--color-sapphire-deep` / `--color-steel-plate` |
-| Primary | Sapphire glow (spotlight, portrait halo) | `#2d5fe6` | `--color-sapphire` |
-| Primary | Sapphire light (decor, hairlines `rgb(170 190 255 / .14)`) | `#8fa9ff` | `--color-sapphire-light` |
-| Secondary | Pearl White (headings) | `#f7f3ec` | `--color-pearl` |
-| Secondary | Pearl body / muted / dim | `#e6e1d8` / `#c4c4cf` / `#9299b3` | `--color-pearl-body` / `-muted` / `-dim` |
-| Secondary | Pearl sheen (display headings) | `linear-gradient(180deg, #fffdf8, #e9e2d4)` | `--gradient-pearl` |
-| Accent | Ember Orange | `#ff6a3d` | `--color-ember` (+ `-soft`, `-edge`) |
+- **Font:** Mori is not available → **DM Sans Variable** (one of the substitutes listed below) for everything. **JetBrains Mono** stays only for code-like data: project indices, counters, the hero code snippets. No uppercase tracked labels.
+- **Accent:** the green gradient (`--gradient-green`) is the only chromatic control: the gradient-stroked primary pill (`.btn-ember`, kept as class name) and short emphasized words (`.accent-text`). Business-impact figures use green text.
+- **Taxonomy:** the five highlighters map to the kind of project, never reused for anything else:
 
-- Ember is the only accent: primary CTAs (`.btn-ember`, dark text `#1a0b05` for contrast), project card highlights (index, edge, badges, arrows), and "live" signals (status dots, rail pulses). It replaces Void Violet.
-- Font substitutes in use: **Inter** (Untitled Sans), **Space Grotesk** (aeonikPro), **JetBrains Mono** (dotDigital).
-- Tokens live in `src/styles/global.css`.
+| Hue | Value | Token | Projects |
+|-----|-------|-------|----------|
+| Orange | `#ff8709` | `--hue-commerce` | E-commerce (Belmora) |
+| Blue | `#00bae2` | `--hue-ops` | Management systems & panels (100% Moda, Nicolino, EstacionApp) |
+| Lilac | `#9d95ff` | `--hue-product` | SaaS & products (Malbestock CRM, Mis Finanzas) |
+| Pink | `#fec5fb` | `--hue-web` | Websites & landings (UpFluent) |
+| Green | `#0ae448` | `--hue-api` | APIs & integrations (Facturación ARCA) |
+
+- **Imagery:** soft gradient "3D" blobs drawn in CSS (radial gradients lit from within) in the hero; project covers and screenshots stay as they are.
+- **Legacy tokens:** the old names (`--color-canvas`, `--color-pearl*`, `--color-ember*`, `--color-glass-edge*`, shadows) remain in `src/styles/global.css` as aliases of the new values, so older components follow the new palette. Shadows resolve to `none`.
+
+GSAP-style dark-canvas design language built for a motion library: a near-black stage where massive cream type, thin outlined pill buttons, and individually color-coded category labels create a typographic showcase rather than a traditional marketing site. The system runs on a single warm cream surface color (#fffce1) against an almost-black background, with category words each wearing their own vivid hue (green for the brand mark, orange for SVG, pink for Scroll, violet for Text, blue for UI) — color functions as taxonomy, not decoration. Typography is the hero: a single sans-serif (Mori) at six weights, pushing to 224px for the main headline with aggressive negative tracking and near-1.0 line-height, so words feel carved rather than laid out. Buttons are almost exclusively ghost-pills with 100px radius and hairline cream borders; there are no filled CTAs, which lets the gradient hero flourish and keeps every interactive element weightless.
 
 ## Tokens — Colors
 
 | Name | Value | Token | Role |
 |------|-------|-------|------|
-| Midnight Canvas | `#05060f` | `--color-midnight-canvas` | Page background, deepest card surface, badge fills — the near-black base everything else floats on |
-| Steel Plate | `#2f343e` | `--color-steel-plate` | Elevated surface, button fills for ghost/secondary actions, subtle panel backing |
-| Fog Veil | `#9da7ba` | `--color-fog-veil` | Muted body copy, card text — readable but stepped back from headlines |
-| Moon Mist | `#c7d3ea` | `--color-moon-mist` | Body text, secondary labels, muted helper copy |
-| Frost Glow | `#d1e4fa` | `--color-frost-glow` | Primary text fill for body and links, badge text, icon fills — the default luminous foreground |
-| Ice Highlight | `linear-gradient(0deg, #d8ecf8 0%, #98c0ef 100%)` | `--color-ice-highlight` | Light text on dark surfaces, inverse labels, and high-contrast captions. Do not promote it to the primary CTA color; Headline gradient — top-to-bottom fade from Ice Highlight to soft blue, used on the AuthKit wordmark and key headings |
-| Pure White | `#ffffff` | `--color-pure-white` | Button text, input text, maximum-emphasis foreground |
-| Void Violet | `#663af3` | `--color-void-violet` | Primary CTA fill — the only chromatic accent, used exclusively for the Continue/Submit button inside auth forms; vivid violet against near-black creates focused urgency without breaking the monochromatic mood |
-| Blueprint Blue | `#b6d9fc` | `--color-blueprint-blue` | Decorative icon accent, soft highlight wash on feature illustrations |
-| Ember Glow | `#e46d4c` | `--color-ember-glow` | Secondary accent — appears in demo/showcase contexts (logo recoloring swatches) for brand-color customization display |
-| Signal Blue | `#027dea` | `--color-signal-blue` | Secondary accent — appears in customization swatch grids to demonstrate brand-color options |
-| Deep Teal | `#269684` | `--color-deep-teal` | Secondary accent — appears in customization swatch grids |
-| Gridline Blue | `#3f4959` | `--color-gridline-blue` | Shadow color for outer card drop-shadows — cool dark blue-grey gives elevation a tinted, on-brand feel rather than neutral black |
-| Glass Edge | `#bad7f71f` | `--color-glass-edge` | Hairline borders on buttons, inputs, and links — inset 1px stroke of frosted blue-white that defines edges without hard lines |
-| Luminous Fill | `#c7d3ea1f` | `--color-luminous-fill` | Badge fill and soft surface tint — translucent cool white for tag backgrounds and subtle UI washes |
+| Just Black | `#0e100f` | `--color-just-black` | Page canvas, footer surface, deep section backgrounds |
+| Surface Cream | `#fffce1` | `--color-surface-cream` | Primary text, outlined button borders, nav links, card text, the default surface-light used for ghost controls and headings |
+| Surface 50 | `#7c7c6f` | `--color-surface-50` | Muted secondary text, icon fills at rest, subhead annotations, disabled-state labels |
+| Surface 25 | `#42433d` | `--color-surface-25` | Hairline borders, dividers, low-contrast outlines against the black canvas |
+| Off Black | `#191919` | `--color-off-black` | Alternative dark surface for nested panels and code blocks |
+| Shockingly Green | `linear-gradient(114.41deg, #0ae448 20.74%, #abff84 65.5%)` | `--color-shockingly-green` | Green text accent for links, tags, and emphasized short phrases. Do not promote it to the primary CTA color |
+| Light Green | `#abff84` | `--color-light-green` | Green text accent for links, tags, and emphasized short phrases. Do not promote it to the primary CTA color |
+| Orangey | `#ff8709` | `--color-orangey` | SVG category label, orange-tool icon fills, gradient endpoint in Orange Crush |
+| Pink | `#fec5fb` | `--color-pink` | Scroll category label, decorative splashes, gradient endpoint in Summer Fair |
+| Lilac | `#9d95ff` | `--color-lilac` | Text category label, thin illustrative strokes, gradient endpoint in Purple Haze |
+| Blue | `#00bae2` | `--color-blue` | UI category label, gradient endpoint in Skyfall and Emerald City |
+| Core Green | `#dfffd1` | `--color-core-green` | Subtle brand-tinted background washes for feature cards tied to the GSAP core |
+| Lipstick Pink | `#f100cb` | `--color-lipstick-pink` | Deep gradient stop for expressive decorative gradients, not used for text or UI |
 
 ## Tokens — Typography
 
-### Untitled Sans — Body, UI, buttons, inputs, badges, small headings — the working typeface for everything functional · `--font-untitled-sans`
-- **Substitute:** Inter
-- **Weights:** 400, 500, 600, 700
-- **Sizes:** 12px, 14px, 16px, 18px, 24px
-- **Line height:** 1.17, 1.20, 1.33, 1.43, 1.50, 2.29, 2.57
-- **Letter spacing:** -0.0100em
-- **Role:** Body, UI, buttons, inputs, badges, small headings — the working typeface for everything functional
-
-### aeonikPro — Display headings only — the wordmark 'AuthKit', section headings, hero copy; weight 500 at 44-48px gives the wordmark a wide, calm presence rather than a bold shout · `--font-aeonikpro`
-- **Substitute:** Space Grotesk
-- **Weights:** 400, 500
-- **Sizes:** 28px, 44px, 48px
-- **Line height:** 1.14, 1.16, 1.17, 1.20
-- **Letter spacing:** normal
-- **Role:** Display headings only — the wordmark 'AuthKit', section headings, hero copy; weight 500 at 44-48px gives the wordmark a wide, calm presence rather than a bold shout
-
-### dotDigital — All-caps eyebrow labels ('Introducing', 'Extensible by design', 'Shine bright') — 0.10em tracked monospace-flavored caps act as quiet section markers between the display type and body copy · `--font-dotdigital`
-- **Substitute:** JetBrains Mono
-- **Weights:** 400
-- **Sizes:** 15px
-- **Line height:** 1.20
-- **Letter spacing:** 0.1000em
-- **OpenType features:** `"tnum" on`
-- **Role:** All-caps eyebrow labels ('Introducing', 'Extensible by design', 'Shine bright') — 0.10em tracked monospace-flavored caps act as quiet section markers between the display type and body copy
+### Mori — Single-family system. Mori weight 600 at 224px with lh 0.9 and -0.02em tracking is the hero display; the same family at weight 400 body sizes carries every paragraph, label, and nav item. The custom face carries a slightly humanist warmth in the cream rendering that a geometric grotesque (Inter, Manrope) cannot replicate, so substitute with a humanist sans (e.g. Inter Tight or Söhne) and accept a tighter, colder fallback. · `--font-mori`
+- **Substitute:** Inter Tight, Söhne, or DM Sans
+- **Weights:** 400, 600
+- **Sizes:** 14px, 16px, 17px, 18px, 19px, 20px, 21px, 23px, 24px, 32px, 33px, 34px, 40px, 44px, 66px, 76px, 89px, 101px, 224px
+- **Line height:** 0.90–1.40
+- **Letter spacing:** -0.02em at 224px display, -0.011em at 101px and below for headings, -0.01em for body and UI
+- **Role:** Single-family system. Mori weight 600 at 224px with lh 0.9 and -0.02em tracking is the hero display; the same family at weight 400 body sizes carries every paragraph, label, and nav item. The custom face carries a slightly humanist warmth in the cream rendering that a geometric grotesque (Inter, Manrope) cannot replicate, so substitute with a humanist sans (e.g. Inter Tight or Söhne) and accept a tighter, colder fallback.
 
 ### Type Scale
 
 | Role | Family | Weight | Size | Line Height | Letter Spacing | Token |
 |------|--------|--------|------|-------------|----------------|-------|
-| caption | — | — | 12px | 1.33 | 0px | `--text-caption` |
-| body-sm | — | — | 14px | 1.43 | 0px | `--text-body-sm` |
-| body | — | — | 16px | 1.5 | -0.16px | `--text-body` |
-| subheading | — | — | 18px | 1.33 | 0px | `--text-subheading` |
-| heading-sm | — | — | 24px | 1.17 | -0.24px | `--text-heading-sm` |
-| heading | — | — | 28px | 1.14 | 0px | `--text-heading` |
-| heading-lg | — | — | 44px | 1.16 | 0px | `--text-heading-lg` |
-| display | — | — | 48px | 1.17 | 0px | `--text-display` |
+| caption | — | — | 14px | 1.4 | -0.14px | `--text-caption` |
+| body-sm | — | — | 16px | 1.15 | 0px | `--text-body-sm` |
+| body | — | — | 19px | 1.15 | 0px | `--text-body` |
+| body-lg | — | — | 23px | 1.38 | -0.23px | `--text-body-lg` |
+| subheading | — | — | 34px | 1.2 | -0.34px | `--text-subheading` |
+| heading-sm | — | — | 44px | 1.2 | -0.44px | `--text-heading-sm` |
+| heading | — | — | 66px | 1.2 | -0.66px | `--text-heading` |
+| heading-lg | — | — | 101px | 1 | -1.11px | `--text-heading-lg` |
+| display | — | — | 224px | 0.9 | -4.48px | `--text-display` |
 
 ## Tokens — Spacing & Shapes
 
@@ -96,211 +78,255 @@ AuthKit renders a midnight product-launch aesthetic: a near-black canvas with fr
 
 | Name | Value | Token |
 |------|-------|-------|
-| 4 | 4px | `--spacing-4` |
 | 8 | 8px | `--spacing-8` |
 | 12 | 12px | `--spacing-12` |
 | 16 | 16px | `--spacing-16` |
 | 20 | 20px | `--spacing-20` |
 | 24 | 24px | `--spacing-24` |
 | 32 | 32px | `--spacing-32` |
-| 36 | 36px | `--spacing-36` |
-| 40 | 40px | `--spacing-40` |
-| 48 | 48px | `--spacing-48` |
-| 56 | 56px | `--spacing-56` |
-| 100 | 100px | `--spacing-100` |
-| 120 | 120px | `--spacing-120` |
-| 200 | 200px | `--spacing-200` |
+| 76 | 76px | `--spacing-76` |
+| 96 | 96px | `--spacing-96` |
+| 108 | 108px | `--spacing-108` |
 
 ### Border Radius
 
 | Element | Value |
 |---------|-------|
-| cards | 16px |
-| badges | 6px |
-| inputs | 6px |
-| modals | 16px |
-| buttons | 999px |
-| iconContainers | 9999px |
-
-### Shadows
-
-| Name | Value | Token |
-|------|-------|-------|
-| sm | `rgba(186, 207, 247, 0.32) 0px 0px 6px 0px` | `--shadow-sm` |
-| md | `rgba(238, 186, 247, 0.24) 0px 0px 12px 0px` | `--shadow-md` |
-| subtle | `rgba(186, 215, 247, 0.12) 0px 0px 0px 1px inset` | `--shadow-subtle` |
-| subtle-2 | `rgba(199, 211, 234, 0.12) -0.5px 0.5px 1px 0px inset, rgba(186, 215, 247, 0.08) 0px 0px 96px 0px inset` | `--shadow-subtle-2` |
-| subtle-3 | `rgba(186, 214, 247, 0.06) 0px 0px 0px 1px inset` | `--shadow-subtle-3` |
-| subtle-4 | `rgba(199, 211, 234, 0.12) 0px 1px 1px 0px inset, rgba(199, 211, 234, 0.05) 0px 24px 48px 0px inset, rgba(6, 6, 14, 0.7) 0px 24px 32px 0px` | `--shadow-subtle-4` |
-| subtle-5 | `rgba(255, 255, 255, 0.1) 0px 0px 0px 1px inset` | `--shadow-subtle-5` |
-| subtle-6 | `rgba(216, 236, 248, 0.2) 0px 1px 1px 0px inset, rgba(168, 216, 245, 0.06) 0px 24px 48px 0px inset, rgba(0, 0, 0, 0.3) 0px 16px 32px 0px` | `--shadow-subtle-6` |
-| subtle-7 | `rgba(216, 236, 248, 0.2) 0px 1px 1px 0px inset, rgba(168, 216, 245, 0.06) 0px 24px 48px 0px inset` | `--shadow-subtle-7` |
-| subtle-8 | `rgba(216, 236, 248, 0.2) 0px 1px 1px 0px inset, rgba(168, 216, 245, 0.06) 0px 24px 48px 0px inset, rgba(199, 211, 234, 0.08) 0px 0px 0px 1px inset` | `--shadow-subtle-8` |
-| subtle-9 | `rgba(186, 214, 247, 0.24) 0px 0px 0px 1px inset` | `--shadow-subtle-9` |
+| cards | 8px |
+| pills | 9999px |
+| buttons | 100px |
+| smallTags | 8px |
 
 ### Layout
 
-- **Page max-width:** 1200px
-- **Section gap:** 120px
+- **Page max-width:** 1280px
+- **Section gap:** 80px
 - **Card padding:** 24px
 - **Element gap:** 16px
 
 ## Components
 
-### Pill Button (Primary Ghost)
-**Role:** Default button — used for 'Get started', 'Continue with Google/Microsoft', 'Learn more' links
+### Outlined Cream Pill Button
+**Role:** Default interactive control — navigation entry points, secondary actions, explore links
 
-999px radius, padding 8px 16px, background rgba(186,214,247,0.06) (faint frost wash), text #ffffff, 1px inset border rgba(186,215,247,0.12) of frosted blue-white. Weight 500, 14px Untitled Sans. Hover lightens the frost wash to rgba(186,214,247,0.12).
+Transparent background, #fffce1 text and 1px cream border, 100px border-radius, 15px vertical and 24px horizontal padding, Mori 18px weight 600 lh 1.05. Used for 'Tools', 'Explore Scroll', 'Explore SVG', 'Explore Text', 'Explore UI', 'Explore All Showcases'. The 100px radius plus thin border gives a high-tech, minimal-control feel; never fill these with color.
 
-### Pill Button (Outlined)
-**Role:** Secondary navigation button — header GitHub icon, secondary CTAs
+### Ghost Nav Link
+**Role:** Top navigation items, footer text links
 
-999px radius, padding 8px 16px, transparent background, text #d1e4fa, 1px inset border rgba(186,215,247,0.12). Same geometry as primary ghost; only the fill differs.
+No background, no border, #fffce1 or #7c7c6f text at 16px Mori 400 lh 1.15. Underline on hover via color shift to #fffce1. Nav row gap 6px, vertical padding 10px. Group spacing tight (6–16px) to keep the nav bar compact and editorial.
 
-### Violet CTA Button
-**Role:** Sole chromatic CTA — appears only inside auth-form mockups as the 'Continue' submit button
+### Gradient-Stroked CTA Pill
+**Role:** Primary download action — the 'Get GSAP' call-to-action
 
-Solid fill #663af3, white text, 6px radius, padding 12px 24px, weight 500. The only place a non-monochrome button appears; its vivid violet punches against the midnight palette.
+Ghost button (transparent fill) with a 1.5–2px gradient border from #0ae448 to #abff84 along 114.41deg, cream text, 100px radius, 15px/24px padding. Implemented via the --color-core-button-gradient token on the border or as a border-image. This is the only chromatic control in the system; it carries the brand green and reads as 'actionable' without violating the outlined-only rule.
 
-### Glass Card (Feature)
-**Role:** Feature cards, icon containers, section panels
+### Borderless Icon Button
+**Role:** Close, menu, utility toggle in the nav row
 
-16px radius, background rgba(186,214,247,0.03) (nearly invisible frost tint), padding 24px, no hard border. Elevation built from inset frost highlight + soft outer halo — reads as a glass plate lit from behind.
+Fully round (50% radius), no background, cream icon, 0px padding. Used sparingly for icon-only controls like the mobile menu trigger.
 
-### Auth-Form Modal Card
-**Role:** The headline product — floating login/signup cards in the hero
+### Category Color Label
+**Role:** Naming convention for each animation discipline — Scroll, SVG, Text, UI
 
-16px radius, background rgba(5,6,15,0.97), padding 24-32px. Three-layer shadow stack: top inset frost (#d8ecf8 20%), mid inset glow (#a8d8f5 6%), bottom drop (#000 30%). Floats above the hero with the central card scaled larger than its siblings.
+Mori 19–24px weight 400, single-word, rendered in a discipline-specific hue: Scroll #fec5fb, SVG #ff8709, Text #9d95ff, UI #00bae2, GSAP #0ae448, Other #abff84. Functions as the visual anchor for each section and appears as both a heading label and a nav item in the same hue. The color-to-discipline mapping is the site's signature taxonomy.
 
-### Text Input
-**Role:** Email, password, and text fields inside auth forms
+### Announcement Banner
+**Role:** Top-of-page site-wide notice (e.g. 'GSAP is now free')
 
-6px radius, background rgba(199,211,234,0.06), text #ffffff, placeholder #c7d3ea at ~60% opacity, 1px inset border rgba(186,215,247,0.12). Padding 10px horizontal. Focus state increases the border opacity to 0.24.
+Full-bleed band, cream text on near-black, centered single line at 14px Mori 400. Optional inline link rendered in Shockingly Green #0ae448. Sits at 0–40px from the top of the viewport and never carries a background tint.
 
-### Provider Button (Social Login)
-**Role:** Continue with Google / Microsoft / SSO buttons
+### Hero Display Headline
+**Role:** The 224px 'Animate Anything' statement on the landing hero
 
-Full-width pill (999px or 6px radius variant), padding 12px 16px, background rgba(199,211,234,0.06), white text, provider icon left-aligned. Divider 'OR' sits between email submit and social options in 12px muted caps.
+Mori weight 600, 224px, line-height 0.9, letter-spacing -0.02em (-4.48px), color #fffce1. The headline wraps across two lines and is allowed to bleed into the viewport edge; no max-width container. Decorative organic splashes (pinks, oranges, greens) overlap the type rather than sitting beside it.
 
-### Section Eyebrow Label
-**Role:** All-caps section markers ('Introducing', 'Extensible by design', 'Shine bright', 'Light and dark modes supported')
+### Curly-Bracket Annotation
+**Role:** Section eyebrows: '{ Why GSAP® }', '{ GSAP® Tools }', footer taglines
 
-15px dotDigital, weight 400, letter-spacing 0.10em, color #c7d3ea, centered. Flanked by thin horizontal lines that fade from transparent to rgba(186,215,247,0.12) and back.
+Small 16–19px Mori 400 cream text wrapped in literal curly braces `{ }`. Functions as a typographic signature — every section is introduced by this bracket pair. No background, no border; the brackets are the visual system.
 
-### Feature Icon Tile
-**Role:** Icon containers in the feature row (Single Sign-On, Password, MFA, Social Login, RBAC, Magic Auth)
+### Tool Feature Block
+**Role:** Discipline sections (Scroll, SVG, Text, UI) — one per animation tool
 
-9999px radius (perfect circle), ~56-64px square, background frosted tint, outlined glyph icon in #d1e4fa. Icons are line-art (1.5px stroke), mono — no fill, no color variation between tiles.
+Two-column row inside the Tools section: left side holds a large soft-rendered 3D-style shape in the tool's accent color (with internal gradient and ambient lighting); right side holds the category label in its hue, a 34–44px cream subhead, body copy at 23px, and an outlined cream pill 'Explore' button. Divided from the next block by a 1px #42433d hairline that spans the section width.
 
-### Badge / Tag
-**Role:** Category tags on integration cards (Email & Password, Social Login, MFA, SSO)
+### 3D Organic Illustration
+**Role:** Decorative hero and tool-section visual
 
-6px radius, background rgba(199,211,234,0.12), text #d1e4fa, padding 4px 8px, 12px Untitled Sans weight 500. Multi-layer inset shadow gives a faint inner glow.
+Soft 3D shapes (pill, dome, liquid blob) rendered with multi-stop gradients — typically a tool's accent color graduating into a lighter tint (e.g. blue-to-pink for Scroll, orange-to-amber for SVG). No drop shadows on the canvas; the shapes are lit from within via gradient. Containment is loose; they overlap adjacent type rather than respecting a frame.
 
-### Logo Mark (WorkOS / AuthKit)
-**Role:** Wordmark in header and hero
+### Footer
+**Role:** Closing navigation and legal block
 
-WorkOS wordmark is Untitled Sans weight 500 at 16px in #d1e4fa. The AuthKit hero wordmark is aeonikPro weight 500 at ~140-180px (display size extrapolated), filled with the Skywash vertical gradient (#d8ecf8 → #98c0ef).
+Off-black #191919 background, 1px #42433d top divider, multi-column nav with cream links at 16px Mori 400, generous 60–80px vertical padding. Includes the GSAP wordmark, link columns, and social/secondary nav. The footer shifts one surface step lighter than the page, creating a subtle terminator.
 
-### Background Grid Layer
-**Role:** Ambient page atmosphere — blueprint grid behind all sections
+### Showcase Card
+**Role:** Grid item in the Showcase section
 
-Full-bleed SVG/div layer with 1px lines at rgba(186,215,247,0.06), ~80-100px cell spacing, masked to fade at edges. A conic gradient halo sits at the top center creating a spotlight effect.
-
-### Theme Toggle (Light/Dark)
-**Role:** Demonstrates the product's light/dark mode support
-
-Pill-shaped segmented control, 999px radius, two segments (moon icon / sun icon), 32px tall. Active segment has a slightly brighter frost background; inactive is transparent.
-
-### Customization Swatch
-**Role:** Color picker tiles in the 'Your brand. Your style.' section
-
-Small 20-24px squares, 4-6px radius, filled with the brand color (violet, blue, teal, orange). Arranged in a row with 4px gaps. Labeled 'Colour' in 12px muted text.
+Near-black surface with 8px corner radius, cream heading at 24–33px, no visible border, and a contained 16:9 or 1:1 preview area. Sits in a 2–3 column grid with 24px gaps. Padding 24px on all sides; preview art overflows the card slightly to suggest motion.
 
 ## Do's and Don'ts
 
 ### Do
-- Use 999px radius for all interactive elements (buttons, social-login buttons, tag toggles); reserve 16px radius exclusively for cards and modals, 6px for badges and inputs, and 9999px for circular icon containers.
-- Build elevation from inset frost highlights + soft outer halos rather than conventional drop-shadows: pair inset rgba(216,236,248,0.2) 1px top edge with a 24-48px inset glow and a dark cool drop.
-- Use Void Violet (#663af3) exclusively for the auth-form Continue/submit CTA — never as a decorative accent or non-auth button background.
-- Set headline text in aeonikPro weight 500 at 44-48px with the Skywash vertical gradient (#d8ecf8 → #98c0ef); body and UI in Untitled Sans 400-500.
-- Place all-caps eyebrow labels (dotDigital, 15px, 0.10em tracking, #c7d3ea) centered and flanked by fading horizontal lines at rgba(186,215,247,0.12) to mark every section opening.
-- Use rgba(186,215,247,0.12) as the universal hairline border — never solid strokes; the frosted-inset edge is the system's border language.
-- Set section gaps at 120px and card padding at 24px; rhythm should feel cathedral-like rather than dense SaaS.
-- Render text in the Ice Highlight → Frost Glow → Moon Mist → Fog Veil progression (#d8ecf8 → #d1e4fa → #c7d3ea → #9da7ba) for heading → body → muted body → helper copy.
-- Use the conic-gradient spotlight halo (rgba(124,145,182,0.5) at center, fading outward) at the top of every full-bleed hero to anchor the composition.
+- Set body text and all primary UI in Mori weight 400 at 16–19px with line-height 1.15; this is the system's resting rhythm.
+- Use the five-discipline color mapping (Green = GSAP, Orange = SVG, Pink = Scroll, Violet = Text, Blue = UI) for every category label — never reuse a color for a different discipline.
+- Render every button as a 100px-radius ghost pill with a 1px cream border and #fffce1 text at Mori 600 18px; the only exception is the primary CTA, which uses a 1.5px green-to-light-green gradient stroke.
+- Push the hero headline to 224px weight 600 with line-height 0.9 and -0.02em tracking; let it bleed to the viewport edge rather than centering it inside a max-width container.
+- Introduce every section with a curly-bracket annotation in `{ }` at 16–19px Mori 400 — this bracket pair is the site's recurring signature.
+- Place a 1px #42433d hairline divider between tool feature blocks, full section width, with no padding around it.
 
 ### Don't
-- Do not introduce additional chromatic accents — the palette is monochromatic with one violet CTA; any extra hue breaks the system.
-- Do not use solid colored borders; replace them with 1px inset rgba(186,215,247,0.12) strokes to preserve the glass aesthetic.
-- Do not use bold weights (600+) on aeonikPro display headings — the wordmark's authority comes from weight 500 at large size, not volume.
-- Do not apply conventional drop-shadows; the system reads elevation through inset glow + dark halo.
-- Do not mix radius families on the same component type — every button is pill, every card is 16px, every badge is 6px.
-- Do not place white (#ffffff) on background tints brighter than rgba(186,214,247,0.12) — the contrast floor collapses.
-- Do not use the Skywash gradient on body text or buttons; reserve it for the display wordmark and the largest headings only.
-- Do not introduce light-theme colors into core tokens even though the product supports light mode; the marketing site is dark-first, and light-mode demos are a product feature, not a design-system palette.
+- Don't add filled, solid-color CTA buttons — the system is outlined-only; the gradient-stroked pill is the maximum chromatic escalation allowed.
+- Don't use pure white (#ffffff) for text or #000000 for the background — the warmth of #fffce1 cream and #0e100f off-black is what gives the system its character.
+- Don't set body type below 14px or above 23px; the type scale is binary between editorial display (66–224px) and compact UI (14–23px).
+- Don't introduce new category colors beyond the five-discipline palette; adding a sixth color dilutes the taxonomy that makes the system legible.
+- Don't apply drop shadows to cards or illustrations — depth is communicated only through gradient washes and surface-step shifts, never via box-shadow.
+- Don't break the cream-on-black pairing with reversed (cream background, black text) cards unless the design calls for a deliberate callout; the dark canvas should remain unbroken across the scroll.
+- Don't use Inter, Roboto, or system sans defaults; the Mori humanist warmth is load-bearing, and a geometric substitute collapses the editorial tone.
 
 ## Surfaces
 
 | Level | Name | Value | Purpose |
 |-------|------|-------|---------|
-| 0 | Midnight Canvas | `#05060f` | Full-bleed page background, deepest layer |
-| 1 | Steel Plate | `#2f343e` | Elevated panels, ghost-button fills |
-| 2 | Frosted Glass | `#bad6f708` | Translucent card surface — barely-visible tint that reads as glass above the canvas |
-| 3 | Deep Glass | `#05060ff7` | Auth-form modal surface — nearly opaque midnight with frosted-edge shadow stack |
+| 0 | Canvas | `#0e100f` | Page background, all sections sit on this single dark stage |
+| 1 | Nested Panel | `#191919` | Footer and code-block backgrounds, one step lifted from the canvas |
+| 2 | Cream Surface | `#fffce1` | Light surface used sparingly for callout cards or promotional panels |
 
 ## Elevation
 
-- **Auth-form modal card:** `inset 0 1px 1px rgba(216, 236, 248, 0.2), inset 0 24px 48px rgba(168, 216, 245, 0.06), 0 16px 32px rgba(0, 0, 0, 0.3)`
-- **Feature card:** `inset 0 1px 1px rgba(199, 211, 234, 0.12), inset 0 24px 48px rgba(199, 211, 234, 0.05), 0 24px 32px rgba(6, 6, 14, 0.7)`
-- **Floating auth-card (hero):** `inset 0 1px 1px rgba(216, 236, 248, 0.2), inset 0 24px 48px rgba(168, 216, 245, 0.06), 0 16px 32px rgba(0, 0, 0, 0.3)`
-- **Glow halo (behind hero wordmark):** `0 0 6px rgba(186, 207, 247, 0.32), 0 0 12px rgba(238, 186, 247, 0.24)`
+- **Tool Feature Illustration:** `none — depth comes from internal multi-stop gradients, not box-shadow`
+- **Showcase Card:** `none — separation is achieved with 8px radius and 24px gap, not elevation`
+- **CTA Pill:** `none — the gradient border is the only 'lift' indicator`
 
 ## Imagery
 
-Visuals are dominated by glass-morphism auth-form mockups (email/password inputs, social-login buttons, passwordless code-entry) rendered as floating translucent cards against the midnight canvas. Feature icons are line-art mono glyphs in #d1e4fa inside circular frosted tiles. A faint blueprint grid (1px lines at rgba(186,215,247,0.06)) covers the full page as ambient atmosphere, and a conic-gradient spotlight halo glows at the top of the hero. No photography, no lifestyle imagery, no product screenshots — the product IS the visual: login boxes arranged like glass prototypes in a dark studio.
+Imagery is dominated by soft 3D-rendered organic shapes — pills, domes, liquid blobs, abstract splashes — rendered with multi-stop gradients in the discipline accent colors (e.g. pink-to-blue for Scroll, orange-to-amber for SVG). No photography of people or places appears. The shapes are loosely contained and intentionally overlap adjacent type to suggest motion, which aligns with the product's purpose. Icons in the nav are monochrome cream and stroked at roughly 1.5px. Backgrounds are always the flat dark canvas; visual richness comes from foreground shapes and gradient typography, not from photographic content.
 
 ## Layout
 
-Full-bleed dark canvas, max-width 1200px content container centered. Hero is a single centered illuminated wordmark ('AuthKit' in gradient display type) under a small eyebrow label, with three floating glass auth-form cards layered behind/below in an overlapping fan (left card tilted left, center card scaled largest, right card tilted right). Below the hero, a light/dark theme toggle sits centered. Feature row is a horizontal 6-icon timeline with thin connecting lines between circular icon tiles. Section rhythm: every section opens with a centered eyebrow label flanked by fading horizontal lines, then a large centered heading (44-48px), then a single line of muted body copy (16-18px), max ~640px width. Customization section features a mock browser-window frame with the auth card centered, surrounded by floating UI inspector panels (color swatches, radius sliders, logo icon picker, button text field, page background field) positioned at the corners of the canvas like a design-tool workspace.
+The page is full-bleed against a single dark canvas, with content generally respecting a ~1280px max-width and generous 80–120px section gaps. The hero is intentionally edge-bleeding: a 224px headline wraps across two lines, decorative 3D shapes overlap the type, and a curly-bracket annotation plus a single outlined CTA sit in the lower third. Subsequent sections follow a repeating pattern: a curly-bracket eyebrow, then either a centered two-to-three-line headline or a two-column row (large organic illustration left, category label + subhead + body + pill button right). Sections are separated by 1px #42433d hairlines that span the full content width. The Tools section stacks four such two-column blocks vertically. The Showcase section introduces a 2–3 column card grid with 24px gaps. Navigation is a single top bar with tight 6–16px link spacing, cream 16px Mori 400 text, and the wordmark on the far left. The footer shifts to a slightly lighter #191916 surface with multi-column link lists and 60–80px vertical padding.
 
 ## Agent Prompt Guide
 
-Quick Color Reference:
-- canvas: #05060f
-- surface (frosted glass card): rgba(186,214,247,0.03)
-- surface (elevated modal): rgba(5,6,15,0.97)
-- text (headline): #d8ecf8
-- text (body): #d1e4fa
-- text (muted): #c7d3ea
-- text (helper): #9da7ba
-- border (hairline): rgba(186,215,247,0.12)
-- accent / primary action: #663af3 (filled action)
+## Quick Color Reference
+- Background: #0e100f
+- Text: #fffce1 (primary), #7c7c6f (muted)
+- Border: #42433d (hairline dividers), #fffce1 (outlined buttons)
+- Accent (GSAP brand): #0ae448
+- Accent (discipline labels): #fec5fb Scroll, #ff8709 SVG, #9d95ff Text, #00bae2 UI
+- primary action: no distinct CTA color
 
-Example Component Prompts:
+## Example Component Prompts
+1. **Hero Headline**: Create a full-bleed section on #0e100f with a two-line headline at 224px Mori weight 600, line-height 0.9, letter-spacing -4.48px, color #fffce1. A soft pink-to-blue gradient 3D blob overlaps the right edge of the second line. No max-width container; let the type breathe to the viewport edge.
 
-1. Create a Primary Action Button: #663af3 background, #ffffff text, 9999px radius, compact pill padding. Use this filled treatment for the main CTA.
+2. **Outlined Explore Button**: A pill button with 100px border-radius, 1px solid #fffce1 border, transparent fill, text 'Explore Scroll' at 18px Mori 600 lh 1.05 in #fffce1, padding 15px vertical / 24px horizontal. No hover fill — only a 1px shift to opacity 0.8 on the border.
 
-2. Section eyebrow + heading stack: eyebrow is 15px dotDigital weight 400 letter-spacing 0.10em #c7d3ea, centered, flanked by fading horizontal lines (gradient from transparent to rgba(186,215,247,0.12) to transparent). Below, heading is 44px aeonikPro weight 500 in #d8ecf8, centered. Body below is 16px Untitled Sans 400 in #c7d3ea, max-width 640px centered.
+No distinct primary action color was observed; use the extracted neutral button treatments instead of inventing a filled CTA color.
 
-3. Feature icon tile row: six circular tiles (9999px radius, 56px), background rgba(186,214,247,0.06), outlined line-art icon centered in #d1e4fa, label below in 14px Untitled Sans #c7d3ea. Tiles connected by 1px horizontal line at rgba(186,215,247,0.12).
+4. **Tool Feature Block**: Two-column row at 1280px max-width, 80px vertical gap. Left column holds a 480px soft 3D dome with a linear gradient from #fec5fb to #00bae2. Right column starts with '{ GSAP® Tools }' in 16px Mori 400 #fffce1, then 'Scroll' at 19px Mori 400 #fec5fb, then a 44px Mori 600 #fffce1 subhead, then a 23px Mori 400 #fffce1 body paragraph, then the outlined explore button.
 
-4. Ghost pill button: 999px radius, padding 8px 16px, background rgba(186,214,247,0.06), 1px inset border rgba(186,215,247,0.12), text #ffffff, 14px Untitled Sans weight 500.
-
-5. Background canvas with grid: #05060f base, 1px grid lines at rgba(186,215,247,0.06) at 80px intervals, full-bleed, masked to fade at edges. Conic-gradient spotlight at top center: conic-gradient(at 50% -5%, transparent 45%, rgba(124,145,182,0.3) 49%, rgba(124,145,182,0.5) 50%, rgba(124,145,182,0.3) 51%, transparent 55%).
-
-## Gradient System
-
-The system uses three gradient layers stacked vertically: (1) Skywash linear gradient (#d8ecf8 → #98c0ef, 0deg) fills the display wordmark and largest headings; (2) Fading hairline gradients (transparent → rgba(186,215,247,0.12) → transparent) create the section divider lines flanking every eyebrow label; (3) Conic-gradient spotlight halos (transparent → rgba(124,145,182,0.5) → transparent) sit at the top of full-bleed sections as ambient illumination. All gradients are cool-tinted; never introduce warm gradients — the palette stays in the blue-violet spectrum.
+5. **Category Label Pill**: A single word 'SVG' at 34px Mori 600 lh 1.0 in #ff8709, no background, no border. Functions as the section anchor — appears identically sized in both the section header and the corresponding nav item.
 
 ## Similar Brands
 
-- **Linear** — Same near-black canvas, monochromatic blue-white text, single vivid violet as the only chromatic accent, and floating glass-morphism product cards
-- **Vercel** — Dark-first marketing surfaces with gradient-filled display type, frosted glass UI mockups, and minimal hairline borders at low opacity
-- **Clerk** — Devtools auth-product landing with dark canvas, glass-card auth-form mockups as the hero visual, and monochrome-with-one-accent palette
-- **Radix** — Companion brand — shares the WorkOS/Radix visual lineage with blueprint-grid backgrounds, frosted surfaces, and dot-tracked all-caps eyebrow labels
-- **Stripe** — Gradient-filled display headings on dark backgrounds, translucent glass cards as product showcases, and restrained palette with one signature accent
+- **Framer** — Same single-dark-canvas treatment with massive display headlines and outlined ghost controls; both lean on typographic scale rather than color to create hierarchy.
+- **Linear** — Dark UI with a single chromatic accent reserved for the primary action, and category-level color coding for navigation items.
+- **Vercel** — Near-black canvas, cream/off-white type, hairline section dividers, and an outlined-only button system that never uses solid fills.
+- **Webflow** — Shares the editorial-display headline scale (100–200px) and the warm cream-on-dark palette, plus the sponsor-bys relationship GSAP has with Webflow.
+- **Spline** — Both feature soft 3D organic shapes as primary imagery, rendered with internal multi-stop gradients that simulate ambient lighting rather than drop shadows.
 
 ## Quick Start
 
-CSS custom properties and Tailwind v4 `@theme` blocks from the original reference are applied (subset in use) in `src/styles/global.css`.
+### CSS Custom Properties
+
+```css
+:root {
+  /* Colors */
+  --color-just-black: #0e100f;
+  --color-surface-cream: #fffce1;
+  --color-surface-50: #7c7c6f;
+  --color-surface-25: #42433d;
+  --color-off-black: #191919;
+  --color-shockingly-green: #0ae448;
+  --gradient-shockingly-green: linear-gradient(114.41deg, #0ae448 20.74%, #abff84 65.5%);
+  --color-light-green: #abff84;
+  --color-orangey: #ff8709;
+  --color-pink: #fec5fb;
+  --color-lilac: #9d95ff;
+  --color-blue: #00bae2;
+  --color-core-green: #dfffd1;
+  --color-lipstick-pink: #f100cb;
+
+  /* Typography — Font Families */
+  --font-mori: 'Mori', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Typography — Scale */
+  --text-caption: 14px;
+  --leading-caption: 1.4;
+  --tracking-caption: -0.14px;
+  --text-body-sm: 16px;
+  --leading-body-sm: 1.15;
+  --tracking-body-sm: 0px;
+  --text-body: 19px;
+  --leading-body: 1.15;
+  --tracking-body: 0px;
+  --text-body-lg: 23px;
+  --leading-body-lg: 1.38;
+  --tracking-body-lg: -0.23px;
+  --text-subheading: 34px;
+  --leading-subheading: 1.2;
+  --tracking-subheading: -0.34px;
+  --text-heading-sm: 44px;
+  --leading-heading-sm: 1.2;
+  --tracking-heading-sm: -0.44px;
+  --text-heading: 66px;
+  --leading-heading: 1.2;
+  --tracking-heading: -0.66px;
+  --text-heading-lg: 101px;
+  --leading-heading-lg: 1;
+  --tracking-heading-lg: -1.11px;
+  --text-display: 224px;
+  --leading-display: 0.9;
+  --tracking-display: -4.48px;
+
+  /* Typography — Weights */
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+
+  /* Spacing */
+  --spacing-unit: 4px;
+  --spacing-8: 8px;
+  --spacing-12: 12px;
+  --spacing-16: 16px;
+  --spacing-20: 20px;
+  --spacing-24: 24px;
+  --spacing-32: 32px;
+  --spacing-76: 76px;
+  --spacing-96: 96px;
+  --spacing-108: 108px;
+
+  /* Layout */
+  --page-max-width: 1280px;
+  --section-gap: 80px;
+  --card-padding: 24px;
+  --element-gap: 16px;
+
+  /* Border Radius */
+  --radius-sm: 1px;
+  --radius-lg: 8px;
+  --radius-full: 100px;
+  --radius-full-2: 9999px;
+
+  /* Named Radii */
+  --radius-cards: 8px;
+  --radius-pills: 9999px;
+  --radius-buttons: 100px;
+  --radius-smalltags: 8px;
+
+  /* Surfaces */
+  --surface-canvas: #0e100f;
+  --surface-nested-panel: #191919;
+  --surface-cream-surface: #fffce1;
+}
+```

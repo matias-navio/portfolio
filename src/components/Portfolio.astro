@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import RailDiagram from './RailDiagram.astro';
-import HeroCards from './HeroCards.astro';
 import Projects from './Projects.astro';
 import Experience from './Experience.astro';
 import Footer from './Footer.astro';
@@ -19,14 +18,21 @@ const t = ui[lang];
   <Nav lang={lang} />
   <main id="main">
     <section class="hero" aria-labelledby="hero-h">
+      <div class="blobs" aria-hidden="true" data-blobs>
+        <span class="blob b-pill" data-depth="1.4"><span class="shape pill"></span></span>
+        <span class="blob b-sphere" data-depth="2.2"><span class="shape sphere"></span></span>
+        <span class="blob b-dome" data-depth="0.9"><span class="shape dome"></span></span>
+      </div>
       <div class="wrap hero-copy">
-        <HeroCards lang={lang} />
-        <p class="status"><span class="live" aria-hidden="true"></span>{t.hero.status}</p>
-        <h1 id="hero-h" class="t-display sheen">{t.hero.title}</h1>
-        <p class="lead">{t.hero.lead}</p>
-        <div class="hero-actions">
-          <a class="btn btn-ember" href="#proyectos">{t.hero.cta}</a>
-          <a class="btn btn-ghost" href="#contacto">{t.hero.secondary}</a>
+        <h1 id="hero-h" class="t-display">
+          {t.hero.title} <span class="accent-text">{t.hero.titleAccent}</span>
+        </h1>
+        <div class="hero-foot">
+          <p class="eyebrow status"><span class="live" aria-hidden="true"></span>{t.hero.status}</p>
+          <div class="hero-actions">
+            <a class="btn btn-ember" href="#proyectos">{t.hero.cta}</a>
+            <a class="btn btn-ghost" href="#contacto">{t.hero.secondary}</a>
+          </div>
         </div>
       </div>
       <div class="wrap stage">
@@ -40,82 +46,224 @@ const t = ui[lang];
   <Footer lang={lang} />
 </Layout>
 
+<script>
+  /* Blobs follow the pointer a little (each at its own depth) and drift at different speeds on scroll. */
+  const wrap = document.querySelector<HTMLElement>('[data-blobs]');
+  if (wrap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const blobs = [...wrap.querySelectorAll<HTMLElement>('.blob')].map((el) => ({
+      el,
+      depth: Number(el.dataset.depth) || 1,
+      x: 0,
+      y: 0,
+    }));
+    let px = 0;
+    let py = 0;
+    addEventListener(
+      'pointermove',
+      (e) => {
+        px = e.clientX / innerWidth - 0.5;
+        py = e.clientY / innerHeight - 0.5;
+      },
+      { passive: true },
+    );
+    const tick = () => {
+      const sy = Math.min(scrollY, 900);
+      for (const b of blobs) {
+        const tx = px * 28 * b.depth;
+        const ty = py * 22 * b.depth - sy * 0.12 * b.depth;
+        b.x += (tx - b.x) * 0.08;
+        b.y += (ty - b.y) * 0.08;
+        b.el.style.setProperty('--x', `${b.x.toFixed(2)}px`);
+        b.el.style.setProperty('--y', `${b.y.toFixed(2)}px`);
+      }
+      if (visible) requestAnimationFrame(tick);
+    };
+    /* Only animate while the hero is on screen. */
+    let visible = false;
+    new IntersectionObserver(([entry]) => {
+      const was = visible;
+      visible = entry.isIntersecting;
+      if (visible && !was) requestAnimationFrame(tick);
+    }).observe(wrap);
+  }
+</script>
+
 <style>
   .hero {
-    padding-top: 104px;
-  }
-  @media (min-width: 1081px) {
-    .hero-copy {
-      min-height: 520px;
-    }
+    position: relative;
+    padding-top: 96px;
   }
   .hero-copy {
     position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    text-align: center;
-  }
-  .hero-copy > :not(.hero-cards) {
-    position: relative;
-    z-index: 1;
+    gap: 56px;
   }
   .hero-copy .t-display {
-    max-width: 18ch;
+    max-width: 11.5ch;
     padding-bottom: 0.06em;
   }
-  .status {
-    display: inline-flex;
+  .hero-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    padding: 6px 14px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-pearl-muted);
-    background: var(--surface-frost-wash);
-    border-radius: var(--radius-buttons);
-    box-shadow: var(--shadow-hairline);
+    gap: 24px;
+    padding-top: 28px;
+    border-top: 1px solid var(--color-surface-25);
+  }
+  .status {
+    font-size: 17px;
+    color: var(--color-cream-body);
   }
   .live {
-    width: 6px;
-    height: 6px;
-    background: var(--color-ember);
+    align-self: center;
+    width: 8px;
+    height: 8px;
+    margin-inline: 2px 4px;
+    background: var(--color-green);
     border-radius: var(--radius-icon);
-    box-shadow: 0 0 8px rgb(255 106 61 / 0.8);
+    animation: pulse 2.4s ease-in-out infinite;
   }
-  .lead {
-    max-width: 560px;
-    font-size: 18px;
-    line-height: 1.5;
-    color: var(--color-pearl-muted);
+  @keyframes pulse {
+    50% {
+      opacity: 0.35;
+    }
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 12px;
-    margin-top: 8px;
   }
   .stage {
-    margin-top: 72px;
+    margin-top: 96px;
   }
 
-  @media (max-width: 720px) {
+  /* Soft 3D shapes, lit from within by their gradients (no shadows).
+     .blob = position + pointer/scroll parallax (JS) + entrance pop; .shape = its own idle motion. */
+  .blobs {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 760px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .blob {
+    position: absolute;
+    display: block;
+    translate: var(--x, 0px) var(--y, 0px);
+    animation: pop 1100ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  .shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .b-pill {
+    top: 150px;
+    right: max(-40px, calc(50% - 640px));
+    width: 420px;
+    height: 170px;
+  }
+  .b-sphere {
+    top: 470px;
+    right: max(40px, calc(50% - 520px));
+    width: 190px;
+    height: 190px;
+    animation-delay: 180ms;
+  }
+  .b-dome {
+    top: 380px;
+    right: max(-60px, calc(50% - 760px));
+    width: 230px;
+    height: 120px;
+    animation-delay: 320ms;
+  }
+  .pill {
+    border-radius: 999px;
+    background:
+      radial-gradient(ellipse 45% 40% at 30% 28%, rgb(255 255 255 / 0.55), transparent 70%),
+      radial-gradient(ellipse 70% 60% at 70% 90%, rgb(40 0 80 / 0.35), transparent 70%),
+      linear-gradient(120deg, #fec5fb 10%, #9d95ff 55%, #00bae2 100%);
+    background-size: 100% 100%, 100% 100%, 180% 100%;
+    animation:
+      sway 7s ease-in-out infinite alternate,
+      sheen 6s ease-in-out infinite alternate;
+  }
+  .sphere {
+    border-radius: 50%;
+    background: radial-gradient(circle at 34% 30%, #f4ffe9 0%, #abff84 22%, #0ae448 58%, #04772a 100%);
+    animation: bob 4.6s ease-in-out infinite alternate;
+  }
+  .dome {
+    border-radius: 230px 230px 24px 24px;
+    background:
+      radial-gradient(ellipse 50% 60% at 38% 20%, rgb(255 236 200 / 0.8), transparent 70%),
+      linear-gradient(180deg, #ffb35c, #ff8709 55%, #b35300);
+    animation: rock 5.8s ease-in-out infinite alternate;
+  }
+  @keyframes pop {
+    from {
+      scale: 0.4;
+      opacity: 0;
+    }
+  }
+  @keyframes sway {
+    from {
+      transform: rotate(-30deg) translate(0, 0);
+    }
+    to {
+      transform: rotate(-16deg) translate(-24px, -20px);
+    }
+  }
+  @keyframes sheen {
+    to {
+      background-position: 0 0, 0 0, 100% 0;
+    }
+  }
+  @keyframes bob {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(-10px, -34px) scale(1.05);
+    }
+  }
+  @keyframes rock {
+    from {
+      transform: rotate(8deg) translateY(0);
+    }
+    to {
+      transform: rotate(22deg) translateY(-16px);
+    }
+  }
+
+  @media (max-width: 880px) {
     .hero {
       padding-top: 64px;
     }
-    .lead {
-      font-size: 16px;
+    .blobs {
+      height: 520px;
+    }
+    .b-pill {
+      top: 40px;
+      right: -120px;
+      width: 260px;
+      height: 104px;
+    }
+    .b-sphere,
+    .b-dome {
+      display: none;
+    }
+    .hero-copy {
+      gap: 40px;
     }
     .status {
-      font-size: 10.5px;
-      letter-spacing: 0.06em;
+      font-size: 15px;
     }
     .stage {
-      margin-top: 48px;
+      margin-top: 64px;
     }
   }
 </style>

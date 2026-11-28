@@ -121,18 +121,18 @@ const { labels } = Astro.props;
   .lightbox::backdrop {
     overflow: hidden;
     overscroll-behavior: contain;
-    background-color: rgb(3 8 22 / 0);
+    background-color: rgb(10 11 10 / 0);
     backdrop-filter: blur(6px);
     transition-property: background-color, display, overlay;
     transition-duration: 0.25s;
     transition-behavior: allow-discrete;
   }
   .lightbox[open]::backdrop {
-    background-color: rgb(3 8 22 / 0.86);
+    background-color: rgb(10 11 10 / 0.86);
   }
   @starting-style {
     .lightbox[open]::backdrop {
-      background-color: rgb(3 8 22 / 0);
+      background-color: rgb(10 11 10 / 0);
     }
   }
 
@@ -165,7 +165,7 @@ const { labels } = Astro.props;
     height: 44px;
     padding: 0;
     color: var(--color-pearl);
-    background: rgb(11 26 66 / 0.85);
+    background: rgb(25 25 25 / 0.85);
     border: 0;
     border-radius: var(--radius-icon);
     box-shadow: var(--shadow-hairline);

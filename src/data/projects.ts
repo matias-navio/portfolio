@@ -26,8 +26,12 @@ export interface ProjectImpact {
   label: L;
 }
 
+/** Highlighter color per kind of project (see DESIGN.md → Taxonomy). */
+export type ProjectCategory = 'commerce' | 'ops' | 'product' | 'web' | 'api';
+
 export interface Project {
   slug: string;
+  category: ProjectCategory;
   title: string;
   featured?: boolean;
   impact?: ProjectImpact;
@@ -46,6 +50,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'belmora',
+    category: 'commerce',
     impact: { metric: '+24%', label: { es: 'más ventas online', en: 'more online sales' } },
     title: 'Belmora',
     featured: true,
@@ -155,6 +160,7 @@ export const projects: Project[] = [
   },
   {
     slug: '100-moda',
+    category: 'ops',
     impact: { metric: '−30%', label: { es: 'menos tiempo en caja', en: 'less time at the checkout' } },
     title: '100% Moda',
     kind: { es: 'Sistema de gestión', en: 'Management system' },
@@ -279,6 +285,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nicolino',
+    category: 'ops',
     title: 'Nicolino',
     kind: { es: 'Sistema de gestión', en: 'Management system' },
     role: { es: 'Backend completo', en: 'Full backend' },
@@ -415,6 +422,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'malbestock-crm',
+    category: 'product',
     featured: true,
     impact: {
       label: {
@@ -513,8 +521,8 @@ export const projects: Project[] = [
         width: 1600,
         height: 800,
         alt: {
-          es: 'Ilustración: lo que el usuario hace en su cuenta (onboarding, productos, ventas, actividad, código de partner) actualiza solo la ficha del lead en el CRM',
-          en: 'Illustration: what the user does in their account (onboarding, products, sales, activity, partner code) updates the lead card in the CRM on its own',
+          es: 'Ilustración: completar el onboarding, cargar productos y registrar una venta actualizan solos la ficha del lead en el CRM',
+          en: 'Illustration: finishing onboarding, adding products and recording a sale update the lead card in the CRM on their own',
         },
       },
       {
@@ -545,6 +553,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'upfluent',
+    category: 'web',
     impact: {
       label: {
         es: 'Mayor presencia digital y mejora en el SEO de la página',
@@ -652,6 +661,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'facturacion-arca',
+    category: 'api',
     title: 'Facturación ARCA',
     kind: { es: 'API de integración fiscal', en: 'Tax integration API' },
     role: { es: 'Desarrollo completo · Malbecode', en: 'Full build · Malbecode' },
@@ -751,6 +761,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'estacionapp',
+    category: 'ops',
     title: 'EstacionApp',
     kind: { es: 'MVP B2B', en: 'B2B MVP' },
     role: { es: 'Desarrollo completo', en: 'Full build' },
@@ -874,6 +885,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'mis-finanzas',
+    category: 'product',
     title: 'Mis Finanzas',
     kind: { es: 'Producto personal', en: 'Personal product' },
     role: { es: 'Desarrollo completo', en: 'Full build' },

@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" width="1600" height="800">
 <defs>
   <radialGradient id="glow" cx="76%" cy="48%" r="52%">
-    <stop offset="0" stop-color="#2d5fe6" stop-opacity=".38"/>
-    <stop offset="1" stop-color="#2d5fe6" stop-opacity="0"/>
+    <stop offset="0" stop-color="#00bae2" stop-opacity=".38"/>
+    <stop offset="1" stop-color="#00bae2" stop-opacity="0"/>
   </radialGradient>
   <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-    <path d="M40 0H0V40" fill="none" stroke="#8fa9ff" stroke-opacity=".07"/>
+    <path d="M40 0H0V40" fill="none" stroke="#b4b19c" stroke-opacity=".07"/>
   </pattern>
 </defs>
-<rect width="1600" height="800" fill="#061029"/>
+<rect width="1600" height="800" fill="#0e100f"/>
 <rect width="1600" height="800" fill="url(#grid)"/>
 <rect width="1600" height="800" fill="url(#glow)"/>
-<text x="150" y="120" font-family="Consolas, 'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="3" fill="#9299b3">ANTES · PAPEL Y LÁPIZ</text>
+<text x="150" y="120" font-family="Consolas, 'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="3" fill="#7c7c6f">ANTES · PAPEL Y LÁPIZ</text>
 
 <g transform="translate(150 170) rotate(-5 230 260)">
   <rect x="10" y="14" width="460" height="520" rx="6" fill="#000" opacity=".35"/>
   <rect width="460" height="520" rx="6" fill="#f4ecd8"/>
   <g transform="translate(16 0)">
-    <line x1="0" y1="118" x2="430" y2="118" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="148" x2="430" y2="148" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="178" x2="430" y2="178" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="208" x2="430" y2="208" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="238" x2="430" y2="238" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="268" x2="430" y2="268" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="298" x2="430" y2="298" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="328" x2="430" y2="328" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="358" x2="430" y2="358" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="388" x2="430" y2="388" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="418" x2="430" y2="418" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="448" x2="430" y2="448" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="478" x2="430" y2="478" stroke="#b9c7e6" stroke-width="1"/><line x1="0" y1="508" x2="430" y2="508" stroke="#b9c7e6" stroke-width="1"/>
+    <line x1="0" y1="118" x2="430" y2="118" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="148" x2="430" y2="148" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="178" x2="430" y2="178" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="208" x2="430" y2="208" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="238" x2="430" y2="238" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="268" x2="430" y2="268" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="298" x2="430" y2="298" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="328" x2="430" y2="328" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="358" x2="430" y2="358" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="388" x2="430" y2="388" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="418" x2="430" y2="418" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="448" x2="430" y2="448" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="478" x2="430" y2="478" stroke="#b4b19c" stroke-width="1"/><line x1="0" y1="508" x2="430" y2="508" stroke="#b4b19c" stroke-width="1"/>
     <line x1="50" y1="40" x2="50" y2="520" stroke="#e27a6a" stroke-width="1.4"/>
-    <text x="10" y="74" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="26" fill="#2b3a67">Caja  — Noviembre</text>
-    <path d="M10 86 q120 6 250 0" stroke="#2b3a67" stroke-width="1.6" fill="none"/>
-    <text x="4" y="140" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="140" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Corte — Leo</text>
-    <text x="420" y="140" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$12.000</text><text x="4" y="170" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="170" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Corte + barba — Nico</text>
-    <text x="420" y="170" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$15.000</text><text x="4" y="200" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="200" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Cera x2</text>
-    <text x="420" y="200" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$9.400</text><path d="M60 194 q90 -4 120 2" stroke="#2b3a67" stroke-width="2" fill="none"/><text x="4" y="230" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="230" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Corte — Thomy</text>
-    <text x="420" y="230" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$12.000</text><text x="4" y="260" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="260" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Fiado Juan ??</text>
-    <text x="420" y="260" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$12.000</text><ellipse cx="124" cy="255" rx="82" ry="15" fill="none" stroke="#c0392b" stroke-width="1.8" transform="rotate(-2 128 255)"/><text x="4" y="290" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">26/11</text>
-    <text x="64" y="290" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Corte — Leo</text>
-    <text x="420" y="290" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">$12.000</text><text x="4" y="320" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2b3a67" fill-opacity=".75">25/11</text>
-    <text x="64" y="320" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2b3a67">Compra shampoo</text>
-    <text x="420" y="320" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2b3a67">-$30.600</text>
-    <text x="200" y="400" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="17" fill="#2b3a67">Total:  $ 4?.??0</text>
+    <text x="10" y="74" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="26" fill="#2c2d29">Caja  — Noviembre</text>
+    <path d="M10 86 q120 6 250 0" stroke="#2c2d29" stroke-width="1.6" fill="none"/>
+    <text x="4" y="140" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="140" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Corte — Leo</text>
+    <text x="420" y="140" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$12.000</text><text x="4" y="170" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="170" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Corte + barba — Nico</text>
+    <text x="420" y="170" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$15.000</text><text x="4" y="200" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="200" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Cera x2</text>
+    <text x="420" y="200" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$9.400</text><path d="M60 194 q90 -4 120 2" stroke="#2c2d29" stroke-width="2" fill="none"/><text x="4" y="230" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="230" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Corte — Thomy</text>
+    <text x="420" y="230" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$12.000</text><text x="4" y="260" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="260" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Fiado Juan ??</text>
+    <text x="420" y="260" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$12.000</text><ellipse cx="124" cy="255" rx="82" ry="15" fill="none" stroke="#c0392b" stroke-width="1.8" transform="rotate(-2 128 255)"/><text x="4" y="290" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">26/11</text>
+    <text x="64" y="290" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Corte — Leo</text>
+    <text x="420" y="290" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">$12.000</text><text x="4" y="320" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="12" fill="#2c2d29" fill-opacity=".75">25/11</text>
+    <text x="64" y="320" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="15" fill="#2c2d29">Compra shampoo</text>
+    <text x="420" y="320" text-anchor="end" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="16" fill="#2c2d29">-$30.600</text>
+    <text x="200" y="400" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="17" fill="#2c2d29">Total:  $ 4?.??0</text>
     <path d="M300 386 l40 22 M340 386 l-40 22" stroke="#c0392b" stroke-width="2"/>
     <text x="250" y="440" font-family="'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive" font-size="14" fill="#c0392b">¿cuánto quedó en caja?</text>
   </g>
-  <circle cx="40" cy="14" r="6" fill="#061029"/><circle cx="102" cy="14" r="6" fill="#061029"/><circle cx="164" cy="14" r="6" fill="#061029"/><circle cx="226" cy="14" r="6" fill="#061029"/><circle cx="288" cy="14" r="6" fill="#061029"/><circle cx="350" cy="14" r="6" fill="#061029"/><circle cx="412" cy="14" r="6" fill="#061029"/>
+  <circle cx="40" cy="14" r="6" fill="#0e100f"/><circle cx="102" cy="14" r="6" fill="#0e100f"/><circle cx="164" cy="14" r="6" fill="#0e100f"/><circle cx="226" cy="14" r="6" fill="#0e100f"/><circle cx="288" cy="14" r="6" fill="#0e100f"/><circle cx="350" cy="14" r="6" fill="#0e100f"/><circle cx="412" cy="14" r="6" fill="#0e100f"/>
   <!-- coffee stain -->
   <circle cx="380" cy="470" r="38" fill="none" stroke="#a8743a" stroke-opacity=".35" stroke-width="5"/>
 </g>
@@ -53,81 +53,81 @@
   <path d="M-18 6 L-26 9 L-18 12 Z" fill="#333"/>
 </g>
 
-<path d="M700 420 C 760 420, 780 360, 840 360 S 900 420, 950 420" fill="none" stroke="#8fa9ff" stroke-opacity=".25" stroke-width="2"/>
-<path d="M700 420 C 760 420, 780 360, 840 360 S 900 420, 950 420" fill="none" stroke="#ff6a3d" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"/>
-<path d="M942 410l14 10-14 10" fill="none" stroke="#ff6a3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M700 420 C 760 420, 780 360, 840 360 S 900 420, 950 420" fill="none" stroke="#b4b19c" stroke-opacity=".25" stroke-width="2"/>
+<path d="M700 420 C 760 420, 780 360, 840 360 S 900 420, 950 420" fill="none" stroke="#00bae2" stroke-width="2.5" stroke-dasharray="4 14" stroke-linecap="round"/>
+<path d="M942 410l14 10-14 10" fill="none" stroke="#00bae2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
 
 <g transform="translate(990 150)">
-  <rect width="480" height="536" rx="22" fill="#0b1a42" fill-opacity=".96" stroke="#8fa9ff" stroke-opacity=".26"/>
-  <circle cx="30" cy="36" r="5" fill="#ff6a3d"/>
-  <text x="46" y="41" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#f7f3ec">Nicolino</text>
+  <rect width="480" height="536" rx="22" fill="#191919" fill-opacity=".96" stroke="#b4b19c" stroke-opacity=".26"/>
+  <circle cx="30" cy="36" r="5" fill="#00bae2"/>
+  <text x="46" y="41" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#fffce1">Nicolino</text>
   <g transform="translate(328 21)">
-    <rect width="132" height="30" rx="15" fill="#061029" stroke="#8fa9ff" stroke-opacity=".18"/>
-    <rect x="3" y="3" width="63" height="24" rx="12" fill="#16275a"/>
-    <text x="34.5" y="19.5" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#f7f3ec">Vol 1</text>
-    <text x="99" y="19.5" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Vol 2</text>
+    <rect width="132" height="30" rx="15" fill="#0e100f" stroke="#b4b19c" stroke-opacity=".18"/>
+    <rect x="3" y="3" width="63" height="24" rx="12" fill="#212220"/>
+    <text x="34.5" y="19.5" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#fffce1">Vol 1</text>
+    <text x="99" y="19.5" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Vol 2</text>
   </g>
   <g transform="translate(20 70)">
 <g transform="translate(0 0)">
-  <rect width="138.66666666666666" height="76" rx="12" fill="#061029" stroke="#8fa9ff" stroke-opacity=".18"/>
-  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Caja</text>
-  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#f7f3ec">$ 22,2 M</text>
+  <rect width="138.66666666666666" height="76" rx="12" fill="#0e100f" stroke="#b4b19c" stroke-opacity=".18"/>
+  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Caja</text>
+  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#fffce1">$ 22,2 M</text>
 </g>
 <g transform="translate(150.66666666666666 0)">
-  <rect width="138.66666666666666" height="76" rx="12" fill="#061029" stroke="#8fa9ff" stroke-opacity=".18"/>
-  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Cortes</text>
-  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#f7f3ec">2.032</text>
+  <rect width="138.66666666666666" height="76" rx="12" fill="#0e100f" stroke="#b4b19c" stroke-opacity=".18"/>
+  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Cortes</text>
+  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#fffce1">2.032</text>
 </g>
 <g transform="translate(301.3333333333333 0)">
-  <rect width="138.66666666666666" height="76" rx="12" fill="#061029" stroke="#8fa9ff" stroke-opacity=".18"/>
-  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Ventas</text>
-  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#f7f3ec">133</text>
+  <rect width="138.66666666666666" height="76" rx="12" fill="#0e100f" stroke="#b4b19c" stroke-opacity=".18"/>
+  <text x="16" y="28" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Ventas</text>
+  <text x="16" y="58" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="21" font-weight="600" fill="#fffce1">133</text>
 </g></g>
   <g transform="translate(20 162)">
-    <rect width="440" height="200" rx="14" fill="#061029" stroke="#8fa9ff" stroke-opacity=".18"/>
-    <text x="20" y="30" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#e6e1d8">Ingresos mensuales</text>
-    <line x1="20" x2="420" y1="90.9" y2="90.9" stroke="#8fa9ff" stroke-opacity=".08"/><line x1="20" x2="420" y1="129.9" y2="129.9" stroke="#8fa9ff" stroke-opacity=".08"/>
-    <rect x="30.0" y="82.2" width="20" height="87.8" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="40.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">feb</text>
-      <rect x="70.0" y="83.5" width="20" height="86.5" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="80.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">mar</text>
-      <rect x="110.0" y="75.4" width="20" height="94.6" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="120.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">abr</text>
-      <rect x="150.0" y="81.3" width="20" height="88.7" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="160.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">may</text>
-      <rect x="190.0" y="91.0" width="20" height="79.0" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="200.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">jun</text>
-      <rect x="230.0" y="78.8" width="20" height="91.2" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="240.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">jul</text>
-      <rect x="270.0" y="68.1" width="20" height="101.9" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="280.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">ago</text>
-      <rect x="310.0" y="62.7" width="20" height="107.3" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="320.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">sep</text>
-      <rect x="350.0" y="55.9" width="20" height="114.1" rx="4" fill="#ff6a3d" fill-opacity="1"/>
-      <text x="360.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#e6e1d8">oct</text>
-      <text x="360.0" y="47.9" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#ff6a3d">$ 5,0 M</text><rect x="390.0" y="81.7" width="20" height="88.3" rx="4" fill="#8fa9ff" fill-opacity="0.45"/>
-      <text x="400.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#9299b3">nov</text>
+    <rect width="440" height="200" rx="14" fill="#0e100f" stroke="#b4b19c" stroke-opacity=".18"/>
+    <text x="20" y="30" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#ebe8cf">Ingresos mensuales</text>
+    <line x1="20" x2="420" y1="90.9" y2="90.9" stroke="#b4b19c" stroke-opacity=".08"/><line x1="20" x2="420" y1="129.9" y2="129.9" stroke="#b4b19c" stroke-opacity=".08"/>
+    <rect x="30.0" y="82.2" width="20" height="87.8" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="40.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">feb</text>
+      <rect x="70.0" y="83.5" width="20" height="86.5" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="80.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">mar</text>
+      <rect x="110.0" y="75.4" width="20" height="94.6" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="120.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">abr</text>
+      <rect x="150.0" y="81.3" width="20" height="88.7" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="160.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">may</text>
+      <rect x="190.0" y="91.0" width="20" height="79.0" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="200.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">jun</text>
+      <rect x="230.0" y="78.8" width="20" height="91.2" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="240.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">jul</text>
+      <rect x="270.0" y="68.1" width="20" height="101.9" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="280.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">ago</text>
+      <rect x="310.0" y="62.7" width="20" height="107.3" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="320.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">sep</text>
+      <rect x="350.0" y="55.9" width="20" height="114.1" rx="4" fill="#00bae2" fill-opacity="1"/>
+      <text x="360.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#ebe8cf">oct</text>
+      <text x="360.0" y="47.9" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#00bae2">$ 5,0 M</text><rect x="390.0" y="81.7" width="20" height="88.3" rx="4" fill="#b4b19c" fill-opacity="0.45"/>
+      <text x="400.0" y="188" text-anchor="middle" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="10" fill="#7c7c6f">nov</text>
       
   </g>
   <g transform="translate(20 384)">
-    <text x="0" y="12" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#e6e1d8">Últimas operaciones</text>
+    <text x="0" y="12" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#ebe8cf">Últimas operaciones</text>
     <g transform="translate(0 26)">
     
-    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f7f3ec">Corte</text>
-    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Efectivo</text>
-    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f7f3ec">$ 12.000</text>
+    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#fffce1">Corte</text>
+    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Efectivo</text>
+    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#fffce1">$ 12.000</text>
   </g><g transform="translate(0 62)">
-    <line x1="0" x2="440" y1="0" y2="0" stroke="#8fa9ff" stroke-opacity=".1"/>
-    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f7f3ec">Corte + barba</text>
-    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Mercado Pago</text>
-    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f7f3ec">$ 15.000</text>
+    <line x1="0" x2="440" y1="0" y2="0" stroke="#b4b19c" stroke-opacity=".1"/>
+    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#fffce1">Corte + barba</text>
+    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Mercado Pago</text>
+    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#fffce1">$ 15.000</text>
   </g><g transform="translate(0 98)">
-    <line x1="0" x2="440" y1="0" y2="0" stroke="#8fa9ff" stroke-opacity=".1"/>
-    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#f7f3ec">Cera</text>
-    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#9299b3">Efectivo</text>
-    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#f7f3ec">$ 4.700</text>
+    <line x1="0" x2="440" y1="0" y2="0" stroke="#b4b19c" stroke-opacity=".1"/>
+    <text x="0" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" fill="#fffce1">Cera</text>
+    <text x="250" y="23" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="12" fill="#7c7c6f">Efectivo</text>
+    <text x="440" y="23" text-anchor="end" font-family="'Segoe UI', Inter, system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#fffce1">$ 4.700</text>
   </g>
   </g>
 </g>
-<text x="990" y="726" font-family="Consolas, 'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="3" fill="#ff6a3d">DESPUÉS · EN LA NUBE, 2 SUCURSALES</text>
+<text x="990" y="726" font-family="Consolas, 'JetBrains Mono', ui-monospace, monospace" font-size="14" letter-spacing="3" fill="#00bae2">DESPUÉS · EN LA NUBE, 2 SUCURSALES</text>
 </svg>

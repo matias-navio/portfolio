@@ -22,8 +22,8 @@ const r = 20;
       <rect x={x + pad} y={y + pad} width={inner} height={inner} rx={r - pad} />
     </clipPath>
     <radialGradient id={glow}>
-      <stop offset="0" stop-color="#2d5fe6" stop-opacity="0.45" />
-      <stop offset="1" stop-color="#2d5fe6" stop-opacity="0" />
+      <stop offset="0" stop-color="#9d95ff" stop-opacity="0.16" />
+      <stop offset="1" stop-color="#0ae448" stop-opacity="0" />
     </radialGradient>
   </defs>
   <circle cx={cx} cy={cy} r={size * 0.95} fill={`url(#${glow})`} />
@@ -44,21 +44,20 @@ const r = 20;
 
 <style>
   .frame {
-    fill: rgb(6 16 41 / 0.97);
-    stroke: rgb(247 243 236 / 0.22);
+    fill: rgb(14 16 15 / 0.97);
+    stroke: rgb(255 252 225 / 0.22);
     stroke-width: 1;
   }
   .edge {
     fill: none;
-    stroke: rgb(170 190 255 / 0.12);
+    stroke: rgb(255 252 225 / 0.12);
     stroke-width: 1;
   }
   .dot-ring {
     fill: var(--color-canvas);
-    stroke: rgb(170 190 255 / 0.24);
+    stroke: rgb(255 252 225 / 0.24);
   }
   .dot {
     fill: var(--color-ember);
-    filter: drop-shadow(0 0 4px rgb(255 106 61 / 0.9));
   }
 </style>

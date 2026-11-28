@@ -26,8 +26,8 @@ const es = {
   nav: { projects: 'Proyectos', experience: 'Experiencia', stack: 'Stack', contact: 'Contacto', skip: 'Saltar al contenido' },
   hero: {
     status: 'Disponible · full-time · híbrido / remoto · Mendoza',
-    title: 'Full stack developer, especializado en backend.',
-    lead: 'Soy Matias Navio, desarrollador en Mendoza. Diseño y construyo backends con Java, Spring Boot y NestJS, y desarrollo el frontend con agentes de IA.',
+    title: 'Full stack developer, especializado en',
+    titleAccent: 'backend.',
     cta: 'Ver proyectos',
     secondary: 'Escribime',
     diagramLabel:
@@ -46,6 +46,9 @@ const es = {
     stack: 'Stack',
     site: 'Sitio',
     impact: 'Resultado',
+    outroTitle: '¿Tenés un proyecto en mente?',
+    outroBody: 'Contame qué necesitás y lo armamos.',
+    outroCta: 'Escribime',
     context: 'Contexto',
     built: 'Qué construí',
     engineeringEyebrow: 'Bajo el capó',
@@ -114,8 +117,8 @@ const en: Dict = {
   nav: { projects: 'Projects', experience: 'Experience', stack: 'Stack', contact: 'Contact', skip: 'Skip to content' },
   hero: {
     status: 'Available · full-time · hybrid / remote · Mendoza',
-    title: 'Full stack developer, specialized in backend.',
-    lead: "I'm Matias Navio, a developer in Mendoza, Argentina. I design and build backends with Java, Spring Boot and NestJS, and ship frontends with AI agents.",
+    title: 'Full stack developer, specialized in',
+    titleAccent: 'backend.',
     cta: 'See projects',
     secondary: 'Email me',
     diagramLabel:
@@ -134,6 +137,9 @@ const en: Dict = {
     stack: 'Stack',
     site: 'Site',
     impact: 'Result',
+    outroTitle: 'Got a project in mind?',
+    outroBody: "Tell me what you need and let's build it.",
+    outroCta: 'Email me',
     context: 'Context',
     built: 'What I built',
     engineeringEyebrow: 'Under the hood',
