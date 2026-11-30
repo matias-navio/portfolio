@@ -1,6 +1,7 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
 import { projects, projectPath } from '../data/projects';
+import Arrow from './Arrow.astro';
 
 interface Props {
   lang: Lang;
@@ -20,7 +21,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
     <div class="wrap stage">
       <div class="info">
         <p class="eyebrow">{p.eyebrow}</p>
-        <h2 id="projects-h" class="t-heading-lg sheen">{p.heading}</h2>
+        <h2 id="projects-h" class="t-heading-lg">{p.heading}</h2>
         <div class="progress" aria-hidden="true">
           <span class="t-mono count"><span data-current>01</span> / {pad(n)}</span>
           <span class="bar"><span class="fill"></span></span>
@@ -59,7 +60,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
                     {item.impact &&
                       (item.impact.metric ? (
                         <span class="impact">
-                          <strong>{item.impact.metric}</strong> {item.impact.label[lang]}
+                          <strong class="accent-text">{item.impact.metric}</strong> {item.impact.label[lang]}
                         </span>
                       ) : (
                         <span class="impact text">{item.impact.label[lang]}</span>
@@ -72,9 +73,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
                         ))}
                       </span>
                       <span class="cta" aria-hidden="true">
-                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
-                          <path d="M3 8h10M9 4l4 4-4 4" />
-                        </svg>
+                        <Arrow />
                       </span>
                     </span>
                   </span>
@@ -358,10 +357,6 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
   }
   .impact strong {
     font-weight: 600;
-    background: var(--gradient-green);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
   }
   .impact.text {
     color: var(--color-light-green);

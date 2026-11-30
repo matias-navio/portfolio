@@ -8,7 +8,6 @@
   /* Canvas & surfaces */
   --color-just-black: #0e100f;
   --color-off-black: #191919;
-  --color-surface-raised: #212220;
   --color-surface-cream: #fffce1;
   --color-surface-50: #7c7c6f;
   --color-surface-25: #42433d;
@@ -29,14 +28,9 @@
   --hue-product: #9d95ff;
   --hue-web: #fec5fb;
   --hue-api: #0ae448;
-  --color-lipstick-pink: #f100cb;
 
   /* Legacy aliases — older components keep working on the new palette */
   --color-canvas: var(--color-just-black);
-  --color-sapphire-deep: var(--color-off-black);
-  --color-steel-plate: var(--color-surface-raised);
-  --color-sapphire: var(--color-surface-25);
-  --color-sapphire-light: var(--color-cream-muted);
   --color-pearl: var(--color-cream);
   --color-pearl-body: var(--color-cream-body);
   --color-pearl-muted: var(--color-cream-muted);
@@ -48,13 +42,10 @@
   --color-ember-edge: rgb(10 228 72 / 0.4);
   --color-glass-edge: var(--color-surface-25);
   --color-glass-edge-strong: #5b5c54;
-  --color-luminous-fill: transparent;
-  --surface-frosted-glass: var(--color-off-black);
   --surface-frost-wash: rgb(255 252 225 / 0.04);
   --surface-deep-glass: var(--color-off-black);
 
   --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-sans);
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --page-max-width: 1280px;
@@ -104,11 +95,6 @@ body {
   letter-spacing: -0.01em;
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
-}
-
-/* The canvas stays flat: the old ambient grid/spotlight layer is retired. */
-.atmosphere {
-  display: none;
 }
 
 h1,
@@ -196,10 +182,6 @@ a {
   font-size: 23px;
   line-height: 1.2;
   letter-spacing: -0.015em;
-  color: var(--color-cream);
-}
-/* Kept for markup compatibility: headings are flat cream now. */
-.sheen {
   color: var(--color-cream);
 }
 /* Short emphasized phrases in the green gradient. */

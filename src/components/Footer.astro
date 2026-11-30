@@ -1,6 +1,7 @@
 ---
 import { ui, contact, whatsappUrl, type Lang } from '../i18n/ui';
 import { projects, projectPath } from '../data/projects';
+import Arrow from './Arrow.astro';
 
 interface Props {
   lang: Lang;
@@ -15,12 +16,12 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
   <div class="wrap">
     <div class="cta-card reveal-kids">
       <p class="eyebrow">{t.footer.eyebrow}</p>
-      <h2 class="t-heading-lg sheen">{t.footer.heading}</h2>
+      <h2 class="t-heading-lg">{t.footer.heading}</h2>
       <p class="pitch">{t.footer.body}</p>
       <div class="cta">
         <a class="btn btn-ember" href={wa} target="_blank" rel="noopener">
           {t.footer.whatsapp}
-          <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
+          <Arrow class="arrow" />
         </a>
         <a class="btn btn-outline" href={`mailto:${contact.email}`}>{t.footer.cta}</a>
       </div>

@@ -1,0 +1,21 @@
+---
+/** 16×16 line arrow used by links and buttons. Decorative: always hidden from assistive tech. */
+interface Props {
+  dir?: 'right' | 'left' | 'external';
+  class?: string;
+  [attr: string]: unknown;
+}
+
+const paths = {
+  right: 'M3 8h10M9 4l4 4-4 4',
+  left: 'M13 8H3M7 4 3 8l4 4',
+  external: 'M5 11 11 5M6 5h5v5',
+};
+
+// `rest` carries the parent's scope attribute, so its scoped styles still reach the svg.
+const { dir = 'right', class: className, ...rest } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" {...rest}>
+  <path d={paths[dir]} />
+</svg>
