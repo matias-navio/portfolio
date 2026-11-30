@@ -45,17 +45,17 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
             const cover = item.images?.[0];
             return (
               <li class="slot" style={`--i: ${i}; --dir: ${i % 2 ? 1 : -1}; --tilt: ${tilts[i % tilts.length]}deg; --hue: var(--hue-${item.category})`}>
-                <a class:list={['pcard', { featured: item.featured }]} href={projectPath(lang, item.slug)} draggable="false">
+                <a class:list={['pcard', { featured: item.featured }]} href={projectPath(lang, item.slug)} draggable="false" data-vt-link>
                   {cover && (
                     <span class="media">
-                      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" draggable="false" />
+                      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" draggable="false" data-vt-cover />
                     </span>
                   )}
                   <span class="body">
                     <span class="t-mono idx">
                       <span class="num">{pad(i + 1)}</span> · {item.kind[lang]}
                     </span>
-                    <span class="title">{item.title}</span>
+                    <span class="title" data-vt-title>{item.title}</span>
                     {item.impact &&
                       (item.impact.metric ? (
                         <span class="impact">

@@ -49,7 +49,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
       <p class="eyebrow" style={`--hue: var(--hue-${project.category})`}>
         {String(idx + 1).padStart(2, '0')} · <span class="kind">{project.kind[lang]}</span>
       </p>
-      <h1 class="t-display sheen">{project.title}</h1>
+      <h1 class="t-display sheen" style="view-transition-name: project-title">{project.title}</h1>
       <p class="lead">{project.summary[lang]}</p>
 
       {
@@ -112,7 +112,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
             data-h={cover.height}
             aria-label={`${p.zoom}: ${cover.alt[lang]}`}
           >
-            <img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt[lang]} fetchpriority="high" decoding="async" />
+            <img src={cover.src} width={cover.width} height={cover.height} alt={cover.alt[lang]} style="view-transition-name: project-cover" fetchpriority="high" decoding="async" />
             <span class="zoom-hint" aria-hidden="true">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3" /></svg>
             </span>
@@ -122,18 +122,18 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     }
 
     <section class="wrap block" aria-labelledby="ctx-h">
-      <header class="section-head">
+      <header class="section-head reveal-kids">
         <h2 class="eyebrow" id="ctx-h">{p.context}</h2>
         <p class="body">{project.context[lang]}</p>
       </header>
     </section>
 
     <section class="wrap block" aria-labelledby="built-h">
-      <header class="section-head">
+      <header class="section-head reveal-kids">
         <p class="eyebrow">{project.title}</p>
         <h2 id="built-h" class="t-heading-lg sheen">{p.built}</h2>
       </header>
-      <ol class="features">
+      <ol class="features reveal-kids">
         {
           project.features.map((f, i) => (
             <li class="glass">
@@ -149,11 +149,11 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     {
       project.engineering && (
         <section class="wrap block" aria-labelledby="eng-h">
-          <header class="section-head">
+          <header class="section-head reveal-kids">
             <p class="eyebrow">{p.engineeringEyebrow}</p>
             <h2 id="eng-h" class="t-heading-lg sheen">{p.engineering}</h2>
           </header>
-          <ul class="eng">
+          <ul class="eng reveal-kids">
             {project.engineering.map((e) => (
               <li class="eng-card glass">
                 <div class="eng-head">
@@ -184,10 +184,10 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     {
       shots.length > 0 && (
         <section class="wrap block" aria-labelledby="gal-h">
-          <header class="section-head">
+          <header class="section-head reveal-kids">
             <h2 class="eyebrow" id="gal-h">{p.gallery}</h2>
           </header>
-          <div class="gallery">
+          <div class="gallery reveal-kids">
             {shots.map((img) => (
               <figure class="frame">
                 <button
@@ -214,7 +214,7 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     }
 
     <section class="wrap block" aria-labelledby="stack-h">
-      <div class="ledger glass">
+      <div class="ledger glass reveal">
         <div class="ledger-row">
           <h2 id="stack-h" class="t-mono">{p.stack}</h2>
           <ul class="techs">
@@ -235,10 +235,10 @@ server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
     </section>
 
     <nav class="wrap block" aria-label={p.next}>
-      <a class="next glass" href={projectPath(lang, next.slug)}>
+      <a class="next glass" href={projectPath(lang, next.slug)} data-vt-link>
         <span class="t-mono">{p.next}</span>
         <span class="next-title">
-          <span class="t-heading-lg sheen">{next.title}</span>
+          <span class="t-heading-lg sheen" data-vt-title>{next.title}</span>
           <span class="next-arrow" aria-hidden="true">
             <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
           </span>

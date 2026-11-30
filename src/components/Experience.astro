@@ -1,5 +1,6 @@
 ---
 import { ui, stack, type Lang, type StackGroup } from '../i18n/ui';
+import { projectPath } from '../data/projects';
 import TechChip from './TechChip.astro';
 
 interface Props {
@@ -20,20 +21,45 @@ const icons: Record<StackGroup, string> = {
 ---
 
 <section id="experiencia" class="wrap section" aria-labelledby="exp-h">
-  <header class="section-head">
+  <header class="section-head reveal-kids">
     <p class="eyebrow">{t.experience.eyebrow}</p>
     <h2 id="exp-h" class="t-heading-lg sheen">{t.experience.heading}</h2>
   </header>
-  <ol class="rows glass">
+  <ol class="timeline">
     {
       t.experience.rows.map((r) => (
-        <li class="row">
-          <span class="t-mono period">{r.period}</span>
-          <div class="who">
-            <h3 class="t-heading-sm">{r.role}</h3>
-            <p class="org">{r.org}</p>
-          </div>
-          <p class="desc">{r.body}</p>
+        <li class:list={['job', { current: r.current }]}>
+          <span class="node" aria-hidden="true" />
+          <article class="card glass">
+            <header class="job-head">
+              <h3 class="t-heading-sm">
+                {r.role} <span class="org">· {r.org}</span>
+              </h3>
+              <p class="when">
+                <span class="t-mono">{r.period}</span>
+                {r.current && <span class="now">{t.experience.current}</span>}
+              </p>
+            </header>
+
+            <ul class="wins reveal-kids">
+              {r.wins.map((w) => {
+                const Row = w.project ? 'a' : 'div';
+                return (
+                  <li>
+                    <Row class="win" href={w.project && projectPath(lang, w.project)}>
+                      <strong class="metric">{w.metric}</strong>
+                      <span class="label">{w.label}</span>
+                      {w.project && (
+                        <svg class="go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                          <path d="M3 8h10M9 4l4 4-4 4" />
+                        </svg>
+                      )}
+                    </Row>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
         </li>
       ))
     }
@@ -41,11 +67,11 @@ const icons: Record<StackGroup, string> = {
 </section>
 
 <section id="stack" class="wrap section" aria-labelledby="stack-h">
-  <header class="section-head">
+  <header class="section-head reveal-kids">
     <p class="eyebrow">{t.stack.eyebrow}</p>
     <h2 id="stack-h" class="t-heading-lg sheen">{t.stack.heading}</h2>
   </header>
-  <ul class="stack">
+  <ul class="stack reveal-kids">
     {
       stack.map((g) => (
         <li class="group glass">
@@ -75,33 +101,164 @@ const icons: Record<StackGroup, string> = {
     padding-top: var(--section-gap);
   }
 
-  .rows {
-    padding: 8px var(--card-padding);
-  }
-  .row {
+  /* Experience: vertical timeline, one card per job, achievements first. */
+  .timeline {
+    position: relative;
     display: grid;
-    grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.4fr);
     gap: 24px;
-    padding-block: 24px;
+    view-timeline: --exp block;
   }
-  .row + .row {
-    border-top: 1px solid var(--color-glass-edge);
+  .timeline::before {
+    content: '';
+    position: absolute;
+    inset: 12px auto 12px 7px;
+    width: 1px;
+    background: linear-gradient(var(--color-ember), var(--color-glass-edge) 40%, transparent);
+    transform-origin: top;
   }
-  .period {
-    padding-top: 5px;
-  }
-  .who {
+  .job {
+    position: relative;
     display: grid;
-    gap: 4px;
-    align-content: start;
+    grid-template-columns: 15px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .node {
+    position: relative;
+    margin-top: 30px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--color-canvas);
+    box-shadow: inset 0 0 0 1px var(--color-glass-edge-strong);
+  }
+  .current .node {
+    background: var(--color-ember);
+    box-shadow: 0 0 0 5px var(--color-ember-soft);
+  }
+  .current .node::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 1px var(--color-ember-edge);
+    animation: ping 2.4s var(--ease-out) infinite;
+  }
+  @keyframes ping {
+    from {
+      transform: scale(1);
+      opacity: 1;
+    }
+    to {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  .card {
+    display: grid;
+    gap: 8px;
+    padding: var(--card-padding) var(--card-padding) 8px;
+  }
+  .job-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 24px;
+    padding-bottom: 8px;
   }
   .org {
-    font-size: 15px;
     color: var(--color-pearl-muted);
+    font-weight: 400;
   }
-  .desc {
-    max-width: 56ch;
+  .when {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .now {
+    padding: 2px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-ember);
+    background: var(--color-ember-soft);
+    border-radius: var(--radius-buttons);
+    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
+  }
+
+  /* Achievements: one quiet row each, figure left, sentence right. */
+  .win {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 16px;
+    align-items: baseline;
+    gap: 24px;
+    padding-block: 16px;
+    border-top: 1px solid var(--color-glass-edge);
+    color: inherit;
+    text-decoration: none;
+  }
+  .metric {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    background: var(--gradient-green);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .label {
+    color: var(--color-pearl-body);
+  }
+  .go {
+    width: 16px;
+    height: 16px;
+    align-self: center;
     color: var(--color-pearl-dim);
+    transition:
+      color 0.2s,
+      translate 0.2s var(--ease-out);
+  }
+  a.win:hover .go,
+  a.win:focus-visible .go {
+    color: var(--color-ember);
+    translate: 3px 0;
+  }
+  a.win:hover .label {
+    color: var(--color-pearl);
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .timeline::before {
+        animation: draw linear both;
+        animation-timeline: --exp;
+        animation-range: entry 10% cover 55%;
+      }
+      .card {
+        animation: rise linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 45%;
+      }
+    }
+  }
+  @keyframes draw {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 32px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .current .node::after {
+      animation: none;
+    }
   }
 
   .stack {
@@ -149,15 +306,27 @@ const icons: Record<StackGroup, string> = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 880px) {
-    .row {
-      grid-template-columns: 1fr;
-      gap: 8px;
-    }
-  }
   @media (max-width: 600px) {
     .stack {
       grid-template-columns: 1fr;
+    }
+    .job {
+      grid-template-columns: 11px minmax(0, 1fr);
+      gap: 14px;
+    }
+    .timeline::before {
+      left: 5px;
+    }
+    .node {
+      width: 11px;
+      height: 11px;
+    }
+    .win {
+      grid-template-columns: minmax(0, 1fr) 16px;
+      gap: 4px 16px;
+    }
+    .metric {
+      grid-column: 1 / -1;
     }
   }
 </style>

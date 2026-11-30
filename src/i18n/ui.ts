@@ -12,6 +12,16 @@ export const contact = {
 export const whatsappUrl = (message: string) =>
   `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 
+/** One job in the Experience section: what changed for the client, nothing else. */
+export interface ExperienceRow {
+  period: string;
+  current: boolean;
+  role: string;
+  org: string;
+  /** `metric` is the short figure on the left; `project` links the row to its case study. */
+  wins: { metric: string; label: string; project?: string }[];
+}
+
 export type StackGroup = 'java' | 'node' | 'front' | 'data' | 'infra' | 'integrations';
 
 export const stack: { id: StackGroup; items: string[] }[] = [
@@ -68,26 +78,33 @@ const es = {
   experience: {
     eyebrow: 'Trayectoria',
     heading: 'Experiencia',
+    current: 'Actual',
     rows: [
       {
         period: 'mar 2025 — hoy',
-        role: 'Tech Lead',
+        current: true,
+        role: 'Analista desarrollador full stack',
         org: 'Malbecode',
-        body: 'Agencia de software a medida, equipo de 4. Siete proyectos entregados: aseguradora, gimnasio, barbería, estaciones de servicio y más.',
+        wins: [
+          { metric: '−30%', label: 'de tiempo en caja en un comercio mayorista', project: '100-moda' },
+          { metric: '+42%', label: 'de eficiencia en la gestión de ese mismo comercio', project: '100-moda' },
+          { metric: '100% digital', label: 'un gimnasio con app mobile, panel web y acceso con huella' },
+          { metric: 'Papel → web', label: 'una barbería que dejó el cuaderno por un panel web', project: 'nicolino' },
+        ],
       },
       {
         period: 'abr 2024 — abr 2025',
+        current: false,
         role: 'Backend Developer',
         org: 'Cornerstone IT',
-        body: 'Backend con Java 17 y Spring Boot 3 sobre MySQL: endpoints, módulos y validaciones. Microservicios con Spring Cloud (Eureka) y Docker, en Scrum.',
+        wins: [
+          {
+            metric: '2 h → 5 min',
+            label: 'por venta en un e-commerce: de cerrarla por WhatsApp a pagos y envíos integrados',
+          },
+        ],
       },
-      {
-        period: '2022 — 2024',
-        role: 'Analista Programador Universitario',
-        org: 'Universidad Champagnat',
-        body: 'Título en trámite.',
-      },
-    ],
+    ] as ExperienceRow[],
   },
   stack: {
     eyebrow: 'Herramientas',
@@ -161,26 +178,33 @@ const en: Dict = {
   experience: {
     eyebrow: 'Track record',
     heading: 'Experience',
+    current: 'Current',
     rows: [
       {
         period: 'Mar 2025 — now',
-        role: 'Tech Lead',
+        current: true,
+        role: 'Full Stack Analyst Developer',
         org: 'Malbecode',
-        body: 'Custom software agency, team of 4. Seven projects delivered: insurance, gym, barbershop, gas stations and more.',
+        wins: [
+          { metric: '−30%', label: 'less checkout time at a wholesale store', project: '100-moda' },
+          { metric: '+42%', label: 'more efficient management at that same store', project: '100-moda' },
+          { metric: '100% digital', label: 'a gym with a mobile app, web panel and fingerprint access' },
+          { metric: 'Paper → web', label: 'a barbershop that swapped its notebook for a web panel', project: 'nicolino' },
+        ],
       },
       {
         period: 'Apr 2024 — Apr 2025',
+        current: false,
         role: 'Backend Developer',
         org: 'Cornerstone IT',
-        body: 'Backend with Java 17 and Spring Boot 3 on MySQL: endpoints, modules and validations. Microservices with Spring Cloud (Eureka) and Docker, in Scrum.',
+        wins: [
+          {
+            metric: '2 h → 5 min',
+            label: 'per sale on an e-commerce site: from closing it over WhatsApp to built-in payments and shipping',
+          },
+        ],
       },
-      {
-        period: '2022 — 2024',
-        role: 'University Programming Analyst',
-        org: 'Universidad Champagnat',
-        body: 'Degree in process.',
-      },
-    ],
+    ] as ExperienceRow[],
   },
   stack: {
     eyebrow: 'Toolbox',

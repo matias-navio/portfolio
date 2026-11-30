@@ -49,6 +49,26 @@ const ogAlt = `${t.meta.title}`;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
+    <script is:inline>
+      // Cross-document view transitions: when leaving through a project card (or the
+      // "next project" link), hand its cover and title the names the detail page uses,
+      // so they morph into place. Names must be unique, so clear the page's own first.
+      if ('onpageswap' in window) {
+        addEventListener('pageswap', (e) => {
+          if (!e.viewTransition || !e.activation) return;
+          const to = new URL(e.activation.entry.url).pathname;
+          const link = [...document.querySelectorAll('[data-vt-link]')].find((a) => new URL(a.href).pathname === to);
+          if (!link) return;
+          for (const name of ['project-title', 'project-cover']) {
+            for (const el of document.querySelectorAll('[style*="' + name + '"]')) el.style.viewTransitionName = 'none';
+          }
+          const title = link.querySelector('[data-vt-title]');
+          const cover = link.querySelector('[data-vt-cover]');
+          if (title) title.style.viewTransitionName = 'project-title';
+          if (cover) cover.style.viewTransitionName = 'project-cover';
+        });
+      }
+    </script>
   </head>
   <body>
     <div class="atmosphere" aria-hidden="true"></div>

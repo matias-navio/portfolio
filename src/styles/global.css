@@ -346,6 +346,102 @@ a:hover > .arrow {
   transform: translateX(2px);
 }
 
+/* ---------- Motion ----------
+   Everything below is progressive enhancement: without support (or with reduced motion)
+   the page simply renders in its final state. Only transform/opacity are animated. */
+
+/* Page-to-page transitions (MPA). The nav keeps its own snapshot so it stays put. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+::view-transition-old(root) {
+  animation: 200ms var(--ease-out) both vt-out;
+}
+::view-transition-new(root) {
+  animation: 460ms var(--ease-out) 40ms both vt-in;
+}
+::view-transition-group(project-cover),
+::view-transition-group(project-title) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+/* Scroll reveals: `.reveal` animates itself, `.reveal-kids` staggers its children.
+   Children pick their offset from --i (set below by position, or inline). */
+.reveal-kids > :nth-child(2) { --i: 1; }
+.reveal-kids > :nth-child(3) { --i: 2; }
+.reveal-kids > :nth-child(4) { --i: 3; }
+.reveal-kids > :nth-child(5) { --i: 4; }
+.reveal-kids > :nth-child(n + 6) { --i: 5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    /* Runs from the moment an element peeks in until it is ~a third of the way up the
+       screen, so the motion happens where the eye is, not at the very bottom edge. */
+    .reveal,
+    .reveal-kids > * {
+      animation: reveal-up auto cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) cover calc(32% + var(--i, 0) * 4%);
+    }
+    /* Big section headings wipe up out of their own line, like the hero title. */
+    .reveal-kids > .t-heading-lg {
+      animation-name: heading-in;
+    }
+    /* The footer sits at the end of the page and can never scroll a third of the way
+       up, so it finishes as soon as it is fully on screen instead. */
+    .footer .reveal-kids > * {
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(70% + var(--i, 0) * 6%);
+    }
+  }
+}
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 96px;
+    scale: 0.94;
+  }
+}
+@keyframes heading-in {
+  from {
+    opacity: 0;
+    translate: 0 0.45em;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(-0.2em -0.2em -0.3em -0.2em);
+  }
+}
+
+/* Buttons give a little under the finger. */
+.btn {
+  transition:
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    opacity 160ms var(--ease-out),
+    scale 160ms var(--ease-out);
+}
+.btn:active {
+  scale: 0.96;
+}
+
 @media (max-width: 720px) {
   :root {
     --section-gap: 96px;
@@ -366,4 +462,12 @@ a:hover > .arrow {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* The card cover and the detail cover have different aspect ratios: crop instead of stretching. */
+::view-transition-old(project-cover),
+::view-transition-new(project-cover) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
 }
