@@ -1,5 +1,6 @@
 ---
 import { ui, type Lang } from '../i18n/ui';
+import ContactLinks from './ContactLinks.astro';
 
 interface Props {
   lang: Lang;
@@ -32,6 +33,7 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     </nav>
 
     <div class="actions">
+      <ContactLinks lang={lang} class="nav-contact" />
       <a class="lang" href={otherHref} hreflang={other} lang={other} aria-label={t.switchLabel}>
         <span class:list={{ on: lang === 'es' }}>ES</span>
         <span class:list={{ on: lang === 'en' }}>EN</span>
@@ -41,6 +43,22 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   </div>
   <span class="scroll-bar" aria-hidden="true"></span>
 </header>
+
+<!-- Phones: the nav has no room for the channels, so they float at the bottom of the screen
+     until the contact section itself is on screen. -->
+<div class="dock" data-dock>
+  <ContactLinks lang={lang} />
+</div>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const footer = document.getElementById('contacto');
+  if (dock && footer) {
+    new IntersectionObserver(([entry]) => dock.classList.toggle('away', entry.isIntersecting), {
+      rootMargin: '0px 0px -15% 0px',
+    }).observe(footer);
+  }
+</script>
 
 <style>
   .nav {
@@ -169,6 +187,53 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
   }
   .lang:hover span:not(.on) {
     color: var(--color-pearl-body);
+  }
+
+  .nav-contact {
+    margin-right: 4px;
+    padding-right: 12px;
+    border-right: 1px solid var(--color-glass-edge);
+  }
+
+  .dock {
+    display: none;
+  }
+
+  @media (max-width: 960px) {
+    .nav-contact {
+      display: none;
+    }
+    .dock {
+      position: fixed;
+      left: 50%;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: block;
+      padding: 6px 10px;
+      background: rgb(25 25 25 / 0.82);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      border-radius: var(--radius-buttons);
+      box-shadow: var(--shadow-hairline), 0 12px 32px rgb(0 0 0 / 0.45);
+      translate: -50% 0;
+      view-transition-name: contact-dock;
+      transition:
+        translate 320ms var(--ease-out),
+        opacity 320ms var(--ease-out);
+    }
+    .dock :global(a) {
+      width: 44px;
+      height: 44px;
+    }
+    .dock :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+    .dock.away {
+      opacity: 0;
+      translate: -50% 140%;
+      pointer-events: none;
+    }
   }
 
   @media (max-width: 720px) {

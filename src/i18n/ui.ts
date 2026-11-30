@@ -54,8 +54,6 @@ const es = {
     eyebrow: 'Trabajo seleccionado',
     heading: 'Proyectos',
     private: 'Repositorio privado',
-    view: 'Ver proyecto',
-    visit: 'Visitar sitio',
     back: 'Proyectos',
     role: 'Rol',
     kind: 'Tipo',
@@ -128,6 +126,7 @@ const es = {
     groups: { contact: 'Contacto', projects: 'Proyectos', site: 'Idioma' },
     rights: 'Mendoza, Argentina',
   },
+  contactBar: 'Contacto directo',
   switchLabel: 'View in English',
 };
 
@@ -154,8 +153,6 @@ const en: Dict = {
     eyebrow: 'Selected work',
     heading: 'Projects',
     private: 'Private repository',
-    view: 'View project',
-    visit: 'Visit site',
     back: 'Projects',
     role: 'Role',
     kind: 'Type',
@@ -228,6 +225,7 @@ const en: Dict = {
     groups: { contact: 'Contact', projects: 'Projects', site: 'Language' },
     rights: 'Mendoza, Argentina',
   },
+  contactBar: 'Direct contact',
   switchLabel: 'Ver en español',
 };
 
