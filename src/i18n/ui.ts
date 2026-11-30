@@ -4,7 +4,13 @@ export const contact = {
   email: 'naviomatias2@gmail.com',
   linkedin: 'https://www.linkedin.com/in/matias-navio-69304a218',
   github: 'https://github.com/matias-navio',
+  /** Argentine mobile in international format for wa.me (54 + 9 + area code without 0 + number). */
+  whatsapp: '5492634673922',
 };
+
+/** WhatsApp link that opens the chat with a prefilled message. */
+export const whatsappUrl = (message: string) =>
+  `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export type StackGroup = 'java' | 'node' | 'front' | 'data' | 'infra' | 'integrations';
 
@@ -100,6 +106,8 @@ const es = {
     heading: '¿Trabajamos juntos?',
     body: 'Busco un rol full stack o backend, full-time, híbrido o remoto desde Mendoza.',
     cta: 'Enviar email',
+    whatsapp: 'Escribime por WhatsApp',
+    whatsappMessage: 'Hola Matias, vi tu portfolio y me gustaría hablar con vos sobre una oportunidad.',
     groups: { contact: 'Contacto', projects: 'Proyectos', site: 'Idioma' },
     rights: 'Mendoza, Argentina',
   },
@@ -191,6 +199,8 @@ const en: Dict = {
     heading: 'Work together?',
     body: 'Looking for a full-time full stack or backend role, hybrid or remote from Mendoza, Argentina.',
     cta: 'Send email',
+    whatsapp: 'Message me on WhatsApp',
+    whatsappMessage: 'Hi Matias, I saw your portfolio and would like to talk with you about an opportunity.',
     groups: { contact: 'Contact', projects: 'Projects', site: 'Language' },
     rights: 'Mendoza, Argentina',
   },

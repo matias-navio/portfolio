@@ -1,5 +1,5 @@
 ---
-import { ui, contact, type Lang } from '../i18n/ui';
+import { ui, contact, whatsappUrl, type Lang } from '../i18n/ui';
 import { projects, projectPath } from '../data/projects';
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = ui[lang];
 const year = new Date().getFullYear();
+const wa = whatsappUrl(t.footer.whatsappMessage);
 ---
 
 <footer id="contacto" class="footer">
@@ -17,11 +18,11 @@ const year = new Date().getFullYear();
       <h2 class="t-heading-lg sheen">{t.footer.heading}</h2>
       <p class="pitch">{t.footer.body}</p>
       <div class="cta">
-        <span class="mail">{contact.email}</span>
-        <a class="btn btn-ember" href={`mailto:${contact.email}`}>
-          {t.footer.cta}
+        <a class="btn btn-ember" href={wa} target="_blank" rel="noopener">
+          {t.footer.whatsapp}
           <svg class="arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg>
         </a>
+        <a class="btn btn-outline" href={`mailto:${contact.email}`}>{t.footer.cta}</a>
       </div>
     </div>
 
@@ -29,6 +30,7 @@ const year = new Date().getFullYear();
       <div>
         <h3>{t.footer.groups.contact}</h3>
         <ul>
+          <li><a href={wa} target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a href={`mailto:${contact.email}`}>Email</a></li>
           <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href={contact.github} target="_blank" rel="noopener">GitHub</a></li>
@@ -92,20 +94,6 @@ const year = new Date().getFullYear();
     gap: 12px;
     margin-top: 16px;
   }
-  .mail {
-    display: inline-flex;
-    align-items: center;
-    min-height: 40px;
-    padding: 8px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: var(--color-pure-white);
-    background: rgb(255 252 225 / 0.06);
-    border-radius: var(--radius-buttons);
-    box-shadow: var(--shadow-hairline);
-    user-select: all;
-  }
-
   .cols {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 180px)) 1fr;
@@ -148,9 +136,6 @@ const year = new Date().getFullYear();
     .cta,
     .cta > * {
       width: 100%;
-    }
-    .mail {
-      justify-content: center;
     }
     .cols {
       grid-template-columns: repeat(2, 1fr);
