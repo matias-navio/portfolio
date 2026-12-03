@@ -33,7 +33,7 @@ const STRIPS = 18;
           projects.map((item, i) => {
             const cover = item.images?.[0];
             return (
-              <li class="slot" style={`--i: ${i}; --hue: var(--hue-${item.category})`}>
+              <li class="slot" style={`--i: ${i}; --hue: var(--hue-${item.category})`} data-cover={cover?.src}>
                 <a class="pcard" href={projectPath(lang, item.slug)} draggable="false" data-vt-link data-cursor={p.cursor}>
                   {/* Wheel mode: the cover sliced into strips laid on the cylinder. */}
                   {cover && (
@@ -179,6 +179,70 @@ const STRIPS = 18;
       sync(pos);
     }
 
+    /* Opening a project: the card lifts off the wheel and grows to fill the screen, then the
+       project page takes over and assembles itself (see .assemble in ProjectDetail). */
+    let leaving = false;
+    const open = (i: number, href: string) => {
+      const slot = slots[i];
+      const strips = [...slot.querySelectorAll('.curve i')].map((el) => el.getBoundingClientRect());
+      if (!strips.length) return false;
+      const box = {
+        left: Math.min(...strips.map((r) => r.left)),
+        top: Math.min(...strips.map((r) => r.top)),
+        right: Math.max(...strips.map((r) => r.right)),
+        bottom: Math.max(...strips.map((r) => r.bottom)),
+      };
+      const ov = document.createElement('div');
+      ov.className = 'expand';
+      ov.setAttribute('aria-hidden', 'true');
+      ov.style.setProperty('--hue', slot.style.getPropertyValue('--hue'));
+      // The card turns into the page itself: it grows as a card surface and ends in the page's color.
+      const root = getComputedStyle(document.documentElement);
+      const pageBg = root.getPropertyValue('--color-canvas').trim() || root.backgroundColor;
+      const cardBg = root.getPropertyValue('--color-off-black').trim();
+      const edge = 'inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, transparent)';
+      const img = document.createElement('img');
+      img.src = slot.dataset.cover!;
+      img.alt = '';
+      ov.append(img);
+      document.body.append(ov);
+      section.classList.add('leaving');
+      leaving = true;
+      const px = (n: number) => `${n}px`;
+      const timing = { duration: 620, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' } as const;
+      // The cover lets go early, so what fills the screen is a blank page, not the image.
+      img.animate([{ opacity: 1 }, { opacity: 0, offset: 0.5 }, { opacity: 0 }], timing);
+      ov.animate(
+        [
+          { left: px(box.left), top: px(box.top), width: px(box.right - box.left), height: px(box.bottom - box.top), borderRadius: '12px', backgroundColor: cardBg, boxShadow: edge },
+          { backgroundColor: cardBg, boxShadow: edge, offset: 0.8 },
+          { left: '0px', top: '0px', width: px(innerWidth), height: px(innerHeight), borderRadius: '0px', backgroundColor: pageBg, boxShadow: 'inset 0 0 0 1px transparent' },
+        ],
+        timing,
+      ).finished.then(() => {
+        sessionStorage.setItem('assemble', '1');
+        location.href = href;
+      });
+      return true;
+    };
+    for (const [i, slot] of slots.entries()) {
+      slot.querySelector('a')!.addEventListener('click', (e) => {
+        if (!isWheel() || leaving || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+        if (open(i, hrefs[i])) e.preventDefault();
+      });
+    }
+    caseLink.addEventListener('click', (e) => {
+      if (!isWheel() || leaving || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      if (open(Math.max(0, shown), caseLink.href)) e.preventDefault();
+    });
+    // Coming back from the project through the back/forward cache: put the wheel back.
+    addEventListener('pageshow', (e) => {
+      if (!e.persisted) return;
+      document.querySelectorAll('.expand').forEach((el) => el.remove());
+      section.classList.remove('leaving');
+      leaving = false;
+    });
+
     /* The arrows turn the wheel one card; the jump is instant and the inertia animates it. */
     const goTo = (i: number) => {
       const k = Math.max(0, Math.min(total - 1, i));
@@ -195,6 +259,22 @@ const STRIPS = 18;
 </script>
 
 <style>
+  /* The card growing to fill the screen as a project opens (added to <body> by the script).
+     Sits just under the nav, which carries over to the next page. */
+  :global(.expand) {
+    position: fixed;
+    z-index: 39;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  :global(.expand img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
   /* How far the wheel has turned, 0 → 1. Set by the script, which eases it toward the scroll position. */
   @property --t {
     syntax: '<number>';
@@ -604,6 +684,17 @@ const STRIPS = 18;
         width: 16px;
         height: 16px;
       }
+      /* While a project opens, the text around the growing card steps back. (Not the track:
+         opacity on a preserve-3d element would flatten the wheel mid-fade.) */
+      .top,
+      .axis,
+      .bottom {
+        transition: opacity 400ms var(--ease-out);
+      }
+      .leaving :is(.top, .axis, .bottom) {
+        opacity: 0;
+      }
+
       /* "Ver caso" takes the hue of the project in front. */
       .case {
         border: 1.5px solid var(--hue);

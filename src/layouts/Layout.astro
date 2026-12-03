@@ -51,6 +51,14 @@ const ogAlt = `${t.meta.title}`;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script is:inline>
+      // Arrived by opening a project from the wheel: the page assembles itself (see .assemble).
+      if (sessionStorage.getItem('assemble')) {
+        sessionStorage.removeItem('assemble');
+        document.documentElement.classList.add('assemble');
+        setTimeout(() => document.documentElement.classList.remove('assemble'), 2600);
+      }
+    </script>
+    <script is:inline>
       // Cross-document view transitions: when leaving through a project card (or the
       // "next project" link), hand its cover and title the names the detail page uses,
       // so they morph into place. Names must be unique, so clear the page's own first.

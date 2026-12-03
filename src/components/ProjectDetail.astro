@@ -252,6 +252,47 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
 </Layout>
 
 <style>
+  /* Arriving from the projects wheel (html.assemble): the page builds itself piece by piece
+     after the card that opened it has filled the screen. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.assemble) .head > * {
+      animation: assemble-up 760ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+      animation-delay: calc(140ms + var(--a, 0) * 70ms);
+    }
+    :global(.assemble) .head > :nth-child(2) { --a: 1; }
+    :global(.assemble) .head > :nth-child(3) { --a: 2; }
+    :global(.assemble) .head > :nth-child(4) { --a: 3; }
+    :global(.assemble) .head > :nth-child(5) { --a: 4; }
+    :global(.assemble) .head > :nth-child(6) { --a: 5; }
+    /* The title wipes up out of its own line, like the section headings. */
+    :global(.assemble) .head h1 {
+      animation-name: heading-in;
+      animation-duration: 820ms;
+    }
+    /* The cover rises last and settles into its frame. */
+    :global(.assemble) .cover {
+      animation: assemble-cover 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) 420ms backwards;
+    }
+    /* Morph names would lift these out of the page while it assembles. */
+    :global(.assemble) .head h1,
+    :global(.assemble) .cover img {
+      view-transition-name: none !important;
+    }
+  }
+  @keyframes assemble-up {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+  }
+  @keyframes assemble-cover {
+    from {
+      opacity: 0;
+      translate: 0 120px;
+      scale: 0.9;
+    }
+  }
+
   .head {
     display: grid;
     justify-items: center;

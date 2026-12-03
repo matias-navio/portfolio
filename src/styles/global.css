@@ -349,6 +349,12 @@ a:hover > .arrow {
   animation-duration: 560ms;
   animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
+/* Opening a project from the wheel: the card has already grown into a blank page, so the
+   swap is instant and the project's own pieces assemble on it (see .assemble in ProjectDetail). */
+html.assemble::view-transition-old(root),
+html.assemble::view-transition-new(root) {
+  animation: none;
+}
 @keyframes vt-out {
   to {
     opacity: 0;
