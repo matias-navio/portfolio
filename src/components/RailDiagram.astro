@@ -1,28 +1,32 @@
 ---
-import Portrait from './Portrait.astro';
-
+/**
+ * Hero diagram: the photo in the middle, wired to the stack around it.
+ * It runs like a live backend: requests travel the rails, chips light up as they're hit, the photo
+ * pings when something arrives and a tiny log prints what's happening. With a mouse, the photo
+ * tilts toward the pointer and the rails pull toward it like cables under tension.
+ */
 interface Props {
   label: string;
   frontNote: string;
 }
 const { label, frontNote } = Astro.props;
 
-type Rail = { name: string; note: string; green: boolean };
+type Rail = { name: string; note: string };
 
 const left: Rail[] = [
-  { name: 'React', note: frontNote, green: true },
-  { name: 'MercadoPago', note: 'webhooks', green: false },
-  { name: 'Tiendanube', note: 'API', green: false },
+  { name: 'React', note: frontNote },
+  { name: 'MercadoPago', note: 'webhooks' },
+  { name: 'Tiendanube', note: 'API' },
 ];
 const right: Rail[] = [
-  { name: 'Spring Boot', note: 'Java 17', green: true },
-  { name: 'NestJS', note: 'TypeScript', green: true },
-  { name: 'PostgreSQL', note: 'SQL', green: false },
+  { name: 'Spring Boot', note: 'Java 17' },
+  { name: 'NestJS', note: 'TypeScript' },
+  { name: 'PostgreSQL', note: 'SQL' },
 ];
 
 const R = 12;
 
-/** Horizontal → vertical → horizontal rail with rounded corners. */
+/** Horizontal → vertical → horizontal rail with rounded corners. Mirrored in the script for the cable pull. */
 function railH(x0: number, y0: number, x1: number, y1: number, mx: number) {
   if (y0 === y1) return `M${x0} ${y0} H${x1}`;
   const d = x1 > x0 ? 1 : -1;
@@ -38,7 +42,7 @@ function railV(x0: number, y0: number, x1: number, y1: number, my: number) {
   return `M${x0} ${y0} V${my - d * R} Q${x0} ${my} ${x0 + s * R} ${my} H${x1 - s * R} Q${x1} ${my} ${x1} ${my + d * R} V${y1}`;
 }
 
-/* Desktop geometry: 1200 × 360 */
+/* Desktop geometry: 1200 × 360. Every rail starts at its chip and ends at the photo. */
 const D = { w: 1200, h: 360, cx: 600, cy: 180, node: 148, lw: 176, lh: 36 };
 const rows = [60, 180, 300];
 const entries = [-14, 0, 14];
@@ -46,24 +50,14 @@ const desktop = [
   ...left.map((r, i) => {
     const x0 = 40 + D.lw;
     const y = rows[i];
-    return {
-      ...r,
-      box: { x: 40, y: y - D.lh / 2 },
-      start: { x: x0, y },
-      path: railH(x0, y, D.cx - D.node / 2, D.cy + entries[i], i === 0 ? 400 : 430),
-      noteAt: { x: x0 + 20, y: y - 10, anchor: 'start' },
-    };
+    const g = { x0, y0: y, x1: D.cx - D.node / 2, y1: D.cy + entries[i], m: i === 0 ? 400 : 430 };
+    return { ...r, g, box: { x: 40, y: y - D.lh / 2 }, path: railH(g.x0, g.y0, g.x1, g.y1, g.m), noteAt: { x: x0 + 20, y: y - 10, anchor: 'start' } };
   }),
   ...right.map((r, i) => {
     const x0 = D.w - 40 - D.lw;
     const y = rows[i];
-    return {
-      ...r,
-      box: { x: x0, y: y - D.lh / 2 },
-      start: { x: x0, y },
-      path: railH(x0, y, D.cx + D.node / 2, D.cy + entries[i], i === 0 ? 800 : 770),
-      noteAt: { x: x0 - 20, y: y - 10, anchor: 'end' },
-    };
+    const g = { x0, y0: y, x1: D.cx + D.node / 2, y1: D.cy + entries[i], m: i === 0 ? 800 : 770 };
+    return { ...r, g, box: { x: x0, y: y - D.lh / 2 }, path: railH(g.x0, g.y0, g.x1, g.y1, g.m), noteAt: { x: x0 - 20, y: y - 10, anchor: 'end' } };
   }),
 ];
 
@@ -74,64 +68,294 @@ const mobile = [
   ...left.map((r, i) => {
     const x = cols[i];
     const y0 = 16 + M.lh;
-    return {
-      ...r,
-      box: { x: x - M.lw / 2, y: 16 },
-      start: { x, y: y0 },
-      path: railV(x, y0, M.cx + entries[i], M.cy - M.node / 2, 110),
-    };
+    return { ...r, box: { x: x - M.lw / 2, y: 16 }, path: railV(x, y0, M.cx + entries[i], M.cy - M.node / 2, 110) };
   }),
   ...right.map((r, i) => {
     const x = cols[i];
     const y0 = M.h - 16 - M.lh;
-    return {
-      ...r,
-      box: { x: x - M.lw / 2, y: y0 },
-      start: { x, y: y0 },
-      path: railV(x, y0, M.cx + entries[i], M.cy + M.node / 2, 330),
-    };
+    return { ...r, box: { x: x - M.lw / 2, y: y0 }, path: railV(x, y0, M.cx + entries[i], M.cy + M.node / 2, 330) };
   }),
 ];
+
+/** Places the HTML photo over its spot in the SVG (percentages of the drawing). */
+const spot = (G: { w: number; h: number; cx: number; cy: number; node: number }) =>
+  `left: ${(G.cx / G.w) * 100}%; top: ${(G.cy / G.h) * 100}%; width: ${(G.node / G.w) * 100}%`;
 ---
 
-<figure class="rail" role="img" aria-label={label}>
-  <svg class="desktop" viewBox={`0 0 ${D.w} ${D.h}`} aria-hidden="true">
-    {desktop.map((r) => <path class:list={['line', { green: r.green }]} d={r.path} />)}
-    {desktop.filter((r) => r.green).map((r) => <path class="pulse" d={r.path} />)}
-    {
-      desktop.map((r) => (
-        <g>
-          <rect class="chip" x={r.box.x} y={r.box.y} width={D.lw} height={D.lh} rx="18" />
-          <text class="chip-text" x={r.box.x + D.lw / 2} y={r.box.y + D.lh / 2}>{r.name}</text>
-          <circle class:list={['dot', { green: r.green }]} cx={r.start.x} cy={r.start.y} r="3" />
-          <text class="note" x={r.noteAt.x} y={r.noteAt.y} text-anchor={r.noteAt.anchor}>{r.note}</text>
-        </g>
-      ))
-    }
-    <Portrait cx={D.cx} cy={D.cy} size={D.node} id="d" />
-  </svg>
+<figure class="rail" role="img" aria-label={label} data-rail>
+  <div class="board desktop">
+    <svg viewBox={`0 0 ${D.w} ${D.h}`} aria-hidden="true">
+      <defs>
+        <radialGradient id="rail-glow">
+          <stop offset="0" stop-color="#9d95ff" stop-opacity="0.16" />
+          <stop offset="1" stop-color="#0ae448" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx={D.cx} cy={D.cy} r={D.node * 0.95} fill="url(#rail-glow)" />
+      {
+        desktop.map((r, i) => (
+          <path class="line" d={r.path} data-i={i} data-x0={r.g.x0} data-y0={r.g.y0} data-x1={r.g.x1} data-y1={r.g.y1} data-m={r.g.m} />
+        ))
+      }
+      <g class="packets"></g>
+      {
+        desktop.map((r, i) => (
+          <g class="node" data-i={i}>
+            <rect class="chip" x={r.box.x} y={r.box.y} width={D.lw} height={D.lh} rx="18" />
+            <text class="chip-text" x={r.box.x + D.lw / 2} y={r.box.y + D.lh / 2}>{r.name}</text>
+            <circle class="dot" cx={r.g.x0} cy={r.g.y0} r="3" />
+            <text class="note" x={r.noteAt.x} y={r.noteAt.y} text-anchor={r.noteAt.anchor}>{r.note}</text>
+          </g>
+        ))
+      }
+      {/* What the "backend" is doing right now: newest line at the bottom. */}
+      <g class="log">
+        <text x={D.cx} y="292"></text>
+        <text x={D.cx} y="311"></text>
+        <text x={D.cx} y="330"></text>
+      </g>
+    </svg>
+    <div class="portrait" style={spot(D)}>
+      <span class="card"><img src="/img/matias-480.webp" width="480" height="480" alt="" decoding="async" /><span class="glare"></span></span>
+      <span class="status"></span>
+    </div>
+  </div>
 
-  <svg class="mobile" viewBox={`0 0 ${M.w} ${M.h}`} aria-hidden="true">
-    {mobile.map((r) => <path class:list={['line', { green: r.green }]} d={r.path} />)}
-    {mobile.filter((r) => r.green).map((r) => <path class="pulse" d={r.path} />)}
-    {
-      mobile.map((r) => (
-        <g>
-          <rect class="chip" x={r.box.x} y={r.box.y} width={M.lw} height={M.lh} rx="17" />
-          <text class="chip-text small" x={r.box.x + M.lw / 2} y={r.box.y + M.lh / 2}>{r.name}</text>
-          <circle class:list={['dot', { green: r.green }]} cx={r.start.x} cy={r.start.y} r="3" />
-        </g>
-      ))
-    }
-    <Portrait cx={M.cx} cy={M.cy} size={M.node} id="m" />
-  </svg>
+  <div class="board mobile">
+    <svg viewBox={`0 0 ${M.w} ${M.h}`} aria-hidden="true">
+      {/* Own gradient: defs inside the hidden desktop SVG don't paint here. */}
+      <defs>
+        <radialGradient id="rail-glow-m">
+          <stop offset="0" stop-color="#9d95ff" stop-opacity="0.16" />
+          <stop offset="1" stop-color="#0ae448" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx={M.cx} cy={M.cy} r={M.node * 0.95} fill="url(#rail-glow-m)" />
+      {mobile.map((r, i) => <path class="line" d={r.path} data-i={i} />)}
+      <g class="packets"></g>
+      {
+        mobile.map((r, i) => (
+          <g class="node" data-i={i}>
+            <rect class="chip" x={r.box.x} y={r.box.y} width={M.lw} height={M.lh} rx="17" />
+            <text class="chip-text small" x={r.box.x + M.lw / 2} y={r.box.y + M.lh / 2}>{r.name}</text>
+          </g>
+        ))
+      }
+    </svg>
+    <div class="portrait" style={spot(M)}>
+      <span class="card"><img src="/img/matias-480.webp" width="480" height="480" alt="" decoding="async" /><span class="glare"></span></span>
+      <span class="status"></span>
+    </div>
+  </div>
 </figure>
+
+<script>
+  /* Rails: 0 React · 1 MercadoPago · 2 Tiendanube · 3 Spring Boot · 4 NestJS · 5 PostgreSQL.
+     "in" travels chip → photo, "out" photo → chip. */
+  type Step = [rail: number, dir: 'in' | 'out', log?: string];
+  const STORIES: Step[][] = [
+    // Checkout
+    [
+      [0, 'in', '→ POST /api/orders'],
+      [5, 'out', '→ INSERT INTO orders · 4ms'],
+      [5, 'in'],
+      [0, 'out', '← 201 Created · 38ms'],
+    ],
+    // Payment webhook
+    [
+      [1, 'in', '→ webhook payment.approved'],
+      [5, 'out', '→ UPDATE orders SET paid · 3ms'],
+      [5, 'in'],
+      [1, 'out', '← 200 OK'],
+    ],
+    // Store sync
+    [
+      [2, 'out', '→ GET /v1/products?page=1'],
+      [2, 'in', '← 200 · 128 productos'],
+      [5, 'out', '→ UPSERT products · 12ms'],
+      [5, 'in'],
+    ],
+    // Microservice call
+    [
+      [0, 'in', '→ GET /api/stock/42'],
+      [3, 'out', '→ stock-service vía Eureka'],
+      [3, 'in', '← 200 · stock: 17'],
+      [0, 'out', '← 200 OK · 21ms'],
+    ],
+    // AI agent
+    [
+      [0, 'in', '→ POST /api/agent/chat'],
+      [4, 'out', '→ AgentService.run()'],
+      [4, 'in', '← stream · 312 tokens'],
+      [0, 'out', '← 200 OK · stream'],
+    ],
+  ];
+  const SEG = 18; // packet length, in drawing units
+  const R = 12;
+
+  const railH = (x0: number, y0: number, x1: number, y1: number, mx: number, sag: number) => {
+    if (y0 === y1) {
+      // A straight rail bows toward the pointer instead.
+      return `M${x0} ${y0} Q${(x0 + x1) / 2} ${y0 + sag * 2} ${x1} ${y1}`;
+    }
+    const d = x1 > x0 ? 1 : -1;
+    const s = y1 > y0 ? 1 : -1;
+    return `M${x0} ${y0} H${mx - d * R} Q${mx} ${y0} ${mx} ${y0 + s * R} V${y1 - s * R} Q${mx} ${y1} ${mx + d * R} ${y1} H${x1}`;
+  };
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  function setup(fig: HTMLElement) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = matchMedia('(max-width: 720px)');
+    const fine = matchMedia('(hover: hover) and (pointer: fine)');
+    if (reduce.matches) return;
+    const board = () => fig.querySelector<HTMLElement>(narrow.matches ? '.board.mobile' : '.board.desktop')!;
+
+    /* ---------- Live traffic ---------- */
+    let visible = false;
+    let wake: (() => void) | null = null;
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && wake) wake();
+    }).observe(fig);
+    const awake = () =>
+      visible && !document.hidden ? Promise.resolve() : new Promise<void>((r) => (wake = r));
+    document.addEventListener('visibilitychange', () => !document.hidden && visible && wake?.());
+
+    const log = (text: string) => {
+      const lines = [...fig.querySelectorAll<SVGTextElement>('.board.desktop .log text')];
+      for (let k = 0; k < lines.length - 1; k++) lines[k].textContent = lines[k + 1].textContent;
+      const last = lines[lines.length - 1];
+      last.textContent = text;
+      last.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], {
+        duration: 320,
+        easing: 'cubic-bezier(.2,.7,.2,1)',
+      });
+    };
+    const flash = (b: HTMLElement, i: number) => {
+      const node = b.querySelector(`.node[data-i="${i}"]`);
+      node?.classList.add('hit');
+      setTimeout(() => node?.classList.remove('hit'), 650);
+    };
+    const ping = (b: HTMLElement) =>
+      b.querySelector('.card')?.animate(
+        [{ boxShadow: '0 0 0 0 rgb(10 228 72 / 0.55)' }, { boxShadow: '0 0 0 16px rgb(10 228 72 / 0)' }],
+        { duration: 700, easing: 'ease-out' },
+      );
+
+    const travel = async ([i, dir, text]: Step) => {
+      const b = board();
+      const line = b.querySelector<SVGPathElement>(`.line[data-i="${i}"]`)!;
+      const L = line.getTotalLength();
+      const pkt = line.cloneNode() as SVGPathElement;
+      pkt.setAttribute('class', 'packet');
+      pkt.style.strokeDasharray = `${SEG} ${L + SEG}`;
+      b.querySelector('.packets')!.append(pkt);
+      if (text && !narrow.matches) log(text);
+      if (dir === 'in') flash(b, i);
+      line.classList.add('live');
+      const [from, to] = dir === 'in' ? [SEG, -L] : [-L, SEG];
+      await pkt.animate([{ strokeDashoffset: from }, { strokeDashoffset: to }], {
+        duration: 380 + L * 0.9,
+        easing: 'cubic-bezier(.45,0,.25,1)',
+      }).finished;
+      line.classList.remove('live');
+      pkt.remove();
+      if (dir === 'out') flash(b, i);
+      else ping(b);
+    };
+
+    (async () => {
+      for (let s = 0; ; s = (s + 1) % STORIES.length) {
+        for (const step of STORIES[s]) {
+          await awake();
+          await travel(step);
+          await sleep(140);
+        }
+        await sleep(1100);
+      }
+    })();
+
+    if (!fine.matches) return;
+
+    /* ---------- Pointer: the photo tilts toward it, the rails pull toward it ---------- */
+    const svg = fig.querySelector<SVGSVGElement>('.board.desktop svg')!;
+    const card = fig.querySelector<HTMLElement>('.board.desktop .card')!;
+    const lines = [...svg.querySelectorAll<SVGPathElement>('.line')].map((el) => ({
+      i: el.dataset.i!,
+      g: ['x0', 'y0', 'x1', 'y1', 'm'].map((k) => Number(el.dataset[k])) as [number, number, number, number, number],
+      off: 0,
+      aim: 0,
+    }));
+    let px = 0;
+    let py = 0;
+    let inside = false;
+    let rx = 0;
+    let ry = 0;
+    let raf = 0;
+
+    const tick = () => {
+      let moving = false;
+      // Photo: look toward the pointer.
+      const r = card.getBoundingClientRect();
+      const nx = inside ? Math.max(-1, Math.min(1, (px - (r.left + r.width / 2)) / (innerWidth / 2.4))) : 0;
+      const ny = inside ? Math.max(-1, Math.min(1, (py - (r.top + r.height / 2)) / (innerHeight / 2.4))) : 0;
+      rx += (ny * -12 - rx) * 0.1;
+      ry += (nx * 16 - ry) * 0.1;
+      card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+      card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+      card.style.setProperty('--gx', `${(50 + nx * 40).toFixed(1)}%`);
+      card.style.setProperty('--gy', `${(50 + ny * 40).toFixed(1)}%`);
+      moving ||= Math.abs(ny * -12 - rx) + Math.abs(nx * 16 - ry) > 0.05;
+
+      // Rails: pointer position in drawing units.
+      const m = svg.getScreenCTM();
+      const p = m ? new DOMPoint(px, py).matrixTransform(m.inverse()) : { x: 0, y: 0 };
+      for (const l of lines) {
+        const [x0, y0, x1, y1, mx] = l.g;
+        const straight = y0 === y1;
+        // Each rail answers from its bend (or its middle when straight), less the farther the pointer is.
+        const ax = straight ? (x0 + x1) / 2 : mx;
+        const ay = (y0 + y1) / 2;
+        const pull = Math.max(0, 1 - Math.hypot(p.x - ax, p.y - ay) / 340);
+        l.aim = inside ? Math.max(-34, Math.min(34, (straight ? p.y - ay : p.x - ax) * 0.4 * pull)) : 0;
+        l.off += (l.aim - l.off) * 0.12;
+        moving ||= Math.abs(l.aim - l.off) > 0.05;
+        const d = straight ? railH(x0, y0, x1, y1, mx, l.off) : railH(x0, y0, x1, y1, mx + l.off, 0);
+        // The rail and any packet riding it move together.
+        for (const el of svg.querySelectorAll(`[data-i="${l.i}"]:is(.line, .packet)`)) el.setAttribute('d', d);
+      }
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const hero = fig.closest('section') ?? fig;
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX;
+      py = e.clientY;
+      inside = true;
+      kick();
+    });
+    hero.addEventListener('pointerleave', () => {
+      inside = false;
+      kick();
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-rail]').forEach(setup);
+</script>
 
 <style>
   .rail {
     position: relative;
     margin: 0;
     padding: 24px 0;
+  }
+  .board {
+    position: relative;
   }
   svg {
     display: block;
@@ -153,44 +377,31 @@ const mobile = [
     }
   }
 
+  /* ---------- Rails and traffic ---------- */
   .line {
     fill: none;
-    stroke: rgb(255 252 225 / 0.14);
+    stroke: rgb(255 252 225 / 0.16);
     stroke-width: 1.25;
+    transition: stroke 300ms var(--ease-out);
   }
-  .line.green {
-    stroke: rgb(255 252 225 / 0.32);
+  .line.live {
+    stroke: rgb(255 252 225 / 0.38);
   }
-  .pulse {
+  .packets :global(.packet) {
     fill: none;
     stroke: var(--color-ember);
-    stroke-width: 2;
+    stroke-width: 2.25;
     stroke-linecap: round;
-    stroke-dasharray: 14 600;
-    stroke-dashoffset: 614;
-    animation: travel 3.6s linear infinite;
-  }
-  .pulse:nth-of-type(2n) {
-    animation-delay: -1.2s;
-  }
-  .pulse:nth-of-type(3n) {
-    animation-delay: -2.4s;
-  }
-  @keyframes travel {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .pulse {
-      display: none;
-    }
+    filter: drop-shadow(0 0 4px rgb(10 228 72 / 0.8));
   }
 
   .chip {
     fill: rgb(25 25 25 / 0.92);
     stroke: rgb(255 252 225 / 0.16);
     stroke-width: 1;
+    transition:
+      stroke 500ms var(--ease-out),
+      fill 500ms var(--ease-out);
   }
   .chip-text {
     font-family: var(--font-sans);
@@ -199,6 +410,7 @@ const mobile = [
     fill: var(--color-pearl-body);
     text-anchor: middle;
     dominant-baseline: central;
+    transition: fill 500ms var(--ease-out);
   }
   .chip-text.small {
     font-size: 12.5px;
@@ -213,9 +425,85 @@ const mobile = [
     fill: var(--color-canvas);
     stroke: rgb(255 252 225 / 0.3);
     stroke-width: 1.25;
+    transition:
+      fill 500ms var(--ease-out),
+      stroke 500ms var(--ease-out);
   }
-  .dot.green {
-    fill: var(--color-sapphire-light);
-    stroke: none;
+  /* A chip lights up the moment traffic leaves or reaches it, then cools down. */
+  .node.hit .chip {
+    stroke: var(--color-ember);
+    fill: rgb(10 228 72 / 0.1);
+    transition-duration: 80ms;
+  }
+  .node.hit .chip-text {
+    fill: var(--color-cream);
+    transition-duration: 80ms;
+  }
+  .node.hit .dot {
+    fill: var(--color-ember);
+    stroke: var(--color-ember);
+    transition-duration: 80ms;
+  }
+
+  .log text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    text-anchor: middle;
+    fill: var(--color-pearl-dim);
+    transform-box: fill-box;
+  }
+  .log text:nth-child(1) {
+    opacity: 0.35;
+  }
+  .log text:nth-child(2) {
+    opacity: 0.65;
+  }
+  .log text:nth-child(3) {
+    fill: var(--color-light-green);
+  }
+
+  /* ---------- Photo ---------- */
+  .portrait {
+    position: absolute;
+    translate: -50% -50%;
+    aspect-ratio: 1;
+    perspective: 700px;
+  }
+  .card {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 4%;
+    border-radius: 13.5%;
+    background: rgb(14 16 15 / 0.97);
+    border: 1px solid rgb(255 252 225 / 0.22);
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transform-style: preserve-3d;
+  }
+  .card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 9.5%;
+    box-shadow: inset 0 0 0 1px rgb(255 252 225 / 0.12);
+  }
+  /* Light catching the glass as it turns. */
+  .glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgb(255 252 225 / 0.14), transparent 55%);
+    pointer-events: none;
+  }
+  .status {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--color-ember) 0 4.5px, var(--color-canvas) 5px);
+    box-shadow: 0 0 0 1px rgb(255 252 225 / 0.24);
   }
 </style>
