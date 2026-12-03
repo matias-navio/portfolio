@@ -1,7 +1,7 @@
 ---
 /**
  * Pointer details, only on devices with a real mouse and without reduced motion:
- *  1. Spotlight — cards (.glass, .pcard, .cta-card) light up where the pointer is.
+ *  1. Spotlight — cards (.panel, .pcard, .cta-card) light up where the pointer is.
  *  2. Magnetic — buttons and contact icons lean toward the pointer and spring back.
  *  3. Context label — over elements with [data-cursor], a pill with that text follows the pointer,
  *     in the element's --hue when it has one (green otherwise).
@@ -19,7 +19,7 @@
     document.documentElement.classList.add('pointer-fx');
 
     /* ---------- 1. Spotlight ---------- */
-    const SPOT = '.glass, .pcard, .cta-card';
+    const SPOT = '.panel, .pcard, .cta-card';
     for (const host of document.querySelectorAll<HTMLElement>(SPOT)) {
       if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
       const spot = document.createElement('span');
@@ -158,7 +158,7 @@
       linear-gradient(#000 0 0) content-box exclude,
       linear-gradient(#000 0 0);
   }
-  .pointer-fx :is(.glass, .pcard, .cta-card):hover > .spot {
+  .pointer-fx :is(.panel, .pcard, .cta-card):hover > .spot {
     opacity: 1;
   }
 

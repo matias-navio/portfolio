@@ -37,8 +37,8 @@ const words = t.hero.title.split(' ');
         <div class="hero-foot">
           <p class="eyebrow status"><span class="live" aria-hidden="true"></span>{t.hero.status}</p>
           <div class="hero-actions">
-            <a class="btn btn-ember" href="#proyectos">{t.hero.cta}</a>
-            <a class="btn btn-ghost" href="#contacto">{t.hero.secondary}</a>
+            <a class="btn btn-primary" href="#proyectos">{t.hero.cta}</a>
+            <a class="btn" href="#contacto">{t.hero.secondary}</a>
           </div>
         </div>
       </div>
@@ -89,9 +89,6 @@ const words = t.hero.title.split(' ');
       rotate: 4deg;
     }
   }
-  .hero-foot {
-    animation: rise-in 800ms var(--ease-out) 620ms both;
-  }
   .hero-foot::before {
     content: '';
     position: absolute;
@@ -122,6 +119,7 @@ const words = t.hero.title.split(' ');
   }
   .hero-foot {
     position: relative;
+    animation: rise-in 800ms var(--ease-out) 620ms both;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;

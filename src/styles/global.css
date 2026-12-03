@@ -8,7 +8,6 @@
   /* Canvas & surfaces */
   --color-just-black: #0e100f;
   --color-off-black: #191919;
-  --color-surface-cream: #fffce1;
   --color-surface-50: #7c7c6f;
   --color-surface-25: #42433d;
 
@@ -29,21 +28,11 @@
   --hue-web: #fec5fb;
   --hue-api: #0ae448;
 
-  /* Legacy aliases — older components keep working on the new palette */
-  --color-canvas: var(--color-just-black);
-  --color-pearl: var(--color-cream);
-  --color-pearl-body: var(--color-cream-body);
-  --color-pearl-muted: var(--color-cream-muted);
-  --color-pearl-dim: var(--color-surface-50);
-  --gradient-pearl: linear-gradient(var(--color-cream), var(--color-cream));
-  --color-pure-white: var(--color-cream);
-  --color-ember: var(--color-green);
-  --color-ember-soft: rgb(10 228 72 / 0.1);
-  --color-ember-edge: rgb(10 228 72 / 0.4);
-  --color-glass-edge: var(--color-surface-25);
-  --color-glass-edge-strong: #5b5c54;
-  --surface-frost-wash: rgb(255 252 225 / 0.04);
-  --surface-deep-glass: var(--color-off-black);
+  /* Steps derived from the palette */
+  --color-surface-35: #5b5c54;
+  --color-wash: rgb(255 252 225 / 0.04);
+  --color-green-soft: rgb(10 228 72 / 0.1);
+  --color-green-edge: rgb(10 228 72 / 0.4);
 
   --font-sans: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -52,20 +41,15 @@
   --gutter: 24px;
   --section-gap: 120px;
   --card-padding: 24px;
-  --element-gap: 16px;
 
   --radius-cards: 8px;
   --radius-badges: 8px;
   --radius-buttons: 100px;
   --radius-icon: 9999px;
 
-  /* No elevation in this system: depth comes from surface steps and gradients. */
+  /* No elevation in this system: depth comes from surface steps and hairlines. */
   --shadow-hairline: inset 0 0 0 1px var(--color-surface-25);
-  --shadow-hairline-strong: inset 0 0 0 1px var(--color-glass-edge-strong);
-  --shadow-feature-card: none;
-  --shadow-modal-card: none;
-  --shadow-badge: inset 0 0 0 1px var(--color-surface-25);
-  --shadow-glow: none;
+  --shadow-hairline-strong: inset 0 0 0 1px var(--color-surface-35);
 
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -168,14 +152,6 @@ a {
   color: var(--color-cream);
   text-wrap: balance;
 }
-.t-heading {
-  font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 34px;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: var(--color-cream);
-}
 .t-heading-sm {
   font-family: var(--font-sans);
   font-weight: 600;
@@ -230,8 +206,8 @@ a {
   color: var(--color-cream-muted);
 }
 
-/* Flat panel (class name kept from the old glass cards) */
-.glass {
+/* Flat panel */
+.panel {
   background: var(--color-off-black);
   border-radius: var(--radius-cards);
 }
@@ -261,27 +237,24 @@ a {
     background-color 160ms var(--ease-out),
     border-color 160ms var(--ease-out),
     color 160ms var(--ease-out),
-    opacity 160ms var(--ease-out);
+    opacity 160ms var(--ease-out),
+    scale 160ms var(--ease-out);
 }
 .btn:hover {
   background-color: rgb(255 252 225 / 0.07);
 }
 /* Primary: transparent pill with a green gradient stroke — the only chromatic control. */
-.btn-ember {
+.btn-primary {
   border: 1.5px solid transparent;
   background:
     linear-gradient(var(--btn-bg), var(--btn-bg)) padding-box,
     var(--gradient-green) border-box;
 }
-.btn-ember:hover {
+.btn-primary:hover {
   background:
     linear-gradient(rgb(10 228 72 / 0.1), rgb(10 228 72 / 0.1)) padding-box,
     linear-gradient(var(--btn-bg), var(--btn-bg)) padding-box,
     var(--gradient-green) border-box;
-}
-.btn-ghost,
-.btn-outline {
-  border-color: var(--color-cream);
 }
 .btn-outline {
   border-color: var(--color-surface-25);
@@ -309,10 +282,6 @@ a {
   background: transparent;
   border-radius: var(--radius-badges);
   box-shadow: inset 0 0 0 1px var(--color-surface-25);
-}
-.badge.accent {
-  color: var(--color-light-green);
-  box-shadow: inset 0 0 0 1px rgb(10 228 72 / 0.35);
 }
 .badge.quiet {
   color: var(--color-cream-muted);
@@ -418,14 +387,6 @@ html.assemble::view-transition-new(root) {
 }
 
 /* Buttons give a little under the finger. */
-.btn {
-  transition:
-    background-color 160ms var(--ease-out),
-    border-color 160ms var(--ease-out),
-    color 160ms var(--ease-out),
-    opacity 160ms var(--ease-out),
-    scale 160ms var(--ease-out);
-}
 .btn:active {
   scale: 0.96;
 }

@@ -1,7 +1,7 @@
 /**
  * Stack label → logo. Original full-color logos come from devicon (MIT, bundled
- * as asset URLs). Logos that are black or too dark for the sapphire canvas use the
- * simple-icons glyph (CC0) in pearl or in a lighter brand color instead.
+ * as asset URLs). Logos that are black or too dark for the near-black canvas use the
+ * simple-icons glyph (CC0) in cream or in a lighter brand color instead.
  * Labels without an entry render as text only.
  */
 import { siAstro, siExpress, siMercadopago, siMysql, siNextdotjs, siPrisma, siVercel, siZod } from 'simple-icons';
@@ -24,11 +24,11 @@ import tailwind from 'devicon/icons/tailwindcss/tailwindcss-original.svg?url';
 import typescript from 'devicon/icons/typescript/typescript-original.svg?url';
 import vite from 'devicon/icons/vite/vite-original.svg?url';
 
-/** `boost` lifts logos whose darkest parts get lost on the sapphire canvas. */
+/** `boost` lifts logos whose darkest parts get lost on the dark canvas. */
 export type TechLogo = ({ src: string } | { path: string; color: string }) & { boost?: boolean };
 
-const PEARL = '#f7f3ec';
-const glyph = (icon: { path: string }, color = PEARL): TechLogo => ({ path: icon.path, color });
+const CREAM = '#f7f3ec';
+const glyph = (icon: { path: string }, color = CREAM): TechLogo => ({ path: icon.path, color });
 
 const byLabel: Record<string, TechLogo> = {
   // Original color logos

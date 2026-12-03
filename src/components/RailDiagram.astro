@@ -171,7 +171,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     // Store sync
     [
       [2, 'out', '→ GET /v1/products?page=1'],
-      [2, 'in', '← 200 · 128 productos'],
+      [2, 'in', '← 200 · 128 items'],
       [5, 'out', '→ UPSERT products · 12ms'],
       [5, 'in'],
     ],
@@ -389,7 +389,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
   }
   .packets :global(.packet) {
     fill: none;
-    stroke: var(--color-ember);
+    stroke: var(--color-green);
     stroke-width: 2.25;
     stroke-linecap: round;
     filter: drop-shadow(0 0 4px rgb(10 228 72 / 0.8));
@@ -407,7 +407,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     font-family: var(--font-sans);
     font-weight: 500;
     font-size: 14px;
-    fill: var(--color-pearl-body);
+    fill: var(--color-cream-body);
     text-anchor: middle;
     dominant-baseline: central;
     transition: fill 500ms var(--ease-out);
@@ -419,10 +419,10 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0;
-    fill: var(--color-pearl-dim);
+    fill: var(--color-surface-50);
   }
   .dot {
-    fill: var(--color-canvas);
+    fill: var(--color-just-black);
     stroke: rgb(255 252 225 / 0.3);
     stroke-width: 1.25;
     transition:
@@ -431,7 +431,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
   }
   /* A chip lights up the moment traffic leaves or reaches it, then cools down. */
   .node.hit .chip {
-    stroke: var(--color-ember);
+    stroke: var(--color-green);
     fill: rgb(10 228 72 / 0.1);
     transition-duration: 80ms;
   }
@@ -440,8 +440,8 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     transition-duration: 80ms;
   }
   .node.hit .dot {
-    fill: var(--color-ember);
-    stroke: var(--color-ember);
+    fill: var(--color-green);
+    stroke: var(--color-green);
     transition-duration: 80ms;
   }
 
@@ -449,7 +449,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     font-family: var(--font-mono);
     font-size: 11px;
     text-anchor: middle;
-    fill: var(--color-pearl-dim);
+    fill: var(--color-surface-50);
     transform-box: fill-box;
   }
   .log text:nth-child(1) {
@@ -503,7 +503,7 @@ const spot = (G: { w: number; h: number; cx: number; cy: number; node: number })
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    background: radial-gradient(circle, var(--color-ember) 0 4.5px, var(--color-canvas) 5px);
+    background: radial-gradient(circle, var(--color-green) 0 4.5px, var(--color-just-black) 5px);
     box-shadow: 0 0 0 1px rgb(255 252 225 / 0.24);
   }
 </style>

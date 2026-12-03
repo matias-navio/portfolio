@@ -26,10 +26,10 @@ const engIcons: Record<EngineeringIcon, string> = {
   shield: 'M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3ZM9 12l2 2 4-4',
   lock: 'M6 11h12v9H6v-9ZM8.5 11V8a3.5 3.5 0 0 1 7 0v3M12 15v2',
   search: 'M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14ZM20 20l-4-4',
-server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
+  server: 'M4 4h16v6H4V4ZM4 14h16v6H4v-6ZM8 7h.01M8 17h.01M12 7h4M12 17h4',
   bolt: 'M13 3 5 14h6l-1 7 8-11h-6l1-7Z',
   chart: 'M4 20h16M7 16v-4M12 16V8M17 16v-7',
-    sync: 'M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4',
+  sync: 'M20 11a8 8 0 0 0-14.3-4.9L4 8M4 4v4h4M4 13a8 8 0 0 0 14.3 4.9L20 16M20 20v-4h-4',
   check: 'M12 3l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 21l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2L12 3ZM8.5 12l2.5 2.5 4.5-5',
 };
 /** Magnifier shown on zoomable images. */
@@ -57,7 +57,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
 
       {
         project.impact && (
-          <div class:list={['impact glass', { text: !project.impact.metric }]}>
+          <div class:list={['impact panel', { text: !project.impact.metric }]}>
             <p class="t-mono impact-eyebrow">{p.impact}</p>
             <p class="impact-main">
               {project.impact.metric ? (
@@ -73,7 +73,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
         )
       }
 
-      <dl class="facts glass">
+      <dl class="facts panel">
         <div>
           <dt class="t-mono">{p.role}</dt>
           <dd>{project.role[lang]}</dd>
@@ -137,7 +137,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
       <ol class="features reveal-kids">
         {
           project.features.map((f, i) => (
-            <li class="glass">
+            <li class="panel">
               <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="t-heading-sm">{f.title[lang]}</h3>
               <p>{f.body[lang]}</p>
@@ -156,7 +156,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
           </header>
           <ul class="eng reveal-kids">
             {project.engineering.map((e) => (
-              <li class="eng-card glass">
+              <li class="eng-card panel">
                 <div class="eng-head">
                   <span class="eng-tile" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -215,7 +215,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     }
 
     <section class="wrap block" aria-labelledby="stack-h">
-      <div class="ledger glass reveal">
+      <div class="ledger panel reveal">
         <div class="ledger-row">
           <h2 id="stack-h" class="t-mono">{p.stack}</h2>
           <ul class="techs">
@@ -236,7 +236,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     </section>
 
     <nav class="wrap block" aria-label={p.next}>
-      <a class="next glass" href={projectPath(lang, next.slug)} data-vt-link data-cursor={p.cursor}>
+      <a class="next panel" href={projectPath(lang, next.slug)} data-vt-link data-cursor={p.cursor}>
         <span class="t-mono">{p.next}</span>
         <span class="next-title">
           <span class="t-heading-lg" data-vt-title>{next.title}</span>
@@ -313,7 +313,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
   .lead {
     max-width: 620px;
     font-size: 18px;
-    color: var(--color-pearl-muted);
+    color: var(--color-cream-muted);
   }
   .facts {
     display: grid;
@@ -328,18 +328,18 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     padding: 20px var(--card-padding);
   }
   .facts div + div {
-    box-shadow: inset 1px 0 0 var(--color-glass-edge);
+    box-shadow: inset 1px 0 0 var(--color-surface-25);
   }
   .facts dd {
     margin: 0;
     font-weight: 500;
-    color: var(--color-pearl);
+    color: var(--color-cream);
   }
   .facts a {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    text-decoration-color: var(--color-glass-edge-strong);
+    text-decoration-color: var(--color-surface-35);
     text-underline-offset: 4px;
   }
   .facts a:hover {
@@ -347,25 +347,13 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
   }
   .muted {
     font-weight: 400;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
   }
 
   .cover {
     margin-top: 48px;
   }
-  .frame {
-    margin: 0;
-    padding: 8px;
-    background: var(--surface-deep-glass);
-    border-radius: var(--radius-cards);
-    box-shadow: var(--shadow-modal-card), var(--shadow-hairline);
-  }
-  .frame img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: 10px;
-  }
+  /* Zoomable image button. Declared before .frame so a framed button (the cover) keeps the frame's look. */
   .zoom {
     position: relative;
     display: block;
@@ -378,10 +366,18 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     border-radius: 10px;
     cursor: zoom-in;
   }
-  button.frame.zoom {
+  .frame {
+    margin: 0;
     padding: 8px;
-    background: var(--surface-deep-glass);
+    background: var(--color-off-black);
     border-radius: var(--radius-cards);
+    box-shadow: var(--shadow-hairline);
+  }
+  .frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
   }
   .zoom-hint {
     position: absolute;
@@ -391,7 +387,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     place-items: center;
     width: 36px;
     height: 36px;
-    color: var(--color-pearl);
+    color: var(--color-cream);
     background: rgb(25 25 25 / 0.85);
     border-radius: var(--radius-icon);
     box-shadow: var(--shadow-hairline);
@@ -426,7 +422,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
   .frame figcaption {
     padding: 12px 8px 4px;
     font-size: 13px;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
   }
 
   .block {
@@ -465,15 +461,15 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     font-family: var(--font-mono);
     font-size: 12px;
     letter-spacing: 0;
-    color: var(--color-ember);
-    background: var(--color-ember-soft);
+    color: var(--color-green);
+    background: var(--color-green-soft);
     border-radius: var(--radius-icon);
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
+    box-shadow: inset 0 0 0 1px var(--color-green-edge);
   }
   .features p {
     max-width: 48ch;
     font-size: 15px;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
   }
 
   .eng {
@@ -501,8 +497,8 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     flex: none;
     width: 40px;
     height: 40px;
-    color: var(--color-pearl-body);
-    background: var(--surface-frost-wash);
+    color: var(--color-cream-body);
+    background: var(--color-wash);
     border-radius: var(--radius-icon);
     box-shadow: var(--shadow-hairline), inset 0 1px 1px rgb(255 252 225 / 0.16);
   }
@@ -519,7 +515,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     padding-left: 18px;
     font-size: 14.5px;
     line-height: 1.5;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
   }
   .eng-points li::before {
     content: '';
@@ -529,7 +525,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     width: 6px;
     height: 6px;
     border-radius: var(--radius-icon);
-    background: var(--color-ember);
+    background: var(--color-green);
   }
   .eng-tags {
     display: flex;
@@ -537,18 +533,18 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     gap: 6px;
     margin-top: auto;
     padding-top: 16px;
-    border-top: 1px solid var(--color-glass-edge);
+    border-top: 1px solid var(--color-surface-25);
   }
   .eng-tags li {
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0;
-    color: var(--color-pearl-muted);
+    color: var(--color-cream-muted);
   }
   .eng-tags li + li::before {
     content: '·';
     margin-right: 6px;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
   }
 
   .gallery {
@@ -567,7 +563,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     padding-block: 20px;
   }
   .ledger-row + .ledger-row {
-    border-top: 1px solid var(--color-glass-edge);
+    border-top: 1px solid var(--color-surface-25);
   }
   .ledger-row .t-mono {
     margin: 0;
@@ -590,11 +586,11 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
   }
   .next:hover {
     background: rgb(255 252 225 / 0.05);
-    box-shadow: var(--shadow-feature-card), inset 0 0 0 1px var(--color-ember-edge);
+    box-shadow: inset 0 0 0 1px var(--color-green-edge);
   }
   .next:hover .next-arrow {
-    color: var(--color-canvas);
-    background: var(--color-ember);
+    color: var(--color-just-black);
+    background: var(--color-green);
   }
   .next-title {
     display: flex;
@@ -608,9 +604,9 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     flex: none;
     width: 48px;
     height: 48px;
-    color: var(--color-ember);
+    color: var(--color-green);
     border-radius: var(--radius-icon);
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
+    box-shadow: inset 0 0 0 1px var(--color-green-edge);
     transition:
       background-color 200ms var(--ease-out),
       color 200ms var(--ease-out);
@@ -633,7 +629,7 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
       grid-template-columns: 1fr;
     }
     .facts div + div {
-      box-shadow: inset 0 1px 0 var(--color-glass-edge);
+      box-shadow: inset 0 1px 0 var(--color-surface-25);
     }
     .ledger-row {
       grid-template-columns: 1fr;
@@ -653,11 +649,11 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     margin-top: 8px;
     padding: 20px 32px;
     border-radius: 12px;
-    box-shadow: inset 0 0 0 1px var(--color-ember-edge);
-    background: var(--color-ember-soft);
+    box-shadow: inset 0 0 0 1px var(--color-green-edge);
+    background: var(--color-green-soft);
   }
   .impact-eyebrow {
-    color: var(--color-ember);
+    color: var(--color-green);
     letter-spacing: 0;
   }
   .impact-main {
@@ -673,12 +669,12 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: var(--color-ember);
+    color: var(--color-green);
     font-variant-numeric: tabular-nums;
   }
   .impact-label {
     font-size: 20px;
-    color: var(--color-pearl);
+    color: var(--color-cream);
   }
   .impact.text .impact-main {
     align-items: center;
@@ -689,6 +685,6 @@ const zoomIcon = 'M7 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8ZM13 13l-3-3M7 5.5v3M5.5 7h3';
     flex: none;
     width: 28px;
     height: 28px;
-    color: var(--color-ember);
+    color: var(--color-green);
   }
 </style>

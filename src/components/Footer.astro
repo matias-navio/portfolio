@@ -19,7 +19,7 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
       <h2 class="t-heading-lg">{t.footer.heading}</h2>
       <p class="pitch">{t.footer.body}</p>
       <div class="cta">
-        <a class="btn btn-ember" href={wa} target="_blank" rel="noopener">
+        <a class="btn btn-primary" href={wa} target="_blank" rel="noopener">
           {t.footer.whatsapp}
           <Arrow class="arrow" />
         </a>
@@ -70,9 +70,9 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
     gap: 16px;
     padding: 64px 32px;
     text-align: center;
-    background: var(--surface-deep-glass);
+    background: var(--color-off-black);
     border-radius: var(--radius-cards);
-    box-shadow: var(--shadow-modal-card), var(--shadow-hairline);
+    box-shadow: var(--shadow-hairline);
     overflow: hidden;
     isolation: isolate;
   }
@@ -85,7 +85,7 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
   }
   .pitch {
     max-width: 48ch;
-    color: var(--color-pearl-muted);
+    color: var(--color-cream-muted);
   }
   .cta {
     display: flex;
@@ -101,13 +101,13 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
     gap: 32px;
     margin-top: 72px;
     padding-top: 40px;
-    border-top: 1px solid var(--color-glass-edge);
+    border-top: 1px solid var(--color-surface-25);
   }
   h3 {
     margin: 0 0 12px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--color-pearl-body);
+    color: var(--color-cream-body);
   }
   .cols ul {
     display: grid;
@@ -117,13 +117,13 @@ const wa = whatsappUrl(t.footer.whatsappMessage);
     display: inline-block;
     padding-block: 3px;
     font-size: 14px;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
     text-decoration: none;
     transition: color 160ms var(--ease-out);
   }
   .cols a:hover,
   .cols a[aria-current='page'] {
-    color: var(--color-pure-white);
+    color: var(--color-cream);
   }
   .legal {
     align-self: end;

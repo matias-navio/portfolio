@@ -10,7 +10,7 @@ Source measurements are normalized; roles and recommendations are interpreted. F
 The reference below comes from a motion-library website. The portfolio adopts its visual language (canvas, cream type, outline-only pills, `{ }` eyebrows, color as taxonomy, no shadows) but not its brand, wordmark, copy or illustrations.
 
 - **Font:** Mori is not available → **DM Sans Variable** (one of the substitutes listed below) for everything. **JetBrains Mono** stays only for code-like data: project indices, counters, the hero code snippets. No uppercase tracked labels.
-- **Accent:** the green gradient (`--gradient-green`) is the only chromatic control: the gradient-stroked primary pill (`.btn-ember`, kept as class name) and short emphasized words (`.accent-text`). Business-impact figures use green text.
+- **Accent:** the green gradient (`--gradient-green`) is the only chromatic control: the gradient-stroked primary pill (`.btn-primary`) and short emphasized words (`.accent-text`). Business-impact figures use green text.
 - **Taxonomy:** the five highlighters map to the kind of project, never reused for anything else:
 
 | Hue | Value | Token | Projects |
@@ -22,7 +22,7 @@ The reference below comes from a motion-library website. The portfolio adopts it
 | Green | `#0ae448` | `--hue-api` | APIs & integrations (Facturación ARCA) |
 
 - **Imagery:** soft gradient "3D" blobs drawn in CSS (radial gradients lit from within) in the hero; project covers and screenshots stay as they are.
-- **Legacy tokens:** the old names (`--color-canvas`, `--color-pearl*`, `--color-ember*`, `--color-glass-edge*`, shadows) remain in `src/styles/global.css` as aliases of the new values, so older components follow the new palette. Shadows resolve to `none`.
+- **Derived tokens:** besides the palette, `src/styles/global.css` defines a few steps used across components: `--color-surface-35` (stronger hairline), `--color-wash` (4% cream fill), `--color-green-soft` / `--color-green-edge` (green fill and stroke). Flat panels use the `.panel` class. There are no shadows: depth comes from surface steps and hairlines (`--shadow-hairline*`).
 
 GSAP-style dark-canvas design language built for a motion library: a near-black stage where massive cream type, thin outlined pill buttons, and individually color-coded category labels create a typographic showcase rather than a traditional marketing site. The system runs on a single warm cream surface color (#fffce1) against an almost-black background, with category words each wearing their own vivid hue (green for the brand mark, orange for SVG, pink for Scroll, violet for Text, blue for UI) — color functions as taxonomy, not decoration. Typography is the hero: a single sans-serif (Mori) at six weights, pushing to 224px for the main headline with aggressive negative tracking and near-1.0 line-height, so words feel carved rather than laid out. Buttons are almost exclusively ghost-pills with 100px radius and hairline cream borders; there are no filled CTAs, which lets the gradient hero flourish and keeps every interactive element weightless.
 

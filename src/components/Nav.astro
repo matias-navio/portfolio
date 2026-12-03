@@ -68,7 +68,7 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     background: rgb(14 16 15 / 0.72);
     backdrop-filter: blur(14px) saturate(140%);
     -webkit-backdrop-filter: blur(14px) saturate(140%);
-    box-shadow: inset 0 -1px 0 var(--color-glass-edge);
+    box-shadow: inset 0 -1px 0 var(--color-surface-25);
     view-transition-name: site-nav;
   }
 
@@ -111,7 +111,7 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     gap: 10px;
     font-size: 15px;
     font-weight: 500;
-    color: var(--color-pearl-body);
+    color: var(--color-cream-body);
     text-decoration: none;
     white-space: nowrap;
   }
@@ -119,8 +119,8 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     width: 14px;
     height: 14px;
     border-radius: var(--radius-icon);
-    background: var(--gradient-pearl);
-    box-shadow: var(--shadow-glow);
+    background: var(--color-cream);
+    transition: scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
   }
   nav {
     flex: 1;
@@ -136,7 +136,7 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     padding: 4px 12px;
     font-size: 14px;
     font-weight: 500;
-    color: var(--color-pearl-muted);
+    color: var(--color-cream-muted);
     text-decoration: none;
     border-radius: var(--radius-buttons);
     transition:
@@ -144,11 +144,8 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
       color 160ms var(--ease-out);
   }
   .links a:hover {
-    color: var(--color-pure-white);
-    background: var(--surface-frost-wash);
-  }
-  .mark {
-    transition: scale 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    color: var(--color-cream);
+    background: var(--color-wash);
   }
   .brand:hover .mark {
     scale: 1.35;
@@ -176,23 +173,23 @@ const anchor = (id: string) => (onHome ? `#${id}` : `${home}#${id}`);
     place-items: center;
     height: 100%;
     padding-inline: 10px;
-    color: var(--color-pearl-dim);
+    color: var(--color-surface-50);
     border-radius: var(--radius-buttons);
     transition: color 160ms var(--ease-out);
   }
   .lang .on {
-    color: var(--color-pure-white);
+    color: var(--color-cream);
     background: rgb(255 252 225 / 0.1);
-    box-shadow: var(--shadow-badge);
+    box-shadow: var(--shadow-hairline);
   }
   .lang:hover span:not(.on) {
-    color: var(--color-pearl-body);
+    color: var(--color-cream-body);
   }
 
   .nav-contact {
     margin-right: 4px;
     padding-right: 12px;
-    border-right: 1px solid var(--color-glass-edge);
+    border-right: 1px solid var(--color-surface-25);
   }
 
   .dock {

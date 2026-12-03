@@ -19,10 +19,10 @@ const STRIPS = 18;
   {Array.from({ length: n }, (_, i) => <span class="snap" style={`--at: ${i}`} aria-hidden="true" />)}
 
   <div class="pin">
-    <div class="wrap top">
+    <header class="wrap top">
       <p class="eyebrow">{p.eyebrow}</p>
       <span class="t-mono count" aria-hidden="true"><span data-current>01</span> / {pad(n)}</span>
-    </div>
+    </header>
 
     <div class="wrap scene">
       {/* The axis the wheel turns around. */}
@@ -34,7 +34,7 @@ const STRIPS = 18;
             const cover = item.images?.[0];
             return (
               <li class="slot" style={`--i: ${i}; --hue: var(--hue-${item.category})`} data-cover={cover?.src}>
-                <a class="pcard" href={projectPath(lang, item.slug)} draggable="false" data-vt-link data-cursor={p.cursor}>
+                <a class="pcard" href={projectPath(lang, item.slug)} aria-label={`${item.title} · ${item.kind[lang]}`} draggable="false" data-vt-link data-cursor={p.cursor}>
                   {/* Wheel mode: the cover sliced into strips laid on the cylinder. */}
                   {cover && (
                     <span class="curve" aria-hidden="true" style={`--img: url('${cover.src}')`}>
@@ -85,7 +85,7 @@ const STRIPS = 18;
     </div>
 
     <div class="wrap bottom">
-      <div class="names" aria-live="polite">
+      <div class="names" aria-hidden="true">
         {
           projects.map((item, i) => (
             <p class:list={['name', { on: i === 0 }]} style={`--hue: var(--hue-${item.category})`} data-name={i}>
@@ -198,7 +198,7 @@ const STRIPS = 18;
       ov.style.setProperty('--hue', slot.style.getPropertyValue('--hue'));
       // The card turns into the page itself: it grows as a card surface and ends in the page's color.
       const root = getComputedStyle(document.documentElement);
-      const pageBg = root.getPropertyValue('--color-canvas').trim() || root.backgroundColor;
+      const pageBg = root.getPropertyValue('--color-just-black').trim() || root.backgroundColor;
       const cardBg = root.getPropertyValue('--color-off-black').trim();
       const edge = 'inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, transparent)';
       const img = document.createElement('img');
@@ -250,6 +250,12 @@ const STRIPS = 18;
       const y = section.getBoundingClientRect().top + scrollY + (k / Math.max(1, total - 1)) * travel;
       scrollTo({ top: y, behavior: 'instant' });
     };
+    // Tabbing through the cards turns the wheel to the one with focus.
+    slots.forEach((slot, i) =>
+      slot.querySelector('a')!.addEventListener('focus', () => {
+        if (isWheel() && i !== shown) goTo(i);
+      }),
+    );
     for (const b of section.querySelectorAll<HTMLButtonElement>('[data-step]')) {
       b.addEventListener('click', () => goTo(Math.max(0, shown) + Number(b.dataset.step)));
     }
@@ -496,10 +502,10 @@ const STRIPS = 18;
       .count {
         display: inline;
         font-size: 13px;
-        color: var(--color-pearl-dim);
+        color: var(--color-surface-50);
       }
       .count [data-current] {
-        color: var(--color-pearl);
+        color: var(--color-cream);
       }
 
       .scene {
