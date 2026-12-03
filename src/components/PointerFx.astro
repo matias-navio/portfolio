@@ -1,0 +1,217 @@
+---
+/**
+ * Pointer details, only on devices with a real mouse and without reduced motion:
+ *  1. Spotlight — cards (.glass, .pcard, .cta-card) light up where the pointer is.
+ *  2. Magnetic — buttons and contact icons lean toward the pointer and spring back.
+ *  3. Context label — over elements with [data-cursor], a pill with that text follows the pointer,
+ *     in the element's --hue when it has one (green otherwise).
+ * The native cursor is never hidden. Touch devices get none of this.
+ */
+---
+
+<div class="cursor-label" aria-hidden="true"><span></span></div>
+
+<script>
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (fine.matches && !reduce.matches) {
+    document.documentElement.classList.add('pointer-fx');
+
+    /* ---------- 1. Spotlight ---------- */
+    const SPOT = '.glass, .pcard, .cta-card';
+    for (const host of document.querySelectorAll<HTMLElement>(SPOT)) {
+      if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+      const spot = document.createElement('span');
+      spot.className = 'spot';
+      spot.setAttribute('aria-hidden', 'true');
+      host.append(spot);
+    }
+
+    /* ---------- 2. Magnetic ---------- */
+    const MAGNET = '.btn, .contact-links a';
+    for (const el of document.querySelectorAll<HTMLElement>(MAGNET)) {
+      el.classList.add('magnet');
+      // Icons are small, so they get pulled harder than wide pill buttons.
+      const pull = el.matches('.btn') ? 0.14 : 0.22;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) * pull;
+        const y = (e.clientY - (r.top + r.height / 2)) * pull;
+        el.style.setProperty('--mag-x', `${x.toFixed(1)}px`);
+        el.style.setProperty('--mag-y', `${y.toFixed(1)}px`);
+        el.classList.add('pulled');
+      });
+      el.addEventListener('pointerleave', () => {
+        el.classList.remove('pulled');
+        el.style.setProperty('--mag-x', '0px');
+        el.style.setProperty('--mag-y', '0px');
+      });
+    }
+
+    /* ---------- 3. Context label + spotlight position (one rAF loop) ---------- */
+    const label = document.querySelector<HTMLElement>('.cursor-label')!;
+    const text = label.firstElementChild as HTMLElement;
+    let px = -100;
+    let py = -100;
+    let lx = px;
+    let ly = py;
+    let target: Element | null = null;
+    let raf = 0;
+
+    const tick = () => {
+      // Lerp toward the pointer so the pill trails it softly.
+      lx += (px - lx) * 0.22;
+      ly += (py - ly) * 0.22;
+      label.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
+
+      const host = target?.closest<HTMLElement>(SPOT);
+      if (host) {
+        const r = host.getBoundingClientRect();
+        host.style.setProperty('--mx', `${(px - r.left).toFixed(0)}px`);
+        host.style.setProperty('--my', `${(py - r.top).toFixed(0)}px`);
+      }
+
+      raf = Math.abs(px - lx) + Math.abs(py - ly) > 0.3 ? requestAnimationFrame(tick) : 0;
+    };
+
+    /* Show the label for whatever is under the pointer now. */
+    const sync = () => {
+      const ctx = target?.closest<HTMLElement>('[data-cursor]');
+      if (ctx && text.textContent !== ctx.dataset.cursor) text.textContent = ctx.dataset.cursor!;
+      if (ctx) {
+        const hue = getComputedStyle(ctx).getPropertyValue('--hue').trim();
+        if (hue) label.style.setProperty('--label-bg', hue);
+        else label.style.removeProperty('--label-bg');
+      }
+      if (ctx && !label.classList.contains('on')) {
+        // Appear right at the pointer instead of flying in from the last position.
+        lx = px;
+        ly = py;
+      }
+      label.classList.toggle('on', !!ctx);
+    };
+
+    addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        px = e.clientX;
+        py = e.clientY;
+        target = e.target as Element;
+        sync();
+        if (!raf) raf = requestAnimationFrame(tick);
+      },
+      { passive: true },
+    );
+    // Content can move under a still pointer (the projects wheel turns on scroll).
+    addEventListener(
+      'scroll',
+      () => {
+        if (px < 0) return;
+        target = document.elementFromPoint(px, py);
+        sync();
+      },
+      { passive: true },
+    );
+    document.documentElement.addEventListener('pointerleave', () => label.classList.remove('on'));
+    addEventListener('pointerdown', () => label.classList.remove('on'));
+  }
+</script>
+
+<style is:global>
+  /* ---------- 1. Spotlight ---------- */
+  .pointer-fx .spot {
+    --spot-hue: var(--hue, var(--color-green));
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 300ms var(--ease-out);
+  }
+  /* Soft cream wash inside the card. */
+  .pointer-fx .spot::before,
+  .pointer-fx .spot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .pointer-fx .spot::before {
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgb(255 252 225 / 0.045),
+      transparent 60%
+    );
+  }
+  /* The edge lights up in the card's hue near the pointer (a 1px ring masked out of a gradient). */
+  .pointer-fx .spot::after {
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--spot-hue) 85%, transparent),
+      transparent 70%
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .pointer-fx :is(.glass, .pcard, .cta-card):hover > .spot {
+    opacity: 1;
+  }
+
+  /* ---------- 2. Magnetic ---------- */
+  .pointer-fx .magnet {
+    transform: translate(var(--mag-x, 0px), var(--mag-y, 0px));
+    /* Spring back when the pointer leaves… */
+    transition-property: background-color, border-color, color, opacity, scale, transform;
+    transition-duration: 160ms, 160ms, 160ms, 160ms, 220ms, 600ms;
+    transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+      cubic-bezier(0.34, 1.56, 0.64, 1), cubic-bezier(0.34, 1.4, 0.64, 1);
+  }
+  /* …but track it closely while it's over the element. */
+  .pointer-fx .magnet.pulled {
+    transition-duration: 160ms, 160ms, 160ms, 160ms, 220ms, 140ms;
+    transition-timing-function: var(--ease-out), var(--ease-out), var(--ease-out), var(--ease-out),
+      cubic-bezier(0.34, 1.56, 0.64, 1), var(--ease-out);
+  }
+
+  /* ---------- 3. Context label ---------- */
+  .cursor-label {
+    display: none;
+  }
+  .pointer-fx .cursor-label {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    pointer-events: none;
+    will-change: transform;
+  }
+  .cursor-label span {
+    display: block;
+    /* Sits below-right of the arrow so it never covers what you're pointing at. */
+    translate: 18px 18px;
+    padding: 7px 14px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-just-black);
+    background: var(--label-bg, var(--gradient-green));
+    border-radius: var(--radius-buttons);
+    opacity: 0;
+    scale: 0.6;
+    transform-origin: 0 0;
+    transition:
+      opacity 180ms var(--ease-out),
+      scale 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cursor-label.on span {
+    opacity: 1;
+    scale: 1;
+  }
+</style>

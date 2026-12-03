@@ -11,69 +11,68 @@ const p = ui[lang].projects;
 const pad = (n: number) => String(n).padStart(2, '0');
 const n = projects.length;
 
-/** Resting tilt of the cards waiting in the deck. */
-const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
+/** Vertical strips each card is cut into so it can bend around the wheel. More = smoother curve. */
+const STRIPS = 18;
 ---
 
-<section id="proyectos" class="projects" aria-labelledby="projects-h" style={`--n: ${n}`} data-projects>
-  {Array.from({ length: n + 1 }, (_, i) => <span class="snap" style={`--k: ${i}`} aria-hidden="true" />)}
+<section id="proyectos" class="projects" aria-labelledby="projects-h" style={`--n: ${n}; --S: ${STRIPS}`} data-projects>
+  {Array.from({ length: n }, (_, i) => <span class="snap" style={`--at: ${i}`} aria-hidden="true" />)}
+
   <div class="pin">
-    <div class="wrap stage">
-      <div class="info">
-        <p class="eyebrow">{p.eyebrow}</p>
-        <h2 id="projects-h" class="t-heading-lg">{p.heading}</h2>
-        <div class="progress" aria-hidden="true">
-          <span class="t-mono count"><span data-current>01</span> / {pad(n)}</span>
-          <span class="bar"><span class="fill"></span></span>
-        </div>
-        <ol class="toc">
-          {
-            projects.map((item, i) => (
-              <li style={`--hue: var(--hue-${item.category})`}>
-                <a href={projectPath(lang, item.slug)} data-goto={i} class:list={{ active: i === 0 }}>
-                  <span class="t-mono">{pad(i + 1)}</span>
-                  {item.title}
-                </a>
-              </li>
-            ))
-          }
-        </ol>
-      </div>
+    <div class="wrap top">
+      <p class="eyebrow">{p.eyebrow}</p>
+      <span class="t-mono count" aria-hidden="true"><span data-current>01</span> / {pad(n)}</span>
+    </div>
+
+    <div class="wrap scene">
+      {/* The axis the wheel turns around. */}
+      <h2 id="projects-h" class="axis">{p.heading}<span class="accent-text">.</span></h2>
 
       <ul class="track">
         {
           projects.map((item, i) => {
             const cover = item.images?.[0];
             return (
-              <li class="slot" style={`--i: ${i}; --dir: ${i % 2 ? 1 : -1}; --tilt: ${tilts[i % tilts.length]}deg; --hue: var(--hue-${item.category})`}>
-                <a class:list={['pcard', { featured: item.featured }]} href={projectPath(lang, item.slug)} draggable="false" data-vt-link>
+              <li class="slot" style={`--i: ${i}; --hue: var(--hue-${item.category})`}>
+                <a class="pcard" href={projectPath(lang, item.slug)} draggable="false" data-vt-link data-cursor={p.cursor}>
+                  {/* Wheel mode: the cover sliced into strips laid on the cylinder. */}
                   {cover && (
-                    <span class="media">
-                      <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" draggable="false" data-vt-cover />
+                    <span class="curve" aria-hidden="true" style={`--img: url('${cover.src}')`}>
+                      {Array.from({ length: STRIPS }, (_, j) => (
+                        <i style={`--j: ${j}`} />
+                      ))}
                     </span>
                   )}
-                  <span class="body">
-                    <span class="t-mono idx">
-                      <span class="num">{pad(i + 1)}</span> · {item.kind[lang]}
-                    </span>
-                    <span class="title" data-vt-title>{item.title}</span>
-                    {item.impact &&
-                      (item.impact.metric ? (
-                        <span class="impact">
-                          <strong class="accent-text">{item.impact.metric}</strong> {item.impact.label[lang]}
-                        </span>
-                      ) : (
-                        <span class="impact text">{item.impact.label[lang]}</span>
-                      ))}
-                    <span class="summary">{item.summary[lang]}</span>
-                    <span class="foot">
-                      <span class="badges">
-                        {item.stack.slice(0, 3).map((s) => (
-                          <span class="badge quiet">{s}</span>
-                        ))}
+                  {/* Flat mode (reduced motion): a regular card. */}
+                  <span class="flat">
+                    {cover && (
+                      <span class="media">
+                        <img src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" draggable="false" data-vt-cover />
                       </span>
-                      <span class="cta" aria-hidden="true">
-                        <Arrow />
+                    )}
+                    <span class="body">
+                      <span class="t-mono idx">
+                        <span class="num">{pad(i + 1)}</span> · {item.kind[lang]}
+                      </span>
+                      <span class="title" data-vt-title>{item.title}</span>
+                      {item.impact &&
+                        (item.impact.metric ? (
+                          <span class="impact">
+                            <strong class="accent-text">{item.impact.metric}</strong> {item.impact.label[lang]}
+                          </span>
+                        ) : (
+                          <span class="impact text">{item.impact.label[lang]}</span>
+                        ))}
+                      <span class="summary">{item.summary[lang]}</span>
+                      <span class="foot">
+                        <span class="badges">
+                          {item.stack.slice(0, 3).map((s) => (
+                            <span class="badge quiet">{s}</span>
+                          ))}
+                        </span>
+                        <span class="cta" aria-hidden="true">
+                          <Arrow />
+                        </span>
                       </span>
                     </span>
                   </span>
@@ -82,130 +81,113 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
             );
           })
         }
-        <li class="slot outro" style={`--i: ${n}; --dir: 1; --tilt: 1.4deg`}>
-          <a class="pcard outro-card" href="#contacto" draggable="false">
-            <span class="title">{p.outroTitle}</span>
-            <span class="summary">{p.outroBody}</span>
-            <span class="btn btn-ember">{p.outroCta}</span>
-          </a>
-        </li>
       </ul>
+    </div>
+
+    <div class="wrap bottom">
+      <div class="names" aria-live="polite">
+        {
+          projects.map((item, i) => (
+            <p class:list={['name', { on: i === 0 }]} style={`--hue: var(--hue-${item.category})`} data-name={i}>
+              <span class="name-title">{item.title}</span>
+              <span class="name-meta">
+                {item.kind[lang]} · {item.impact?.metric ? `${item.impact.metric} ${item.impact.label[lang]}` : item.role[lang]}
+              </span>
+            </p>
+          ))
+        }
+      </div>
+      <div class="ctrl">
+        <button type="button" class="round" data-step="-1" aria-label={p.prevProject}>
+          <Arrow dir="left" />
+        </button>
+        <button type="button" class="round" data-step="1" aria-label={p.next}>
+          <Arrow />
+        </button>
+        <a class="btn case" href={projectPath(lang, projects[0].slug)} style={`--hue: var(--hue-${projects[0].category})`} data-case>
+          {p.cursor}
+          <Arrow />
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
 <script>
-  const SPRING = 'linear(0, 0.39 7%, 0.82 15%, 1.06 23%, 1.13 29%, 1.1 35%, 1.02 45%, 0.98 55%, 1)';
-
   function setup(section: HTMLElement) {
     const pin = section.querySelector<HTMLElement>('.pin')!;
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
     const total = Number(getComputedStyle(section).getPropertyValue('--n')) || 1;
-    const isDeck = () => getComputedStyle(pin).position === 'sticky';
+    const isWheel = () => getComputedStyle(pin).position === 'sticky';
 
-    /* Deck progress in cards (0 → n), read from the page scroll. */
+    /* Wheel position in cards (0 → n−1), read from the page scroll. */
     const progress = () => {
       const r = section.getBoundingClientRect();
-      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) * total;
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))) * (total - 1);
     };
 
-    /* Counter + project list follow the card on top of the deck. */
     const current = section.querySelector<HTMLElement>('[data-current]')!;
-    const links = [...section.querySelectorAll<HTMLAnchorElement>('[data-goto]')];
+    const names = [...section.querySelectorAll<HTMLElement>('[data-name]')];
+    const slots = [...section.querySelectorAll<HTMLElement>('.slot')];
+    const caseLink = section.querySelector<HTMLAnchorElement>('[data-case]')!;
+    const hrefs = slots.map((s) => s.querySelector('a')!.href);
     let shown = -1;
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      if (!isDeck()) return;
-      const top = Math.min(total - 1, Math.floor(progress() + 0.44));
+
+    /* Counter, name, link and clickable cards follow the card in front. */
+    const sync = (pos: number) => {
+      // Only cards near the front take clicks; the ones turning away are out of reach.
+      slots.forEach((s, i) => s.classList.toggle('far', Math.abs(i - pos) > 0.9));
+      const top = Math.round(pos);
       if (top === shown) return;
       shown = top;
       current.textContent = String(top + 1).padStart(2, '0');
-      links.forEach((a, i) => a.classList.toggle('active', i === top));
+      names.forEach((el, i) => el.classList.toggle('on', i === top));
+      caseLink.href = hrefs[top];
+      caseLink.style.setProperty('--hue', slots[top].style.getPropertyValue('--hue'));
     };
-    addEventListener(
-      'scroll',
-      () => {
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(update);
-        }
-      },
-      { passive: true },
-    );
-    update();
 
-    /* In deck mode the list jumps to that card instead of opening the project. */
-    for (const a of links) {
-      a.addEventListener('click', (e) => {
-        if (!isDeck()) return;
-        e.preventDefault();
-        const i = Number(a.dataset.goto);
-        const travel = section.offsetHeight - innerHeight;
-        const top = section.getBoundingClientRect().top + scrollY + (i / total) * travel;
-        scrollTo({ top, behavior: reduce.matches ? 'auto' : 'smooth' });
-      });
+    /* The wheel chases the scroll position with some inertia instead of jumping with each
+       wheel notch, and leans toward where it's heading by how far behind it still is. */
+    let pos = progress();
+    let raf = 0;
+    let last = 0;
+    const frame = (now: number) => {
+      const target = progress();
+      const dt = last ? Math.min(64, now - last) : 16.7;
+      last = now;
+      pos += (target - pos) * (1 - Math.pow(0.9, dt / 16.7)); // ~10% of the gap per 60fps frame
+      const gap = target - pos;
+      const done = Math.abs(gap) < 0.0005;
+      if (done) pos = target;
+      section.style.setProperty('--t', String(pos / Math.max(1, total - 1)));
+      section.style.setProperty('--lean', done ? '0' : Math.max(-1, Math.min(1, gap * 1.4)).toFixed(3));
+      sync(pos);
+      raf = done ? 0 : requestAnimationFrame(frame);
+    };
+    const kick = () => {
+      if (!isWheel()) return;
+      if (!raf) {
+        last = 0;
+        raf = requestAnimationFrame(frame);
+      }
+    };
+    addEventListener('scroll', kick, { passive: true });
+    addEventListener('resize', kick, { passive: true });
+    if (isWheel()) {
+      // Start where the page already is (reload or anchor), without turning in from 0.
+      pos = progress();
+      section.style.setProperty('--t', String(pos / Math.max(1, total - 1)));
+      sync(pos);
     }
 
-    /* Draggable cards: grab one, toss it around, and it springs back to its spot. */
-    for (const card of section.querySelectorAll<HTMLElement>('.pcard')) {
-      let startX = 0;
-      let startY = 0;
-      let lastX = 0;
-      let lastT = 0;
-      let velocity = 0;
-      let dragging = false;
-      let moved = false;
-
-      card.addEventListener('pointerdown', (e) => {
-        if (e.button !== 0 || reduce.matches) return;
-        startX = lastX = e.clientX;
-        startY = e.clientY;
-        lastT = e.timeStamp;
-        velocity = 0;
-        dragging = true;
-        moved = false;
-        card.setPointerCapture(e.pointerId);
-      });
-
-      card.addEventListener('pointermove', (e) => {
-        if (!dragging) return;
-        const dx = e.clientX - startX;
-        const dy = e.clientY - startY;
-        if (!moved && Math.hypot(dx, dy) < 5) return;
-        if (!moved) {
-          moved = true;
-          card.classList.add('dragging');
-          card.style.transition = 'none';
-        }
-        const dt = Math.max(1, e.timeStamp - lastT);
-        velocity = velocity * 0.6 + ((e.clientX - lastX) / dt) * 0.4;
-        lastX = e.clientX;
-        lastT = e.timeStamp;
-        const tilt = Math.max(-18, Math.min(18, velocity * 9 + dx * 0.03));
-        card.style.translate = `${dx}px ${dy}px`;
-        card.style.rotate = `${tilt}deg`;
-      });
-
-      const release = () => {
-        if (!dragging) return;
-        dragging = false;
-        if (!moved) return;
-        card.classList.remove('dragging');
-        card.style.transition = `translate 700ms ${SPRING}, rotate 700ms ${SPRING}`;
-        card.style.translate = '';
-        card.style.rotate = '';
-        card.addEventListener('transitionend', () => (card.style.transition = ''), { once: true });
-      };
-      card.addEventListener('lostpointercapture', release);
-
-      /* A drag must not open the project. */
-      card.addEventListener('click', (e) => {
-        if (moved) {
-          e.preventDefault();
-          moved = false;
-        }
-      });
+    /* The arrows turn the wheel one card; the jump is instant and the inertia animates it. */
+    const goTo = (i: number) => {
+      const k = Math.max(0, Math.min(total - 1, i));
+      const travel = section.offsetHeight - innerHeight;
+      const y = section.getBoundingClientRect().top + scrollY + (k / Math.max(1, total - 1)) * travel;
+      scrollTo({ top: y, behavior: 'instant' });
+    };
+    for (const b of section.querySelectorAll<HTMLButtonElement>('[data-step]')) {
+      b.addEventListener('click', () => goTo(Math.max(0, shown) + Number(b.dataset.step)));
     }
   }
 
@@ -213,7 +195,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
 </script>
 
 <style>
-  /* Scroll progress through the deck, 0 → 1. Animated by the page scroll in deck mode. */
+  /* How far the wheel has turned, 0 → 1. Set by the script, which eases it toward the scroll position. */
   @property --t {
     syntax: '<number>';
     inherits: true;
@@ -223,28 +205,35 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
   .projects {
     margin-top: var(--section-gap);
   }
-  .stage {
-    display: grid;
-    gap: 32px;
-  }
-  .info {
+  .top {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
   }
-  .progress,
-  .toc,
-  .snap {
+  .count,
+  .bottom,
+  .snap,
+  .curve {
     display: none;
   }
+  .axis {
+    margin-top: 16px;
+    font-family: var(--font-sans);
+    font-size: clamp(44px, 6vw, 72px);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--color-cream);
+  }
 
-  /* Fallback (no scroll-driven animations, or reduced motion): a sideways scroller. */
+  /* ---------- Flat mode: a sideways scroller of regular cards ---------- */
   .track {
     --card-h: min(540px, 70svh);
     display: flex;
     gap: 24px;
+    margin: 0;
     padding: 24px 4px 40px;
+    list-style: none;
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: thin;
@@ -253,51 +242,36 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
     flex: none;
     width: min(440px, 84vw);
     height: var(--card-h);
-    rotate: var(--tilt);
     scroll-snap-align: center;
   }
-  .slot:has(.dragging) {
-    z-index: 50 !important;
-  }
-
   .pcard {
     position: relative;
+    display: block;
+    height: 100%;
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+  }
+  .flat {
     display: flex;
     flex-direction: column;
     height: 100%;
     overflow: hidden;
-    border-radius: 12px;
-    text-decoration: none;
-    color: inherit;
+    border-radius: inherit;
     /* Flat off-black card with a wash of its category hue — no shadows in this system. */
     background:
       radial-gradient(ellipse 90% 45% at 100% 0%, color-mix(in srgb, var(--hue) 16%, transparent), transparent 70%),
       var(--color-off-black);
     box-shadow: inset 0 0 0 1px var(--color-surface-25);
-    cursor: grab;
-    touch-action: pan-y;
-    -webkit-user-select: none;
-    user-select: none;
-    transition:
-      translate 350ms var(--ease-out),
-      rotate 350ms var(--ease-out),
-      box-shadow 250ms var(--ease-out);
+    transition: box-shadow 250ms var(--ease-out);
   }
-  .pcard:hover,
-  .pcard.dragging {
+  .pcard:hover .flat {
     box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--hue) 70%, transparent);
-  }
-  .pcard:hover {
-    translate: 0 -6px;
-  }
-  .pcard.dragging {
-    cursor: grabbing;
   }
   .pcard:focus-visible {
     outline: 2px solid var(--hue);
     outline-offset: 4px;
   }
-
   .media {
     display: block;
     flex: none;
@@ -314,12 +288,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
     object-fit: cover;
     object-position: top center;
     pointer-events: none;
-    transition: scale 600ms var(--ease-out);
   }
-  .pcard:hover .media img {
-    scale: 1.04;
-  }
-
   .body {
     display: flex;
     flex: 1;
@@ -337,8 +306,6 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
   .idx .num {
     font-family: var(--font-mono);
     font-size: 13px;
-  }
-  .num {
     color: var(--color-surface-50);
   }
   .title {
@@ -404,35 +371,23 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
     border-color: var(--hue);
   }
 
-  .outro-card {
-    --hue: var(--color-green);
-    justify-content: center;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 32px;
-  }
-  .outro-card .title {
-    font-size: 40px;
-  }
-  .outro-card .btn {
-    --btn-bg: var(--color-off-black);
-    margin-top: 8px;
-  }
-
-  /* Deck mode: the section pins, the cards sit stacked, and every stretch of scroll
-     throws the top card off to the left or right. Scrolling up deals them back. */
-  @supports (animation-timeline: view()) and (animation-range: 0% 100%) {
+  /* ---------- Wheel mode ----------
+     The section pins and the cards ride a cylinder that turns around the heading:
+     each one comes in edge-on from the right, faces you, and turns away to the left. */
+  @supports (transform-style: preserve-3d) {
     @media (prefers-reduced-motion: no-preference) {
       .projects {
-        /* --seg: scroll distance per card. */
-        --seg: 75svh;
+        /* --seg: scroll per card · --w: card width · --k: cylinder radius as a multiple of --w ·
+           --kp: perspective as a multiple of --w · --step: angle between neighbouring cards. */
+        --seg: 80svh;
+        --w: min(780px, 54vw);
+        --k: 1.05;
+        --kp: 2.6;
+        --stepn: 80; /* degrees: neighbours sit almost edge-on, so one project shows at a time */
+        --step: calc(var(--stepn) * 1deg);
+        --R: calc(var(--w) * var(--k));
         position: relative;
-        height: calc(100svh + var(--n) * var(--seg));
-        view-timeline: --deck block;
-        view-timeline-inset: 0;
-        animation: deal linear both;
-        animation-timeline: --deck;
-        animation-range: contain 0% contain 100%;
+        height: calc(100svh + (var(--n) - 1) * var(--seg));
       }
       /* Soft resting points: when scrolling stops near a card, the page settles on it. */
       :global(html) {
@@ -441,7 +396,7 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
       .snap {
         position: absolute;
         /* +88px offsets the page's scroll-padding-top, so each snap lands exactly on a card. */
-        top: calc(var(--k) * var(--seg) + 88px);
+        top: calc(var(--at) * var(--seg) + 88px);
         display: block;
         left: 0;
         width: 1px;
@@ -453,116 +408,234 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
         position: sticky;
         top: 0;
         display: grid;
-        align-items: center;
+        grid-template-rows: auto 1fr auto;
         height: 100svh;
-        padding-top: 64px; /* clear the fixed nav */
+        padding: 96px 0 40px; /* clear the fixed nav */
         overflow: hidden;
       }
-      .stage {
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        align-items: center;
-        gap: 48px;
-      }
-      .progress {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
       .count {
+        display: inline;
         font-size: 13px;
         color: var(--color-pearl-dim);
       }
-      .bar {
+      .count [data-current] {
+        color: var(--color-pearl);
+      }
+
+      .scene {
         position: relative;
-        width: 160px;
-        height: 2px;
-        border-radius: 2px;
-        background: var(--color-glass-edge);
-        overflow: hidden;
-      }
-      .fill {
-        position: absolute;
-        inset: 0;
-        background: var(--gradient-green);
-        transform-origin: left;
-        scale: var(--t) 1;
-      }
-      .toc {
         display: grid;
-        gap: 2px;
-        margin-top: 8px;
-        list-style: none;
-        padding: 0;
+        place-items: center;
+        min-height: 0;
+        perspective: calc(var(--w) * var(--kp));
+        transform-style: preserve-3d;
+        /* The scene's own box would win the 3D hit test over the bent cards: only the strips take the pointer. */
+        pointer-events: none;
       }
-      .toc a {
-        display: flex;
-        align-items: baseline;
-        gap: 12px;
-        padding: 4px 0;
-        font-size: 20px;
-        color: var(--color-pearl-dim);
-        text-decoration: none;
-        transition:
-          color 200ms var(--ease-out),
-          translate 300ms var(--ease-out);
+      .axis,
+      .track {
+        grid-area: 1 / 1;
       }
-      .toc a .t-mono {
-        font-size: 12px;
-      }
-      .toc a:hover {
-        color: var(--color-pearl);
-      }
-      .toc a.active {
-        color: var(--color-pearl);
-        translate: 8px 0;
-      }
-      .toc a.active .t-mono {
-        color: var(--hue);
+      /* The heading sits on the wheel's axis, scaled up to make up for its depth. */
+      .axis {
+        margin: 0;
+        font-size: clamp(64px, 13vw, 210px);
+        letter-spacing: -0.05em;
+        white-space: nowrap;
+        pointer-events: none;
+        transform: translateZ(calc(var(--R) * -1)) scale(calc((var(--kp) + var(--k)) / var(--kp)));
       }
 
       .track {
-        display: grid;
-        place-items: center;
+        display: block;
+        position: relative;
+        width: 0;
+        height: 0;
         padding: 0;
         overflow: visible;
+        transform-style: preserve-3d;
+        /* --lean (−1 → 1) comes from the scroll speed: the wheel tilts toward where it's going. */
+        transform: rotateX(calc(3deg + var(--lean, 0) * 10deg)) rotateZ(calc(var(--lean, 0) * -7deg));
       }
       .slot {
-        /* e: how far this card has been thrown out (0 → 1).
-           d: how deep it still sits in the deck (0 = on top). */
-        --p: calc(var(--t) * var(--n));
-        --e: clamp(0, (var(--p) - var(--i) - 0.12) / 0.88, 1);
-        /* Eased version of e (smoothstep), so the throw speeds up and settles instead of jumping. */
-        --s: calc(var(--e) * var(--e) * (3 - 2 * var(--e)));
-        --d: max(0, var(--i) - var(--p));
-        --depth: min(var(--d), 3);
-        grid-area: 1 / 1;
-        width: min(460px, 100%);
-        z-index: calc(var(--n) + 1 - var(--i));
-        rotate: none;
-        transform: translate(
-            calc(var(--s) * var(--dir) * 55vw + min(var(--d), 1) * var(--dir) * -10px),
-            calc(var(--depth) * 26px - var(--s) * 40px)
-          )
-          rotate(calc(var(--s) * var(--dir) * 18deg + min(var(--d), 1) * var(--tilt)))
-          scale(calc(1 - var(--depth) * 0.06));
-        /* Fade out in the last stretch of the throw, and fade in from deep in the deck. */
-        opacity: min(clamp(0, 3.6 - var(--d), 1), clamp(0, (1 - var(--e)) * 2.5, 1));
-      }
-      /* Cards further down the deck sit in shadow. */
-      .slot .pcard::after {
-        content: '';
+        /* d: how far this card is from the front, in cards (negative = already passed). */
+        --d: calc(var(--i) - var(--t) * (var(--n) - 1));
+        --ad: max(var(--d), -1 * var(--d));
         position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        background: #0a0b0a;
-        opacity: calc(var(--depth) * 0.22);
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+        transform: translateZ(calc(var(--R) * -1)) rotateY(calc(var(--d) * var(--step)));
+      }
+      .curve i {
+        pointer-events: auto;
+      }
+      .slot.far .curve i {
         pointer-events: none;
       }
-    }
-  }
-  @keyframes deal {
-    to {
-      --t: 1;
+      .pcard {
+        position: absolute;
+        transform-style: preserve-3d;
+        border-radius: 0;
+      }
+      .pcard:focus-visible {
+        outline: none;
+      }
+      .pcard:focus-visible .curve i {
+        box-shadow:
+          inset 0 2px 0 var(--hue),
+          inset 0 -2px 0 var(--hue);
+      }
+      .flat,
+      .pcard :global(.spot) {
+        display: none;
+      }
+      .curve {
+        display: block;
+        transform-style: preserve-3d;
+      }
+      /* One strip of the cover, turned to its place on the cylinder. */
+      .curve i {
+        --sw: calc(var(--w) / var(--S));
+        --h: calc(var(--w) / 2);
+        position: absolute;
+        left: calc(var(--sw) / -2);
+        top: calc(var(--h) / -2);
+        width: calc(var(--sw) + 1px); /* 1px overlap hides seams */
+        height: var(--h);
+        background-color: var(--color-just-black);
+        background-image: var(--img);
+        background-size: calc(var(--S) * 100%) 100%;
+        background-position: calc(var(--j) / (var(--S) - 1) * 100%) 0;
+        backface-visibility: hidden;
+        transform: rotateY(calc((var(--j) - (var(--S) - 1) / 2) * 1rad / (var(--S) * var(--k)))) translateZ(var(--R));
+        /* Solid while facing you (so the heading never shows through), fading out only once a card
+           is past edge-on. Opacity only: filters on every strip would repaint each frame. */
+        opacity: clamp(0, (1.5 - var(--ad)) / 0.5, 1);
+      }
+      /* A hairline edge so dark covers don't melt into the page. */
+      .curve i {
+        --edge: color-mix(in srgb, var(--hue) 35%, var(--color-surface-25));
+        box-shadow:
+          inset 0 1px 0 var(--edge),
+          inset 0 -1px 0 var(--edge);
+      }
+      .curve i:first-child {
+        border-radius: 12px 0 0 12px;
+        box-shadow:
+          inset 0 1px 0 var(--edge),
+          inset 0 -1px 0 var(--edge),
+          inset 1px 0 0 var(--edge);
+      }
+      .curve i:last-child {
+        border-radius: 0 12px 12px 0;
+        box-shadow:
+          inset 0 1px 0 var(--edge),
+          inset 0 -1px 0 var(--edge),
+          inset -1px 0 0 var(--edge);
+      }
+
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 24px;
+      }
+      .names {
+        display: grid;
+      }
+      .name {
+        grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+        opacity: 0;
+        filter: blur(8px);
+        translate: 0 10px;
+        transition:
+          opacity 300ms var(--ease-out),
+          filter 400ms var(--ease-out),
+          translate 400ms var(--ease-out);
+      }
+      .name.on {
+        opacity: 1;
+        filter: blur(0);
+        translate: 0 0;
+      }
+      .name-title {
+        font-family: var(--font-sans);
+        font-size: 28px;
+        font-weight: 600;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+        color: var(--color-cream);
+      }
+      .name-meta {
+        font-size: 14px;
+        color: var(--hue);
+      }
+      .ctrl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .round {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+        color: var(--color-cream);
+        background: transparent;
+        border: 1px solid var(--color-surface-25);
+        cursor: pointer;
+        transition:
+          border-color 200ms var(--ease-out),
+          color 200ms var(--ease-out);
+      }
+      .round:hover {
+        color: var(--color-green);
+        border-color: var(--color-green);
+      }
+      .round :global(svg),
+      .ctrl .btn :global(svg) {
+        width: 16px;
+        height: 16px;
+      }
+      /* "Ver caso" takes the hue of the project in front. */
+      .case {
+        border: 1.5px solid var(--hue);
+        color: var(--color-cream);
+        transition:
+          border-color 300ms var(--ease-out),
+          background-color 160ms var(--ease-out);
+      }
+      .case:hover {
+        background-color: color-mix(in srgb, var(--hue) 14%, transparent);
+      }
+
+      @media (max-width: 880px) {
+        .projects {
+          --w: 78vw;
+          --seg: 70svh;
+        }
+        .pin {
+          padding-bottom: 28px;
+        }
+        .bottom {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .name-title {
+          font-size: 22px;
+        }
+        .ctrl .btn {
+          flex: 1;
+          justify-content: center;
+        }
+      }
     }
   }
 
@@ -578,31 +651,6 @@ const tilts = [-4, 3.2, -2.6, 4, -3.4, 2.6, -4.2, 3.4];
     }
     .summary {
       -webkit-line-clamp: 2;
-    }
-    .stage {
-      grid-template-columns: 1fr !important;
-      gap: 20px !important;
-      align-content: center;
-    }
-    .info {
-      gap: 10px;
-    }
-    .toc {
-      display: none !important;
-    }
-    .slot {
-      width: min(440px, 84vw) !important;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .slot {
-      rotate: none;
-    }
-    .pcard,
-    .pcard:hover {
-      translate: none;
-      cursor: pointer;
     }
   }
 </style>

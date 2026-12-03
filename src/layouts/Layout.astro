@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { ui, type Lang } from '../i18n/ui';
+import PointerFx from '../components/PointerFx.astro';
 
 interface Props {
   lang: Lang;
@@ -73,5 +74,6 @@ const ogAlt = `${t.meta.title}`;
   <body>
     <a class="skip" href="#main">{t.nav.skip}</a>
     <slot />
+    <PointerFx />
   </body>
 </html>
