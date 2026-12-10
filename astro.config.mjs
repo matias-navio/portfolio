@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://matiasnavio.dev',
+  site: 'https://matiasnavio.site',
   i18n: {
     defaultLocale: 'es',
     locales: ['es', 'en'],
